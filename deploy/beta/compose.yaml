@@ -1,0 +1,50 @@
+﻿# Packaging rehearsal only. Production intentionally cannot boot until lifecycle approval.
+services:
+  api:
+    build:
+      context: ../../backend
+      dockerfile: Dockerfile.beta
+    environment:
+      DEPLOYMENT_MODE: saas
+      APP_ENVIRONMENT: development
+      DATABASE_URL: sqlite:////data/beta.db
+      APP_ORIGIN: http://127.0.0.1:8080
+      SESSION_SECURE: 'false'
+      CORS_ORIGINS: http://127.0.0.1:8080
+      RAG_PROVIDER: local
+      EMBEDDING_PROVIDER: none
+      EXTERNAL_AI_ENABLED: 'false'
+      OFFLINE_DEMO_ENABLED: 'false'
+      SEMANTIC_INDEX_DIR: /data/index
+      LOCAL_EMBEDDING_MODEL_DIR: /models/bge-small
+    volumes:
+      - beta-data:/data
+      # Mount an existing, verified pinned model read-only when a reviewed ONNX image is available.
+    read_only: true
+    tmpfs:
+      - /tmp:size=128m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 2.0
+    mem_limit: 1536m
+    pids_limit: 128
+    stop_grace_period: 120s
+    restart: 'no'
+  web:
+    build:
+      context: ../../frontend
+      dockerfile: Dockerfile.beta
+    ports: ['127.0.0.1:8080:8080']
+    depends_on:
+      api:
+        condition: service_healthy
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    cpus: 0.5
+    mem_limit: 128m
+    pids_limit: 64
+volumes:
+  beta-data:

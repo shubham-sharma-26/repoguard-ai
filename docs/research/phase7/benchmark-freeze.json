@@ -1,0 +1,8 @@
+{
+  "frozen_at": "2026-12-09T07:01:18.204951+00:00",
+  "sha256": "a0f50e221da10f2a64d5ca1720b83cfb6f52cec22edd6230ac7c03efba18dfc2",
+  "questions": 45,
+  "answerable": 39,
+  "unanswerable": 6,
+  "limitation": "Only three distinct existing repositories available; no repository-held-out or independent human validation."
+}

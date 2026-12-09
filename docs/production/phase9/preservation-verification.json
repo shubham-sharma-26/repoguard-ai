@@ -1,0 +1,16 @@
+{
+  "research_files_checked": 29,
+  "research_all_unchanged": true,
+  "databases": {
+    "backend\\repoguard.db": {
+      "sha256_unchanged": true,
+      "ids_unchanged": true,
+      "count": 8
+    },
+    "repoguard.db": {
+      "sha256_unchanged": true,
+      "ids_unchanged": true,
+      "count": 0
+    }
+  }
+}

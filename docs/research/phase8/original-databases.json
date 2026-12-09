@@ -1,0 +1,19 @@
+{
+  "backend\\repoguard.db": {
+    "sha256": "52e67df57a70cff39792a426280d7cbb373476bd18515ef00d0cc764ffba447b",
+    "ids": [
+      "4f1b81a9-4c5b-4cd3-ac91-267ff8715085",
+      "5eaf16d7-9a11-4b00-a11f-8fb6978a9561",
+      "61d53d03-6a07-45a1-926a-abcc3d3c50ec",
+      "6db79da7-d255-4b25-b7bd-f6323fd95e6c",
+      "82834e87-a886-4265-9e09-c9a198415df8",
+      "bd738beb-73a6-4460-aaa7-a4436eeb2802",
+      "d62fe64e-464e-40b4-a455-c7dc9f49c79b",
+      "e41a0c1e-353a-42f5-bfb2-6330198162dc"
+    ]
+  },
+  "repoguard.db": {
+    "sha256": "c545bd0341dfb7169425875f4c3bccfd7504f5e7783409ddc40ac21c6093abdd",
+    "ids": []
+  }
+}

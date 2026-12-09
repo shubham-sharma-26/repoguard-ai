@@ -1,0 +1,41 @@
+{
+  "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "model": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a:onnx-fp32:cls:l2:512:qprefix-v1",
+  "runtime_versions": {
+    "numpy": "2.2.6",
+    "onnxruntime": "1.23.2",
+    "tokenizers": "0.22.2"
+  },
+  "configuration": {
+    "context_chars": 12000,
+    "chunk_chars": 8000,
+    "min_similarity": 0.2,
+    "fusion_constant": 60
+  },
+  "candidate_sha256": {
+    "I": "0c044e5c9e97f68c85f7eb98916ff5c67b07ac8d08805add5c87f95c64b85308",
+    "R": "6e843bb3eec1196f98e5cd35975756f6b389580d9663e452d5638179ed235271",
+    "J": "0b18a07b533324fbeb8dbde5dc86b521221c4525c7fd1898470e54a3d1556b8c"
+  },
+  "snapshot_commits": {
+    "I": "672971d66a2ef9f85151e53283113f33d642dabd",
+    "R": "8f315537f08b1ce01dcd0dc23c42c97946a50567",
+    "J": "f2556048ea9e37d2cfab2c5375f257dad5c9c402"
+  },
+  "benchmark_sha256": "a0f50e221da10f2a64d5ca1720b83cfb6f52cec22edd6230ac7c03efba18dfc2",
+  "cache_hits_per_vector_arm": [
+    221,
+    221,
+    221
+  ],
+  "newly_encoded_benchmark_chunks": [
+    0,
+    0,
+    0
+  ],
+  "new_model_downloads": 0,
+  "new_dependency_installations": 0,
+  "new_external_ai_requests": 0,
+  "note": "Only the separately documented indexing timeout measurement re-encoded cleared vectors; benchmark arms reused cached vectors."
+}

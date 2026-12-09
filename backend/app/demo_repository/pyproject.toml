@@ -1,0 +1,5 @@
+[project]
+name = "sample-preview-service"
+version = "0.1.0"
+description = "Bundled offline demonstration fixture"
+dependencies = ["fastapi>=0.110", "pydantic>=2.0"]

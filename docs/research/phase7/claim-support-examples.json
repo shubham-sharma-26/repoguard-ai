@@ -1,0 +1,287 @@
+{
+  "recorded_response": {
+    "answer": "The ItsDangerous repository provides tools for cryptographically signing data to ensure its integrity and authenticity, primarily for use in web applications. It works by providing classes for serializing data into formats suitable for transport (such as URL-safe strings) and signing that data to prevent tampering. Key components include: 1) 'Serializer' and 'URLSafeSerializer' classes that handle data conversion and base64 encoding/zlib compression for URL safety [4]. 2) 'TimestampSigner' and 'TimedSerializer' classes that extend basic signing functionality to include timestamps, allowing for the expiration of signatures [5]. 3) Utility modules for encoding, decoding, and handling exceptions related to signature verification [4, 5].",
+    "citations": [
+      4,
+      5
+    ]
+  },
+  "snapshot_id": "e466111d-6e15-4561-b38d-9d2f05a1be41",
+  "commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+  "recorded_structural_audit": [
+    {
+      "claim_index": 1,
+      "text": "The ItsDangerous repository provides tools for cryptographically signing data to ensure its integrity and authenticity, primarily for use in web applications.",
+      "type": "legacy_untyped",
+      "citations": [
+        4,
+        5
+      ],
+      "structural_status": "structurally_validated",
+      "reasons": [],
+      "semantic_support": "requires_human_review"
+    },
+    {
+      "claim_index": 2,
+      "text": "It works by providing classes for serializing data into formats suitable for transport (such as URL-safe strings) and signing that data to prevent tampering.",
+      "type": "legacy_untyped",
+      "citations": [
+        4,
+        5
+      ],
+      "structural_status": "structurally_validated",
+      "reasons": [],
+      "semantic_support": "requires_human_review"
+    },
+    {
+      "claim_index": 3,
+      "text": "Key components include: 1) 'Serializer' and 'URLSafeSerializer' classes that handle data conversion and base64 encoding/zlib compression for URL safety [4].",
+      "type": "legacy_untyped",
+      "citations": [
+        4
+      ],
+      "structural_status": "potentially_unsupported",
+      "reasons": [
+        "definition_not_cited:Serializer"
+      ],
+      "semantic_support": "requires_human_review"
+    },
+    {
+      "claim_index": 4,
+      "text": "2) 'TimestampSigner' and 'TimedSerializer' classes that extend basic signing functionality to include timestamps, allowing for the expiration of signatures [5].",
+      "type": "legacy_untyped",
+      "citations": [
+        5
+      ],
+      "structural_status": "potentially_unsupported",
+      "reasons": [
+        "definition_not_cited:TimedSerializer"
+      ],
+      "semantic_support": "requires_human_review"
+    },
+    {
+      "claim_index": 5,
+      "text": "3) Utility modules for encoding, decoding, and handling exceptions related to signature verification [4, 5].",
+      "type": "legacy_untyped",
+      "citations": [
+        4,
+        5
+      ],
+      "structural_status": "structurally_validated",
+      "reasons": [],
+      "semantic_support": "requires_human_review"
+    }
+  ],
+  "recorded_filtered_answer": "The ItsDangerous repository provides tools for cryptographically signing data to ensure its integrity and authenticity, primarily for use in web applications. It works by providing classes for serializing data into formats suitable for transport (such as URL-safe strings) and signing that data to prevent tampering. 3) Utility modules for encoding, decoding, and handling exceptions related to signature verification [4, 5]. Evidence limitation: some assertions were omitted because their cited definitions or relationships could not be validated.",
+  "recorded_used_references": [
+    {
+      "index": 4,
+      "path": "src/itsdangerous/url_safe.py",
+      "start_line": 1,
+      "end_line": 80,
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd"
+    },
+    {
+      "index": 5,
+      "path": "src/itsdangerous/timed.py",
+      "start_line": 1,
+      "end_line": 80,
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd"
+    }
+  ],
+  "controlled_input": {
+    "claims": [
+      {
+        "text": "URLSafeSerializer provides URL-safe serialization.",
+        "type": "source_fact",
+        "citations": [
+          4
+        ]
+      },
+      {
+        "text": "TimedSerializer expires tokens.",
+        "type": "source_fact",
+        "citations": [
+          5
+        ]
+      },
+      {
+        "text": "URL-friendly tokens may be suitable for transport.",
+        "type": "inference",
+        "citations": [
+          4
+        ],
+        "limitation": "Static formatting does not prove deployed HTTP behavior."
+      },
+      {
+        "text": "URLSafeSerializer always compresses every payload.",
+        "type": "source_fact",
+        "citations": [
+          4
+        ]
+      },
+      {
+        "text": "ImaginarySigner sends emails.",
+        "type": "source_fact",
+        "citations": [
+          5
+        ]
+      },
+      {
+        "text": "A claim without citations.",
+        "type": "source_fact"
+      }
+    ]
+  },
+  "controlled_structural_checks": [
+    {
+      "claim_index": 1,
+      "text": "URLSafeSerializer provides URL-safe serialization.",
+      "type": "source_fact",
+      "citations": [
+        4
+      ],
+      "structural_status": "structurally_validated",
+      "reasons": [],
+      "semantic_support": "requires_human_review"
+    },
+    {
+      "claim_index": 2,
+      "text": "TimedSerializer expires tokens.",
+      "type": "source_fact",
+      "citations": [
+        5
+      ],
+      "structural_status": "potentially_unsupported",
+      "reasons": [
+        "definition_not_cited:TimedSerializer"
+      ],
+      "semantic_support": "requires_human_review"
+    },
+    {
+      "claim_index": 3,
+      "text": "URL-friendly tokens may be suitable for transport.",
+      "type": "inference",
+      "citations": [
+        4
+      ],
+      "structural_status": "structurally_validated",
+      "reasons": [],
+      "semantic_support": "requires_human_review"
+    },
+    {
+      "claim_index": 4,
+      "text": "URLSafeSerializer always compresses every payload.",
+      "type": "source_fact",
+      "citations": [
+        4
+      ],
+      "structural_status": "structurally_validated",
+      "reasons": [],
+      "semantic_support": "requires_human_review"
+    },
+    {
+      "claim_index": 5,
+      "text": "ImaginarySigner sends emails.",
+      "type": "source_fact",
+      "citations": [
+        5
+      ],
+      "structural_status": "potentially_unsupported",
+      "reasons": [
+        "definition_not_cited:ImaginarySigner"
+      ],
+      "semantic_support": "requires_human_review"
+    },
+    {
+      "claim_index": 6,
+      "text": "Invalid claim omitted",
+      "type": "unknown",
+      "citations": [],
+      "structural_status": "insufficient_evidence",
+      "reasons": [
+        "invalid_claim_schema"
+      ],
+      "semantic_support": "not_assessed"
+    }
+  ],
+  "controlled_rendered_answer": "Source fact: URLSafeSerializer provides URL-safe serialization. [4]\n\nInference: URL-friendly tokens may be suitable for transport. [4] Limitation: Static formatting does not prove deployed HTTP behavior.\n\nSource fact: URLSafeSerializer always compresses every payload. [4]\n\nEvidence limitation: some assertions were omitted because their cited definitions or relationships could not be validated.",
+  "human_annotation_examples": [
+    {
+      "text": "URLSafeSerializer provides URL-safe serialization.",
+      "support_label": "fully_supported",
+      "review_status": "single engineering review; second review pending",
+      "rationale": "Evaluate against exact supplied ranges; named import or missing citation does not establish behavior."
+    },
+    {
+      "text": "TimedSerializer expires tokens.",
+      "support_label": "unsupported_by_supplied_definition",
+      "review_status": "single engineering review; second review pending",
+      "rationale": "Evaluate against exact supplied ranges; named import or missing citation does not establish behavior."
+    },
+    {
+      "text": "URL-friendly tokens may be suitable for transport.",
+      "support_label": "correctly_qualified_inference",
+      "review_status": "single engineering review; second review pending",
+      "rationale": "Evaluate against exact supplied ranges; named import or missing citation does not establish behavior."
+    },
+    {
+      "text": "URLSafeSerializer always compresses every payload.",
+      "support_label": "contradictory",
+      "review_status": "single engineering review; second review pending",
+      "rationale": "Compression is conditional in url_safe.py:60; structural declaration/citation validation cannot detect this contradiction."
+    },
+    {
+      "text": "ImaginarySigner sends emails.",
+      "support_label": "unsupported",
+      "review_status": "single engineering review; second review pending",
+      "rationale": "Evaluate against exact supplied ranges; named import or missing citation does not establish behavior."
+    },
+    {
+      "text": "A claim without citations.",
+      "support_label": "insufficient_evidence",
+      "review_status": "single engineering review; second review pending",
+      "rationale": "Evaluate against exact supplied ranges; named import or missing citation does not establish behavior."
+    }
+  ],
+  "critical_limit": "The always-compresses contradiction passes structural checks. No semantic entailment or improved live answer accuracy is claimed.",
+  "external_requests": 0,
+  "abstention_example": {
+    "question": "Which deployed cloud KMS rotates these signing keys?",
+    "mock_response": {
+      "claims": []
+    },
+    "application_result": {
+      "answer": "I found related source locations, but the saved index does not contain enough structured or documented evidence to explain their behavior confidently. Ask about a specific symbol or provide its documentation.",
+      "citations": [
+        {
+          "path": "src/itsdangerous/serializer.py",
+          "start_line": 1,
+          "end_line": 80,
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd"
+        },
+        {
+          "path": "src/itsdangerous/serializer.py",
+          "start_line": 161,
+          "end_line": 240,
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd"
+        },
+        {
+          "path": "src/itsdangerous/serializer.py",
+          "start_line": 81,
+          "end_line": 160,
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd"
+        }
+      ],
+      "mode": "lexical",
+      "retrieval_mode": "lexical",
+      "generation_mode": "local",
+      "provider_status": "error",
+      "provider_name": "custom",
+      "provider_message": "AI provider returned citations that do not match retrieved evidence; the answer was rejected and local fallback is being used.",
+      "evidence_sufficient": false
+    },
+    "human_label": "appropriate_abstention",
+    "note": "No production KMS evidence; schema failure must produce local fallback, not a claimed Gemini answer."
+  }
+}

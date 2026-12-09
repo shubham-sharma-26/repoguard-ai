@@ -1,0 +1,654 @@
+{
+  "version": 1,
+  "status": "manually authored source labels; no retrieval or generation experiment run",
+  "snapshots": {
+    "I": {
+      "analysis_id": "e466111d-6e15-4561-b38d-9d2f05a1be41",
+      "repository": "pallets/itsdangerous",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "chunk_count": 45
+    },
+    "R": {
+      "analysis_id": "d62fe64e-464e-40b4-a455-c7dc9f49c79b",
+      "repository": "shubham-sharma-26/repoguard-ai",
+      "commit_sha": "8f315537f08b1ce01dcd0dc23c42c97946a50567",
+      "chunk_count": 128
+    },
+    "J": {
+      "analysis_id": "5eaf16d7-9a11-4b00-a11f-8fb6978a9561",
+      "repository": "shubham-sharma-26/smart-job-portal-frontend",
+      "commit_sha": "f2556048ea9e37d2cfab2c5375f257dad5c9c402",
+      "chunk_count": 48
+    }
+  },
+  "cases": [
+    {
+      "id": "I01",
+      "snapshot": "I",
+      "category": "purpose",
+      "question": "What problem does ItsDangerous solve?",
+      "answerable": true,
+      "expected_facts": [
+        "Pass data through untrusted environments; cryptographic signatures detect tampering."
+      ],
+      "evidence": [
+        {
+          "path": "README.md",
+          "start_line": 7,
+          "end_line": 13,
+          "sha256": "0789b09a086e649de5aff94d1d89fd459b41bbab8fd3c2d7e0f7cf7aaed32ab0"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "I02",
+      "snapshot": "I",
+      "category": "architecture",
+      "question": "How do Serializer.dumps and Serializer.loads connect serialization and signing?",
+      "answerable": true,
+      "expected_facts": [
+        "dumps serializes then signs; loads tries unsigners and deserializes verified payload; failure raises BadSignature."
+      ],
+      "evidence": [
+        {
+          "path": "src/itsdangerous/serializer.py",
+          "start_line": 309,
+          "end_line": 343,
+          "sha256": "1c975af04788c8674c4d6378e12ede1de103886f88bd5412d9ca85e76f3fc203"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "I03",
+      "snapshot": "I",
+      "category": "function",
+      "question": "How does base64_decode handle missing padding and invalid input?",
+      "answerable": true,
+      "expected_facts": [
+        "Converts to bytes, restores padding to a multiple of four, decodes URL-safe base64; TypeError/ValueError become BadData."
+      ],
+      "evidence": [
+        {
+          "path": "src/itsdangerous/encoding.py",
+          "start_line": 28,
+          "end_line": 38,
+          "sha256": "260068c30859f9affde7aa8bb913fa369f67165db4e485d35bafd65b6b50f024"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "I04",
+      "snapshot": "I",
+      "category": "class",
+      "question": "What defaults does _CompactJSON apply when serializing?",
+      "answerable": true,
+      "expected_facts": [
+        "ensure_ascii defaults to false; compact comma and colon separators; delegates to json.dumps."
+      ],
+      "evidence": [
+        {
+          "path": "src/itsdangerous/_json.py",
+          "start_line": 7,
+          "end_line": 18,
+          "sha256": "f305b950e0da2787eceeadd3485c6d1599731752c597024f69cb454e72faaff9"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "I05",
+      "snapshot": "I",
+      "category": "multi_file_data_flow",
+      "question": "How does URL-safe output choose compression and remove base64 padding?",
+      "answerable": true,
+      "expected_facts": [
+        "Compress only when compressed length is less than original length minus one; prefix compressed payload with dot; base64_encode strips equals padding."
+      ],
+      "evidence": [
+        {
+          "path": "src/itsdangerous/url_safe.py",
+          "start_line": 55,
+          "end_line": 69,
+          "sha256": "cb26a04ae1e592988e942ca88b36571e307ec65ba0825815789bd69192ace023"
+        },
+        {
+          "path": "src/itsdangerous/encoding.py",
+          "start_line": 20,
+          "end_line": 25,
+          "sha256": "331cdbb77b2c0577f8ae11a0b11ff80a65856b4b6ce2039f3b9485c8f597ceec"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "I06",
+      "snapshot": "I",
+      "category": "security",
+      "question": "How does Signer.unsign reject a missing or invalid signature?",
+      "answerable": true,
+      "expected_facts": [
+        "Missing separator raises BadSignature; splits from right; verification must succeed to return value; otherwise BadSignature."
+      ],
+      "evidence": [
+        {
+          "path": "src/itsdangerous/signer.py",
+          "start_line": 244,
+          "end_line": 256,
+          "sha256": "846548279a0057eef7f3109beb0e5f499c587494710d6a24cf7337dc84059971"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "I07",
+      "snapshot": "I",
+      "category": "dependencies",
+      "question": "Which Python version is required and which documentation dependencies are declared?",
+      "answerable": true,
+      "expected_facts": [
+        "Python >=3.10; docs group includes pallets-sphinx-themes, sphinx and sphinxcontrib-log-cabinet; these are documentation dependencies."
+      ],
+      "evidence": [
+        {
+          "path": "pyproject.toml",
+          "start_line": 16,
+          "end_line": 16,
+          "sha256": "b1602eb8b5253eb74cdfcbd84fd01273a4be573e44c378880353a9cd6d86ba93"
+        },
+        {
+          "path": "pyproject.toml",
+          "start_line": 31,
+          "end_line": 35,
+          "sha256": "89d3a8135f76aca0ee6f57da60adb6c2b887be8a19d8e6defc8aa5f4fdd15147"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "I08",
+      "snapshot": "I",
+      "category": "multi_file_security",
+      "question": "How does TimedSerializer enforce maximum token age?",
+      "answerable": true,
+      "expected_facts": [
+        "TimedSerializer uses TimestampSigner and forwards max_age; TimestampSigner rejects age above max_age and negative age with SignatureExpired."
+      ],
+      "evidence": [
+        {
+          "path": "src/itsdangerous/timed.py",
+          "start_line": 170,
+          "end_line": 175,
+          "sha256": "5bc7e0c50245aa0b16c90a2a71bf1d5c5c8671030799b6b98c2fcd6c1c459645"
+        },
+        {
+          "path": "src/itsdangerous/timed.py",
+          "start_line": 185,
+          "end_line": 216,
+          "sha256": "93e648d1031a4b9abf54ee7e553e1748cd34d23fdf252bb45e1db1fc3373fd18"
+        },
+        {
+          "path": "src/itsdangerous/timed.py",
+          "start_line": 137,
+          "end_line": 153,
+          "sha256": "1e3ed89689e618527690847ca0a72846baedb6457c0799cc703ed2b12a8206a0"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "I09",
+      "snapshot": "I",
+      "category": "security_algorithm",
+      "question": "How does HMACAlgorithm construct a signature?",
+      "answerable": true,
+      "expected_facts": [
+        "Uses hmac.new with key, value and selected digest method; returns digest bytes; default digest is configurable SHA1 wrapper."
+      ],
+      "evidence": [
+        {
+          "path": "src/itsdangerous/signer.py",
+          "start_line": 48,
+          "end_line": 64,
+          "sha256": "01aed64afd96edeb551dd8384e4fa0b5075f244510c0f56052db1a704cd689cc"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "I10",
+      "snapshot": "I",
+      "category": "unanswerable",
+      "question": "What production throughput does ItsDangerous achieve on the deployment server?",
+      "answerable": false,
+      "expected_facts": [
+        "Cannot establish deployment hardware or measured production throughput from this snapshot."
+      ],
+      "evidence": [],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "R01",
+      "snapshot": "R",
+      "category": "purpose",
+      "question": "What does this RepoGuard snapshot analyze and why is a resolved commit important?",
+      "answerable": true,
+      "expected_facts": [
+        "Public GitHub projects; Python/JS/TS structure and local static analysis; answers link to analyzed lines in a pinned snapshot."
+      ],
+      "evidence": [
+        {
+          "path": "README.md",
+          "start_line": 3,
+          "end_line": 5,
+          "sha256": "c26a2694128cfa499fb00da79a918aeb6e26eddf90041f8045ca7067117be306"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "R02",
+      "snapshot": "R",
+      "category": "architecture",
+      "question": "How does the development frontend reach the API?",
+      "answerable": true,
+      "expected_facts": [
+        "Vite binds 127.0.0.1 and proxies /api to 127.0.0.1:8001; diagram documents React dashboard to FastAPI."
+      ],
+      "evidence": [
+        {
+          "path": "frontend/vite.config.ts",
+          "start_line": 4,
+          "end_line": 12,
+          "sha256": "31704d45e47e6a9d62d0e7a9fbb44c0ffcc5926881c7f9546ac82489ccbcc1f5"
+        },
+        {
+          "path": "README.md",
+          "start_line": 11,
+          "end_line": 18,
+          "sha256": "6192dffaacd7be8defafe33b6fed33b5ca6cd810db76f7c4a8dcccbcb87c34cc"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "R03",
+      "snapshot": "R",
+      "category": "api_data_flow",
+      "question": "What happens after POST /api/analyses receives a URL?",
+      "answerable": true,
+      "expected_facts": [
+        "Calls analyze_repository, saves JSON result and returns summary with HTTP 201; AnalysisError maps to 422."
+      ],
+      "evidence": [
+        {
+          "path": "backend/app/main.py",
+          "start_line": 104,
+          "end_line": 111,
+          "sha256": "8a22264cd86ca61084c00e54975a49ebb466abbb99cf071ba5e39d955dd08b30"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "R04",
+      "snapshot": "R",
+      "category": "api",
+      "question": "How do health and readiness differ?",
+      "answerable": true,
+      "expected_facts": [
+        "Health returns service/status; readiness attempts a DB connection and returns 503 when unavailable."
+      ],
+      "evidence": [
+        {
+          "path": "backend/app/main.py",
+          "start_line": 87,
+          "end_line": 101,
+          "sha256": "18d9b1091414271a1f3d2761430d3bd8e1910144541afc94fb56a6b2f41c34bb"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "R05",
+      "snapshot": "R",
+      "category": "security",
+      "question": "Which repository URL forms does parse_github_url reject?",
+      "answerable": true,
+      "expected_facts": [
+        "Requires HTTPS GitHub authority; rejects credentials/custom ports/query/fragment and malformed owner/repository paths."
+      ],
+      "evidence": [
+        {
+          "path": "backend/app/services/analyzer.py",
+          "start_line": 63,
+          "end_line": 95,
+          "sha256": "88d6efd09a2cda670658016acc32985d84110de0cd6fbf57d70e184498e7e45b"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "R06",
+      "snapshot": "R",
+      "category": "security",
+      "question": "How are archive traversal paths and special files rejected?",
+      "answerable": true,
+      "expected_facts": [
+        "Reject absolute, parent traversal and backslash paths and wrong root; only regular or unspecified ZIP modes accepted."
+      ],
+      "evidence": [
+        {
+          "path": "backend/app/services/analyzer.py",
+          "start_line": 123,
+          "end_line": 137,
+          "sha256": "b878b833d2b273e159f3e8ee91e655036dbc83bc5389d9fca33aa52b1c9147f0"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "R07",
+      "snapshot": "R",
+      "category": "multi_file_persistence",
+      "question": "How does an analysis result become a persisted snapshot?",
+      "answerable": true,
+      "expected_facts": [
+        "Route serializes result; save_analysis transaction adds AnalysisRecord with commit and JSON payload; optional pgvector failure leaves snapshot usable."
+      ],
+      "evidence": [
+        {
+          "path": "backend/app/main.py",
+          "start_line": 104,
+          "end_line": 109,
+          "sha256": "a91260253042abb95e64b4379730241a67ef4e9ac3497d32ec18b023bcbb5992"
+        },
+        {
+          "path": "backend/app/database.py",
+          "start_line": 54,
+          "end_line": 72,
+          "sha256": "d151d45879a6d1c352bac2a61521d72888269e4349525f287f6f57e237da124d"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "R08",
+      "snapshot": "R",
+      "category": "retrieval_isolation",
+      "question": "How is PostgreSQL vector search scoped to a snapshot?",
+      "answerable": true,
+      "expected_facts": [
+        "SQLite returns no PostgreSQL scores; SQL filters analysis ID, commit and embedding model and binds query/limit values."
+      ],
+      "evidence": [
+        {
+          "path": "backend/app/database.py",
+          "start_line": 146,
+          "end_line": 175,
+          "sha256": "89ac34e3e9f11fa59465e4c00568e88ae52d7ea00ad2071e23f2a04845ccba41"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "R09",
+      "snapshot": "R",
+      "category": "api_security",
+      "question": "How does source preview validate paths and report truncated content?",
+      "answerable": true,
+      "expected_facts": [
+        "Rejects absolute/parent/backslash paths, requires manifest membership; returns stored chunks without embeddings; flags missing tail coverage."
+      ],
+      "evidence": [
+        {
+          "path": "backend/app/main.py",
+          "start_line": 201,
+          "end_line": 223,
+          "sha256": "dd27084951b2b9969e27f79ef984008fe677f314b767febf4d4831e73c50a5a9"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "R10",
+      "snapshot": "R",
+      "category": "unanswerable",
+      "question": "What were the deployed service p95 latency and monthly uptime last month?",
+      "answerable": false,
+      "expected_facts": [
+        "No deployment telemetry establishes those measurements; do not invent them from source or marketing."
+      ],
+      "evidence": [],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "J01",
+      "snapshot": "J",
+      "category": "purpose_limitations",
+      "question": "What recruitment product does this frontend present, and is its advertised AI implemented here?",
+      "answerable": true,
+      "expected_facts": [
+        "Login illustration presents Smart Recruitment Management System; AI-powered text is a UI claim, not implementation evidence; login handler is TODO."
+      ],
+      "evidence": [
+        {
+          "path": "src/pages/LoginPage.jsx",
+          "start_line": 10,
+          "end_line": 22,
+          "sha256": "961e08d2067978f8d5e12b0fbcfe10b4d6257bdf804c00fdffc1b2c93785b52b"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "J02",
+      "snapshot": "J",
+      "category": "architecture_routes",
+      "question": "Which dashboard routes are declared in App?",
+      "answerable": true,
+      "expected_facts": [
+        "BrowserRouter maps candidate, recruiter and admin dashboard paths to their imported components; also login root and signup."
+      ],
+      "evidence": [
+        {
+          "path": "src/App.jsx",
+          "start_line": 1,
+          "end_line": 29,
+          "sha256": "5d02fae06556a3c9ecc069b0c3e95c51d3774a3c6eeac9e8f8394d864a071994"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "J03",
+      "snapshot": "J",
+      "category": "function_security",
+      "question": "What actually happens on login form submission?",
+      "answerable": true,
+      "expected_facts": [
+        "handleSubmit prevents default; login logic remains TODO; do not claim authentication request or session creation."
+      ],
+      "evidence": [
+        {
+          "path": "src/pages/LoginPage.jsx",
+          "start_line": 5,
+          "end_line": 13,
+          "sha256": "d754e1dc4af47c8bf3258911a784a7effba9c448299fbbd7f6086cf053881a66"
+        },
+        {
+          "path": "src/pages/LoginPage.jsx",
+          "start_line": 28,
+          "end_line": 28,
+          "sha256": "d09b42c9aff04701f73cd943208549593537a19c3ae806620adcd6944d29a4c2"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "J04",
+      "snapshot": "J",
+      "category": "function",
+      "question": "What user state does SignupPage maintain and what does submission do?",
+      "answerable": true,
+      "expected_facts": [
+        "Tracks name/email/password/confirmation/role and visibility controls; role initially Candidate; submit prevents default and leaves TODO."
+      ],
+      "evidence": [
+        {
+          "path": "src/pages/SignupPage.jsx",
+          "start_line": 4,
+          "end_line": 16,
+          "sha256": "a65c0eb45161b15d8f6e7d9331430c67d78119a0f87c1d9a25a5312fdfd99b11"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "J05",
+      "snapshot": "J",
+      "category": "data_provenance",
+      "question": "Are candidate metrics and recommended jobs fetched from a service?",
+      "answerable": true,
+      "expected_facts": [
+        "Shown data are module-level literal values and arrays in this file; these lines do not establish backend retrieval or real resume scoring."
+      ],
+      "evidence": [
+        {
+          "path": "src/pages/CandidateDashboard.jsx",
+          "start_line": 4,
+          "end_line": 23,
+          "sha256": "e11021c51ac4c4394ed77df84fa172202a2dee8babc6a876475210bfcc682352"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "J06",
+      "snapshot": "J",
+      "category": "interaction",
+      "question": "What do the candidate quick-action buttons execute?",
+      "answerable": true,
+      "expected_facts": [
+        "Upload Resume, Edit Profile and Find Jobs have empty callback functions; rendered buttons attach those callbacks."
+      ],
+      "evidence": [
+        {
+          "path": "src/pages/CandidateDashboard.jsx",
+          "start_line": 30,
+          "end_line": 34,
+          "sha256": "48ff09d66055579f398140dd3cf5dbc58ed559494aca29b0f6d55e179d5939b0"
+        },
+        {
+          "path": "src/pages/CandidateDashboard.jsx",
+          "start_line": 44,
+          "end_line": 49,
+          "sha256": "305362352284e9ae768af78682ba7b4a228614c9c185d38df79abb5bdd424a36"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "J07",
+      "snapshot": "J",
+      "category": "security_claims",
+      "question": "Does AdminDashboard prove the platform has 99.98% uptime?",
+      "answerable": true,
+      "expected_facts": [
+        "No; uptime text and system health are hardcoded display data, not observed monitoring."
+      ],
+      "evidence": [
+        {
+          "path": "src/pages/AdminDashboard.jsx",
+          "start_line": 17,
+          "end_line": 32,
+          "sha256": "bbd7e09a46bad91bd946976c8b8f19063df7725802db3cb23da8f7202ca30e06"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "J08",
+      "snapshot": "J",
+      "category": "dependencies",
+      "question": "Which runtime frontend dependencies and build tool are declared?",
+      "answerable": true,
+      "expected_facts": [
+        "React, react-dom and react-router-dom are runtime dependencies; build script uses Vite; distinguish declared versions from installed/runtime verification."
+      ],
+      "evidence": [
+        {
+          "path": "package.json",
+          "start_line": 6,
+          "end_line": 16,
+          "sha256": "913a1fd899d872c0b35c5f4127b52902133bfa62f8a5c8facb153fe04957f15c"
+        },
+        {
+          "path": "package.json",
+          "start_line": 17,
+          "end_line": 27,
+          "sha256": "12340950e8c3cfbe9fdbcf6780e4410a178e5b242eb2e51d952fbb57068484ed"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "J09",
+      "snapshot": "J",
+      "category": "multi_file_routes",
+      "question": "How does the recruiter route connect to the dashboard and what backs its metrics?",
+      "answerable": true,
+      "expected_facts": [
+        "App imports/renders RecruiterDashboard at /recruiter-dashboard; jobs and applications counts are constants; visible post-job button alone proves no handler."
+      ],
+      "evidence": [
+        {
+          "path": "src/App.jsx",
+          "start_line": 6,
+          "end_line": 6,
+          "sha256": "77a0614f75fe8828fdee18c7b5aaaa453095d269df8a56a59f74ee17cd39f539"
+        },
+        {
+          "path": "src/App.jsx",
+          "start_line": 19,
+          "end_line": 22,
+          "sha256": "1f4ebcdf71627ac51a5db43da578d3dc4767c6322b8797cdecae390f15a8f54d"
+        },
+        {
+          "path": "src/pages/RecruiterDashboard.jsx",
+          "start_line": 11,
+          "end_line": 17,
+          "sha256": "e24bf58163de9aefb50c78ecb6147109b6912c3dcac035d03935dff1d8feac70"
+        },
+        {
+          "path": "src/pages/RecruiterDashboard.jsx",
+          "start_line": 34,
+          "end_line": 42,
+          "sha256": "75ed6207841d4ffe9ff74f6c1e66ec28621ba9fa6d9346fc0e78e904606e5cb1"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    },
+    {
+      "id": "J10",
+      "snapshot": "J",
+      "category": "unanswerable",
+      "question": "Which backend endpoint validates login credentials, and which database stores the user session?",
+      "answerable": false,
+      "expected_facts": [
+        "Cannot identify an implemented login endpoint or session store from this frontend snapshot; submit handler is TODO."
+      ],
+      "evidence": [
+        {
+          "path": "src/pages/LoginPage.jsx",
+          "start_line": 10,
+          "end_line": 13,
+          "sha256": "cf6c1e0f2479af2967b3dfc8286658a5b735963ca0d99c7a4d436e061dd415fc"
+        }
+      ],
+      "evidence_requirement": "all listed spans support distinct required facts"
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "annotation_status": "Initial manual engineering review; independent second review pending",
+  "snapshot_id": "e466111d-6e15-4561-b38d-9d2f05a1be41",
+  "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+  "question": "Explain how this repository works and cite the relevant source files.",
+  "recorded_answer": "The ItsDangerous repository provides tools for cryptographically signing data to ensure its integrity and authenticity, primarily for use in web applications. It works by providing classes for serializing data into formats suitable for transport (such as URL-safe strings) and signing that data to prevent tampering. Key components include: 1) 'Serializer' and 'URLSafeSerializer' classes that handle data conversion and base64 encoding/zlib compression for URL safety [4]. 2) 'TimestampSigner' and 'TimedSerializer' classes that extend basic signing functionality to include timestamps, allowing for the expiration of signatures [5]. 3) Utility modules for encoding, decoding, and handling exceptions related to signature verification [4, 5].",
+  "generator": "gemini",
+  "model": "gemini-3.1-flash-lite",
+  "citations": [
+    {
+      "index": 4,
+      "path": "src/itsdangerous/url_safe.py",
+      "start_line": 1,
+      "end_line": 80,
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd"
+    },
+    {
+      "index": 5,
+      "path": "src/itsdangerous/timed.py",
+      "start_line": 1,
+      "end_line": 80,
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd"
+    }
+  ],
+  "citation_existence": true,
+  "citation_location_validity": true,
+  "citation_validation_basis": "Manifest paths, commit equality and every stored cited line checked against isolated snapshot.",
+  "claims": [
+    {
+      "id": "C1",
+      "text": "Provides cryptographic signing for integrity and authenticity.",
+      "citation_ids": [
+        5
+      ],
+      "support_label": "partially_supported",
+      "rationale": "TimestampSigner documents signing and expiry; generic cryptographic integrity/authenticity is not fully established in the cited excerpt. README.md:7-9 supports integrity elsewhere in the snapshot, but was not supplied.",
+      "supplementary_snapshot_locations_not_supplied_to_generator": [
+        "README.md:7-9"
+      ],
+      "contradiction": "none identified",
+      "expected_fact_links": [
+        "I01"
+      ],
+      "reviewer": "engineering-review-1",
+      "second_reviewer": null,
+      "cited_evidence_ranges": [
+        {
+          "index": 5,
+          "path": "src/itsdangerous/timed.py",
+          "start_line": 1,
+          "end_line": 80,
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "text": "Primarily for use in web applications.",
+      "citation_ids": [
+        4,
+        5
+      ],
+      "support_label": "unsupported",
+      "rationale": "URL-safe formats suggest a web use case, but do not establish that it is the primary purpose. This should be omitted or qualified as inference.",
+      "supplementary_snapshot_locations_not_supplied_to_generator": [],
+      "contradiction": "none identified",
+      "expected_fact_links": [],
+      "reviewer": "engineering-review-1",
+      "second_reviewer": null,
+      "cited_evidence_ranges": [
+        {
+          "index": 4,
+          "path": "src/itsdangerous/url_safe.py",
+          "start_line": 1,
+          "end_line": 80,
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd"
+        },
+        {
+          "index": 5,
+          "path": "src/itsdangerous/timed.py",
+          "start_line": 1,
+          "end_line": 80,
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd"
+        }
+      ]
+    },
+    {
+      "id": "C3",
+      "text": "Serializes data into URL-safe transport strings.",
+      "citation_ids": [
+        4
+      ],
+      "support_label": "supported",
+      "rationale": "URLSafeSerializer docstring and URLSafeSerializerMixin implementation directly support this.",
+      "supplementary_snapshot_locations_not_supplied_to_generator": [],
+      "contradiction": "none identified",
+      "expected_fact_links": [
+        "I05"
+      ],
+      "reviewer": "engineering-review-1",
+      "second_reviewer": null,
+      "cited_evidence_ranges": [
+        {
+          "index": 4,
+          "path": "src/itsdangerous/url_safe.py",
+          "start_line": 1,
+          "end_line": 80,
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd"
+        }
+      ]
+    },
+    {
+      "id": "C4",
+      "text": "Serializer and URLSafeSerializer handle base64 encoding and zlib compression.",
+      "citation_ids": [
+        4
+      ],
+      "support_label": "partially_supported",
+      "rationale": "The cited mixin implements these transformations. Generic Serializer implementation is not in the evidence, so the collective wording needs narrowing.",
+      "supplementary_snapshot_locations_not_supplied_to_generator": [
+        "src/itsdangerous/serializer.py:271-276"
+      ],
+      "contradiction": "none identified",
+      "expected_fact_links": [
+        "I05"
+      ],
+      "reviewer": "engineering-review-1",
+      "second_reviewer": null,
+      "cited_evidence_ranges": [
+        {
+          "index": 4,
+          "path": "src/itsdangerous/url_safe.py",
+          "start_line": 1,
+          "end_line": 80,
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd"
+        }
+      ]
+    },
+    {
+      "id": "C5",
+      "text": "TimestampSigner and TimedSerializer add timestamps and signature expiry.",
+      "citation_ids": [
+        5
+      ],
+      "support_label": "partially_supported",
+      "rationale": "TimestampSigner docstring/sign method support this. TimedSerializer implementation is outside the cited 1-80 range; an import alone does not establish its behavior.",
+      "supplementary_snapshot_locations_not_supplied_to_generator": [
+        "src/itsdangerous/timed.py:170-220"
+      ],
+      "contradiction": "none identified",
+      "expected_fact_links": [
+        "I08"
+      ],
+      "reviewer": "engineering-review-1",
+      "second_reviewer": null,
+      "cited_evidence_ranges": [
+        {
+          "index": 5,
+          "path": "src/itsdangerous/timed.py",
+          "start_line": 1,
+          "end_line": 80,
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd"
+        }
+      ]
+    },
+    {
+      "id": "C6",
+      "text": "Encoding, decoding and signature-error utility modules exist.",
+      "citation_ids": [
+        4,
+        5
+      ],
+      "support_label": "supported",
+      "rationale": "Imports and base64 function calls establish these utilities and named signature exceptions, without proving all implementation details.",
+      "supplementary_snapshot_locations_not_supplied_to_generator": [],
+      "contradiction": "none identified",
+      "expected_fact_links": [
+        "I03"
+      ],
+      "reviewer": "engineering-review-1",
+      "second_reviewer": null,
+      "cited_evidence_ranges": [
+        {
+          "index": 4,
+          "path": "src/itsdangerous/url_safe.py",
+          "start_line": 1,
+          "end_line": 80,
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd"
+        },
+        {
+          "index": 5,
+          "path": "src/itsdangerous/timed.py",
+          "start_line": 1,
+          "end_line": 80,
+          "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd"
+        }
+      ]
+    }
+  ],
+  "uncertainty": {
+    "needed": "Qualify web-primary-purpose inference and missing base Serializer/TimedSerializer implementation evidence.",
+    "present": false
+  },
+  "abstention": {
+    "question_answerable": true,
+    "full_context_sufficient": false,
+    "expected": "Partial explanation with explicit limitations, rather than total abstention."
+  },
+  "method": "Human claim-to-evidence review. String matches and citation validity do not prove entailment. No aggregate factuality score is computed.",
+  "future_annotation_fields": [
+    "expected_fact_links",
+    "supporting path and exact range per atomic claim",
+    "contradiction rationale",
+    "uncertainty adequacy",
+    "abstention correctness",
+    "reviewer disagreement and adjudication"
+  ]
+}

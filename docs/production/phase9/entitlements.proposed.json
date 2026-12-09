@@ -1,0 +1,48 @@
+{
+  "status": "PROPOSAL_ONLY_NOT_LOADED_BY_APPLICATION",
+  "policy_version": "phase9-review-v1",
+  "global": {
+    "active_analyses": 2,
+    "active_indexing_jobs": 1,
+    "active_qa": 4,
+    "active_password_hashes": 2,
+    "external_generation_enabled": false,
+    "analysis_deadline_seconds": 90,
+    "indexing_cooperative_deadline_seconds": 120
+  },
+  "plans": {
+    "free": {
+      "enabled": true,
+      "analysis_attempts_per_utc_day": 3,
+      "qa_requests_per_utc_day": 20,
+      "generation_attempts_per_utc_day": 5,
+      "embedding_new_chunks_per_utc_day": 1000,
+      "stored_analyses": 5,
+      "active_analyses": 1,
+      "active_indexing_jobs": 1,
+      "active_qa": 1
+    },
+    "pro": {
+      "enabled": true,
+      "analysis_attempts_per_utc_day": 15,
+      "qa_requests_per_utc_day": 100,
+      "generation_attempts_per_utc_day": 25,
+      "embedding_new_chunks_per_utc_day": 5000,
+      "stored_analyses": 50,
+      "active_analyses": 1,
+      "active_indexing_jobs": 1,
+      "active_qa": 1
+    },
+    "team": {
+      "enabled": false,
+      "reason": "Reserved; no team identity, collaboration or paid activation implemented."
+    }
+  },
+  "notes": [
+    "Illustrative admission caps for review; not measured capacity or paid promises.",
+    "No public plan selection; new accounts free.",
+    "No prices, token estimates or cost estimates.",
+    "External generation stays disabled until an operator explicitly enables it.",
+    "Per-IP and per-account short-window admission limits required in addition to daily quotas."
+  ]
+}

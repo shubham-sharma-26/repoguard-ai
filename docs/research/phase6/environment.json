@@ -1,0 +1,80 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.7",
+  "runtime_versions": {
+    "onnxruntime": "1.23.2",
+    "tokenizers": "0.22.2",
+    "numpy": "2.2.6"
+  },
+  "original_history_count": 8,
+  "original_history": [
+    {
+      "id": "e41a0c1e-353a-42f5-bfb2-6330198162dc",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd"
+    },
+    {
+      "id": "5eaf16d7-9a11-4b00-a11f-8fb6978a9561",
+      "commit_sha": "f2556048ea9e37d2cfab2c5375f257dad5c9c402"
+    },
+    {
+      "id": "4f1b81a9-4c5b-4cd3-ac91-267ff8715085",
+      "commit_sha": "f2556048ea9e37d2cfab2c5375f257dad5c9c402"
+    },
+    {
+      "id": "bd738beb-73a6-4460-aaa7-a4436eeb2802",
+      "commit_sha": "f2556048ea9e37d2cfab2c5375f257dad5c9c402"
+    },
+    {
+      "id": "82834e87-a886-4265-9e09-c9a198415df8",
+      "commit_sha": "f2556048ea9e37d2cfab2c5375f257dad5c9c402"
+    },
+    {
+      "id": "6db79da7-d255-4b25-b7bd-f6323fd95e6c",
+      "commit_sha": "f2556048ea9e37d2cfab2c5375f257dad5c9c402"
+    },
+    {
+      "id": "61d53d03-6a07-45a1-926a-abcc3d3c50ec",
+      "commit_sha": "f2556048ea9e37d2cfab2c5375f257dad5c9c402"
+    },
+    {
+      "id": "d62fe64e-464e-40b4-a455-c7dc9f49c79b",
+      "commit_sha": "8f315537f08b1ce01dcd0dc23c42c97946a50567"
+    }
+  ],
+  "index_cache_models": [
+    [
+      "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a:onnx-fp32:cls:l2:512:qprefix-v1",
+      221
+    ]
+  ],
+  "isolated_database_bytes": 4964352,
+  "model_files": {
+    "model": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "files": {
+      "onnx/model.onnx": {
+        "size": 133093490,
+        "sha256": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35"
+      },
+      "tokenizer.json": {
+        "size": 711396,
+        "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+      }
+    }
+  },
+  "candidate_hashes": {
+    "5eaf16d7-9a11-4b00-a11f-8fb6978a9561": "0b18a07b533324fbeb8dbde5dc86b521221c4525c7fd1898470e54a3d1556b8c",
+    "d62fe64e-464e-40b4-a455-c7dc9f49c79b": "6e843bb3eec1196f98e5cd35975756f6b389580d9663e452d5638179ed235271",
+    "e466111d-6e15-4561-b38d-9d2f05a1be41": "0c044e5c9e97f68c85f7eb98916ff5c67b07ac8d08805add5c87f95c64b85308"
+  },
+  "benchmark_sha256": "3cf2aa473a1f80067c10c1b75ad69dec6fd290a1ff00e9ae7649a13cb70d47af",
+  "comparability": "Same stored chunk corpus, source ranges, benchmark, similarity threshold, character budgets and evaluation machine for every arm. No provider API calls.",
+  "hardware_preflight": {
+    "physical_ram_gib": 15.33,
+    "available_ram_gib": 2.62,
+    "disk_free_gib": 22.7
+  },
+  "core_packages_modified": false,
+  "optional_wheels_download_estimate_mb": 42,
+  "measurements_note": "Metadata captured after experiments; original raw result files are preserved unchanged."
+}

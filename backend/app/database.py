@@ -2,8 +2,22 @@ import json
 import logging
 from datetime import datetime
 
-from sqlalchemy import DateTime, String, Text, create_engine, select
+from sqlalchemy import (
+    DateTime,
+    ForeignKey,
+    Index,
+    MetaData,
+    String,
+    Table,
+    Text,
+    bindparam,
+    create_engine,
+    event,
+    inspect,
+    select,
+)
 from sqlalchemy import text as sql_text
+from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, sessionmaker
 
 from app.core.config import get_settings
@@ -24,6 +38,9 @@ class AnalysisRecord(Base):
     status: Mapped[str] = mapped_column(String(24), index=True)
     analyzed_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), index=True)
     payload: Mapped[str] = mapped_column(Text)
+    user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"))
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime)
+    __table_args__ = (Index("ix_analysis_runs_user_date", "user_id", "analyzed_at"),)
 
 
 def _database_url() -> str:
@@ -33,43 +50,100 @@ def _database_url() -> str:
 def _make_engine():
     settings = get_settings()
     url = _database_url()
-    kwargs = {"check_same_thread": False} if url.startswith("sqlite") else {}
+    connect_args = {"check_same_thread": False} if url.startswith("sqlite") else {}
+    pool_options = {}
     if url.startswith("postgresql"):
         timeout_seconds = max(1, min(90, int(settings.rag_request_timeout)))
-        kwargs["connect_args"] = {
+        connect_args = {
             "connect_timeout": timeout_seconds,
             "options": f"-c statement_timeout={timeout_seconds * 1000}",
         }
-    return create_engine(url, connect_args=kwargs, pool_pre_ping=True)
+        pool_options = {"pool_size": 5, "max_overflow": 0, "pool_timeout": 5, "pool_recycle": 1800}
+    return create_engine(url, connect_args=connect_args, pool_pre_ping=True, **pool_options)
 
 
 engine = _make_engine()
 SessionLocal = sessionmaker(engine, expire_on_commit=False)
 
 
+@event.listens_for(Engine, "connect")
+def _foreign_keys(connection, _):
+    import sqlite3
+
+    if isinstance(connection, sqlite3.Connection):
+        connection.execute("PRAGMA foreign_keys=ON")
+
+
 def init_db() -> None:
-    Base.metadata.create_all(engine)
+    from app.saas.context import runtime
+
+    cfg = runtime.get() or get_settings()
+    if cfg.deployment_mode == "saas":
+        return  # Schema readiness is checked at startup, never migrated by a request.
+    if not inspect(engine).has_table("analysis_runs"):
+        # Local history keeps its original schema; no SaaS tables are auto-created.
+        metadata = MetaData()
+        Table(
+            "analysis_runs",
+            metadata,
+            *[
+                column._copy()
+                for column in AnalysisRecord.__table__.columns
+                if column.name not in {"user_id", "deleted_at"}
+            ],
+        ).create(engine)
+
+
+def _lock_active_owner(connection, user):
+    if user is None:
+        return
+    from app.saas.models import User
+
+    if engine.dialect.name == "sqlite":
+        connection.exec_driver_sql("BEGIN IMMEDIATE")
+    active = connection.execute(select(User.id).where(
+        User.id == user["id"], User.status == "active", User.deletion_requested_at.is_(None)
+    ).with_for_update()).first()
+    if not active:
+        raise RuntimeError("Account no longer active; persistence refused.")
 
 
 def save_analysis(payload: dict) -> None:
+    from app.saas.context import principal
+
     init_db()
-    with SessionLocal.begin() as session:
-        session.add(
-            AnalysisRecord(
-                id=payload["id"],
-                owner=payload["owner"],
-                name=payload["name"],
-                commit_sha=payload["commit_sha"],
-                status=payload["status"],
-                analyzed_at=datetime.fromisoformat(payload["analyzed_at"].replace("Z", "+00:00")),
-                payload=json.dumps(payload),
-            )
+    user = principal.get()
+    from app.saas.context import runtime
+
+    if (runtime.get() or get_settings()).deployment_mode == "saas" and user is None:
+        raise RuntimeError("Authenticated storage context is required.")
+    columns = "id, owner, name, commit_sha, status, analyzed_at, payload"
+    values = ":id, :owner, :name, :commit_sha, :status, :analyzed_at, :payload"
+    parameters = {key: payload[key] for key in ("id", "owner", "name", "commit_sha", "status")}
+    parameters.update(
+        analyzed_at=datetime.fromisoformat(payload["analyzed_at"].replace("Z", "+00:00")),
+        payload=json.dumps(payload),
+    )
+    if user:
+        columns += ", user_id"
+        values += ", :user_id"
+        parameters["user_id"] = user["id"]
+    with engine.begin() as connection:
+        _lock_active_owner(connection, user)
+        connection.execute(
+            sql_text(f"INSERT INTO analysis_runs ({columns}) VALUES ({values})").bindparams(
+                bindparam("analyzed_at", type_=DateTime(timezone=True))
+            ),
+            parameters,
         )
     if engine.dialect.name == "postgresql":
         try:
             _save_postgres_vectors(payload)
         except Exception as exc:
-            logger.warning("pgvector storage unavailable (%s); persisted snapshot remains usable", type(exc).__name__)
+            logger.warning(
+                "pgvector storage unavailable (%s); persisted snapshot remains usable",
+                type(exc).__name__,
+            )
 
 
 def _vector_table(dimensions: int) -> str:
@@ -125,6 +199,15 @@ def _save_postgres_vectors(payload: dict) -> None:
         "embedding=EXCLUDED.embedding"
     )
     with engine.begin() as connection:
+        from app.saas.context import principal
+
+        user = principal.get()
+        _lock_active_owner(connection, user)
+        if user and not connection.execute(select(AnalysisRecord.id).where(
+            AnalysisRecord.id == payload["id"], AnalysisRecord.user_id == user["id"],
+            AnalysisRecord.deleted_at.is_(None), AnalysisRecord.commit_sha == payload["commit_sha"]
+        )).first():
+            raise RuntimeError("Snapshot no longer active; vector persistence refused.")
         for index, chunk in embedded:
             if len(chunk["embedding"]) != dimensions:
                 continue
@@ -138,7 +221,9 @@ def _save_postgres_vectors(payload: dict) -> None:
                     "start_line": chunk["start_line"],
                     "end_line": chunk["end_line"],
                     "embedding_model": chunk["embedding_model"],
-                    "embedding": "[" + ",".join(str(float(value)) for value in chunk["embedding"]) + "]",
+                    "embedding": "["
+                    + ",".join(str(float(value)) for value in chunk["embedding"])
+                    + "]",
                 },
             )
 
@@ -174,21 +259,51 @@ def search_snapshot_vectors(
             )
             return {int(row.chunk_index): float(row.score) for row in rows}
     except Exception as exc:
-        logger.info("pgvector query unavailable (%s); using snapshot cosine fallback", type(exc).__name__)
+        logger.info(
+            "pgvector query unavailable (%s); using snapshot cosine fallback", type(exc).__name__
+        )
         return None
 
 
 def get_analysis(analysis_id: str) -> dict | None:
+    from app.saas.context import principal
+
     init_db()
-    with SessionLocal() as session:
-        record = session.get(AnalysisRecord, analysis_id)
-        return json.loads(record.payload) if record else None
+    user = principal.get()
+    from app.saas.context import runtime
+
+    if (runtime.get() or get_settings()).deployment_mode == "saas" and user is None:
+        raise RuntimeError("Authenticated storage context is required.")
+    predicate = " AND user_id=:user_id AND deleted_at IS NULL" if user else ""
+    with engine.connect() as connection:
+        row = connection.execute(
+            sql_text("SELECT payload FROM analysis_runs WHERE id=:id" + predicate),
+            {"id": analysis_id, "user_id": user["id"] if user else None},
+        ).first()
+        return json.loads(row[0]) if row else None
 
 
 def list_analyses(limit: int = 50) -> list[dict]:
+    from app.saas.context import principal
+
     init_db()
-    with SessionLocal() as session:
-        records = session.scalars(
-            select(AnalysisRecord).order_by(AnalysisRecord.analyzed_at.desc()).limit(limit)
+    user = principal.get()
+    from app.saas.context import runtime
+
+    if (runtime.get() or get_settings()).deployment_mode == "saas" and user is None:
+        raise RuntimeError("Authenticated storage context is required.")
+    predicate = " WHERE user_id=:user_id AND deleted_at IS NULL" if user else ""
+    with engine.connect() as connection:
+        rows = connection.execute(
+            sql_text(
+                "SELECT payload FROM analysis_runs"
+                + predicate
+                + " ORDER BY analyzed_at DESC LIMIT :limit"
+            ),
+            {"limit": limit, "user_id": user["id"] if user else None},
         )
-        return [json.loads(record.payload) for record in records]
+        return [json.loads(row[0]) for row in rows]
+
+
+# Register account metadata without creating tables or altering local history.
+from app.saas import models as _saas_models  # noqa: E402, F401

@@ -1,0 +1,95 @@
+{
+  "environment": {
+    "python": "3.13.7",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "model": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a:onnx-fp32:cls:l2:512:qprefix-v1",
+    "model_load_seconds": 1.6239341000000422,
+    "batch_size": 4,
+    "fixture": "3-line trusted JS functions, HTTPX MockTransport archive; actual parser/profile/persistence; no repository code execution",
+    "database": "backend\\.test-tmp\\phase8-measurement-2\\isolated.db"
+  },
+  "workloads": [
+    {
+      "chunks": 32,
+      "snapshot": "3f179633-c3a4-4a21-9be2-2f67c3ea0c0e",
+      "core_seconds": 0.6038769999977376,
+      "index_seconds": 0.7245293000014499,
+      "vectors": 32,
+      "state": "ready",
+      "chunks_per_second": 44.166605822478076,
+      "initial_state": "indexing",
+      "lexical_while_indexing": "lexical",
+      "lexical_seconds": 0.017447500002162997,
+      "ready_resume_no_writes": true,
+      "peak_sampled_working_set_mb": null
+    },
+    {
+      "chunks": 128,
+      "snapshot": "0574ba13-f110-42f8-a127-6d5674dc2a00",
+      "core_seconds": 0.15776609999738866,
+      "index_seconds": 3.1442682999986573,
+      "vectors": 128,
+      "state": "ready",
+      "chunks_per_second": 40.70899420385171,
+      "initial_state": "indexing",
+      "lexical_while_indexing": "lexical",
+      "lexical_seconds": 0.026966999997966923,
+      "ready_resume_no_writes": true,
+      "peak_sampled_working_set_mb": null
+    },
+    {
+      "chunks": 256,
+      "snapshot": "430dddc3-8135-422a-943b-9d19cfc6bdd5",
+      "core_seconds": 0.2616857000029995,
+      "index_seconds": 6.788235700005316,
+      "vectors": 256,
+      "state": "ready",
+      "chunks_per_second": 37.71230277107195,
+      "initial_state": "indexing",
+      "lexical_while_indexing": "lexical",
+      "lexical_seconds": 0.049309900001389906,
+      "ready_resume_no_writes": true,
+      "peak_sampled_working_set_mb": null
+    },
+    {
+      "chunks": 512,
+      "snapshot": "e06b78df-3217-4735-81d3-e2d5b552ae96",
+      "core_seconds": 0.5519185999946785,
+      "index_seconds": 14.432951300004788,
+      "vectors": 512,
+      "state": "ready",
+      "chunks_per_second": 35.47438007359106,
+      "initial_state": "indexing",
+      "lexical_while_indexing": "lexical",
+      "lexical_seconds": 0.0732722000029753,
+      "ready_resume_no_writes": true,
+      "peak_sampled_working_set_mb": null
+    }
+  ],
+  "recovery": {
+    "cancelled": {
+      "state": "cancelled",
+      "completed": 8,
+      "eligible": 32,
+      "total": 32,
+      "configured": true,
+      "model": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a:onnx-fp32:cls:l2:512:qprefix-v1",
+      "dimensions": 384,
+      "cancel_requested": false,
+      "message": "Stopped between batches; resume missing vectors explicitly."
+    },
+    "retained_after_restart": 8,
+    "resumed": {
+      "state": "ready",
+      "completed": 32,
+      "eligible": 32,
+      "total": 32,
+      "configured": true,
+      "model": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a:onnx-fp32:cls:l2:512:qprefix-v1",
+      "dimensions": 384,
+      "cancel_requested": false,
+      "message": "All eligible chunks indexed; excluded/incomplete source is not represented."
+    },
+    "resume_seconds": 0.8436952999982168
+  }
+}

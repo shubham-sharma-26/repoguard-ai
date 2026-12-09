@@ -1,0 +1,3993 @@
+{
+  "mode": "hybrid",
+  "symbol_boost": true,
+  "benchmark_sha256": "3cf2aa473a1f80067c10c1b75ad69dec6fd290a1ff00e9ae7649a13cb70d47af",
+  "python": "3.13.7 (tags/v3.13.7:bcee1c3, Aug 14 2025, 14:15:11) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "config": {
+    "context_chars": 12000,
+    "chunk_chars": 8000,
+    "min_similarity": 0.2,
+    "fusion_constant": 60
+  },
+  "candidate_chunks": {
+    "I": 45,
+    "R": 128,
+    "J": 48
+  },
+  "snapshot_commits": {
+    "I": "672971d66a2ef9f85151e53283113f33d642dabd",
+    "R": "8f315537f08b1ce01dcd0dc23c42c97946a50567",
+    "J": "f2556048ea9e37d2cfab2c5375f257dad5c9c402"
+  },
+  "dependencies": {
+    "httpx": "0.28.1",
+    "pydantic": "2.14.0"
+  },
+  "metadata": {
+    "model_loading_seconds": 1.5318014999993466,
+    "cache_hits": 221,
+    "encoded_chunks": 0,
+    "indexed_chunks": 221,
+    "dimensions": 384,
+    "raw_float32_vector_bytes": 339456,
+    "indexing_seconds": 0.4985478000007788,
+    "model": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a:onnx-fp32:cls:l2:512:qprefix-v1",
+    "runtime_versions": {
+      "numpy": "2.2.6",
+      "onnxruntime": "1.23.2",
+      "tokenizers": "0.22.2"
+    }
+  },
+  "summary": {
+    "recall@1": 0.4691358024691358,
+    "recall@3": 0.6728395061728395,
+    "recall@5": 0.691358024691358,
+    "recall@10": 0.7283950617283951,
+    "precision@5": 0.17530864197530865,
+    "mrr@10": 0.7021604938271605,
+    "multi_file_all@10": 0.5,
+    "median_ms": 42.74900000018533,
+    "p95_ms": 107.03040000043984,
+    "answerable_count": 27,
+    "unanswerable_count": 3
+  },
+  "per_repository": {
+    "I": {
+      "recall@1": 0.46296296296296297,
+      "recall@3": 0.8518518518518519,
+      "recall@5": 0.8518518518518519,
+      "recall@10": 0.9629629629629629,
+      "precision@5": 0.22222222222222224,
+      "mrr@10": 0.7731481481481481,
+      "multi_file_all@10": 1,
+      "median_ms": 34.588949999943,
+      "p95_ms": 44.93370000000141,
+      "answerable_count": 9,
+      "unanswerable_count": 1
+    },
+    "R": {
+      "recall@1": 0.1111111111111111,
+      "recall@3": 0.2222222222222222,
+      "recall@5": 0.2222222222222222,
+      "recall@10": 0.2222222222222222,
+      "precision@5": 0.08148148148148149,
+      "mrr@10": 0.3333333333333333,
+      "multi_file_all@10": 0,
+      "median_ms": 92.34125000011772,
+      "p95_ms": 124.34839999968972,
+      "answerable_count": 9,
+      "unanswerable_count": 1
+    },
+    "J": {
+      "recall@1": 0.8333333333333334,
+      "recall@3": 0.9444444444444444,
+      "recall@5": 1.0,
+      "recall@10": 1.0,
+      "precision@5": 0.22222222222222224,
+      "mrr@10": 1.0,
+      "multi_file_all@10": 1,
+      "median_ms": 40.38230000014664,
+      "p95_ms": 63.130200000159675,
+      "answerable_count": 9,
+      "unanswerable_count": 1
+    }
+  },
+  "questions": [
+    {
+      "id": "I01",
+      "repository": "I",
+      "answerable": true,
+      "multi_file": false,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "3": {
+          "returned": 3,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "5": {
+          "returned": 5,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "10": {
+          "returned": 8,
+          "recall": 1.0,
+          "precision": 0.125,
+          "rr": 0.125,
+          "all_evidence": true
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "tests/test_itsdangerous/test_url_safe.py",
+            "start_line": 1,
+            "end_line": 24
+          }
+        ],
+        "3": [
+          {
+            "path": "tests/test_itsdangerous/test_url_safe.py",
+            "start_line": 1,
+            "end_line": 24
+          },
+          {
+            "path": ".github/ISSUE_TEMPLATE/feature-request.md",
+            "start_line": 1,
+            "end_line": 15
+          },
+          {
+            "path": "tests/test_itsdangerous/test_timed.py",
+            "start_line": 1,
+            "end_line": 79
+          }
+        ],
+        "5": [
+          {
+            "path": "tests/test_itsdangerous/test_url_safe.py",
+            "start_line": 1,
+            "end_line": 24
+          },
+          {
+            "path": ".github/ISSUE_TEMPLATE/feature-request.md",
+            "start_line": 1,
+            "end_line": 15
+          },
+          {
+            "path": "tests/test_itsdangerous/test_timed.py",
+            "start_line": 1,
+            "end_line": 79
+          },
+          {
+            "path": ".github/ISSUE_TEMPLATE/bug-report.md",
+            "start_line": 1,
+            "end_line": 27
+          },
+          {
+            "path": "tests/test_itsdangerous/test_signer.py",
+            "start_line": 1,
+            "end_line": 80
+          }
+        ],
+        "10": [
+          {
+            "path": ".github/ISSUE_TEMPLATE/feature-request.md",
+            "start_line": 1,
+            "end_line": 15
+          },
+          {
+            "path": "tests/test_itsdangerous/test_timed.py",
+            "start_line": 1,
+            "end_line": 79
+          },
+          {
+            "path": "tests/test_itsdangerous/test_serializer.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "tests/test_itsdangerous/test_url_safe.py",
+            "start_line": 1,
+            "end_line": 24
+          },
+          {
+            "path": ".github/ISSUE_TEMPLATE/bug-report.md",
+            "start_line": 1,
+            "end_line": 27
+          },
+          {
+            "path": "tests/test_itsdangerous/test_signer.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "pyproject.toml",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "README.md",
+            "start_line": 1,
+            "end_line": 41
+          }
+        ]
+      },
+      "warm_ms": [
+        35.76900000007299,
+        42.35119999975723,
+        34.81430000010732,
+        28.859000000011292,
+        29.236500000479282
+      ],
+      "first_query_embedding_ms": 35.52690000014991,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "I02",
+      "repository": "I",
+      "answerable": true,
+      "multi_file": false,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "3": {
+          "returned": 3,
+          "recall": 1.0,
+          "precision": 0.6666666666666666,
+          "rr": 0.5,
+          "all_evidence": true
+        },
+        "5": {
+          "returned": 5,
+          "recall": 1.0,
+          "precision": 0.4,
+          "rr": 0.5,
+          "all_evidence": true
+        },
+        "10": {
+          "returned": 4,
+          "recall": 1.0,
+          "precision": 0.5,
+          "rr": 0.5,
+          "all_evidence": true
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "src/itsdangerous/serializer.py",
+            "start_line": 1,
+            "end_line": 80
+          }
+        ],
+        "3": [
+          {
+            "path": "src/itsdangerous/serializer.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/itsdangerous/serializer.py",
+            "start_line": 321,
+            "end_line": 400
+          },
+          {
+            "path": "src/itsdangerous/serializer.py",
+            "start_line": 241,
+            "end_line": 320
+          }
+        ],
+        "5": [
+          {
+            "path": "src/itsdangerous/serializer.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/itsdangerous/serializer.py",
+            "start_line": 321,
+            "end_line": 400
+          },
+          {
+            "path": "src/itsdangerous/serializer.py",
+            "start_line": 241,
+            "end_line": 320
+          },
+          {
+            "path": "src/itsdangerous/_json.py",
+            "start_line": 1,
+            "end_line": 18
+          },
+          {
+            "path": "tests/test_itsdangerous/test_serializer.py",
+            "start_line": 81,
+            "end_line": 135
+          }
+        ],
+        "10": [
+          {
+            "path": "src/itsdangerous/serializer.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/itsdangerous/serializer.py",
+            "start_line": 321,
+            "end_line": 400
+          },
+          {
+            "path": "src/itsdangerous/serializer.py",
+            "start_line": 241,
+            "end_line": 320
+          },
+          {
+            "path": "src/itsdangerous/serializer.py",
+            "start_line": 81,
+            "end_line": 146
+          }
+        ]
+      },
+      "warm_ms": [
+        36.21899999961897,
+        33.35220000008121,
+        36.64350000053673,
+        37.48170000017126,
+        42.23240000010264
+      ],
+      "first_query_embedding_ms": 20.008799999231996,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "I03",
+      "repository": "I",
+      "answerable": true,
+      "multi_file": false,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 1.0,
+          "precision": 1.0,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "3": {
+          "returned": 3,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "5": {
+          "returned": 5,
+          "recall": 1.0,
+          "precision": 0.2,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "10": {
+          "returned": 7,
+          "recall": 1.0,
+          "precision": 0.14285714285714285,
+          "rr": 1.0,
+          "all_evidence": true
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "src/itsdangerous/encoding.py",
+            "start_line": 1,
+            "end_line": 54
+          }
+        ],
+        "3": [
+          {
+            "path": "src/itsdangerous/encoding.py",
+            "start_line": 1,
+            "end_line": 54
+          },
+          {
+            "path": "tests/test_itsdangerous/test_encoding.py",
+            "start_line": 1,
+            "end_line": 37
+          },
+          {
+            "path": "tests/test_itsdangerous/test_signer.py",
+            "start_line": 1,
+            "end_line": 80
+          }
+        ],
+        "5": [
+          {
+            "path": "src/itsdangerous/encoding.py",
+            "start_line": 1,
+            "end_line": 54
+          },
+          {
+            "path": "tests/test_itsdangerous/test_encoding.py",
+            "start_line": 1,
+            "end_line": 37
+          },
+          {
+            "path": "tests/test_itsdangerous/test_signer.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/itsdangerous/url_safe.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/itsdangerous/timed.py",
+            "start_line": 81,
+            "end_line": 160
+          }
+        ],
+        "10": [
+          {
+            "path": "src/itsdangerous/encoding.py",
+            "start_line": 1,
+            "end_line": 54
+          },
+          {
+            "path": "tests/test_itsdangerous/test_encoding.py",
+            "start_line": 1,
+            "end_line": 37
+          },
+          {
+            "path": "src/itsdangerous/url_safe.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/itsdangerous/__init__.py",
+            "start_line": 1,
+            "end_line": 17
+          },
+          {
+            "path": "src/itsdangerous/exc.py",
+            "start_line": 81,
+            "end_line": 106
+          },
+          {
+            "path": "tests/test_itsdangerous/test_signer.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/itsdangerous/timed.py",
+            "start_line": 81,
+            "end_line": 157
+          }
+        ]
+      },
+      "warm_ms": [
+        32.74719999990339,
+        38.56750000068132,
+        33.320800000183226,
+        33.613599999625876,
+        48.373600000559236
+      ],
+      "first_query_embedding_ms": 28.293200000007346,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "I04",
+      "repository": "I",
+      "answerable": true,
+      "multi_file": false,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 1.0,
+          "precision": 1.0,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "3": {
+          "returned": 3,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "5": {
+          "returned": 5,
+          "recall": 1.0,
+          "precision": 0.2,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "10": {
+          "returned": 5,
+          "recall": 1.0,
+          "precision": 0.2,
+          "rr": 1.0,
+          "all_evidence": true
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "src/itsdangerous/_json.py",
+            "start_line": 1,
+            "end_line": 18
+          }
+        ],
+        "3": [
+          {
+            "path": "src/itsdangerous/_json.py",
+            "start_line": 1,
+            "end_line": 18
+          },
+          {
+            "path": "src/itsdangerous/signer.py",
+            "start_line": 81,
+            "end_line": 160
+          },
+          {
+            "path": "src/itsdangerous/serializer.py",
+            "start_line": 81,
+            "end_line": 160
+          }
+        ],
+        "5": [
+          {
+            "path": "src/itsdangerous/_json.py",
+            "start_line": 1,
+            "end_line": 18
+          },
+          {
+            "path": "src/itsdangerous/serializer.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/itsdangerous/url_safe.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/itsdangerous/signer.py",
+            "start_line": 81,
+            "end_line": 160
+          },
+          {
+            "path": "src/itsdangerous/serializer.py",
+            "start_line": 81,
+            "end_line": 138
+          }
+        ],
+        "10": [
+          {
+            "path": "src/itsdangerous/_json.py",
+            "start_line": 1,
+            "end_line": 18
+          },
+          {
+            "path": "src/itsdangerous/serializer.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/itsdangerous/url_safe.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/itsdangerous/serializer.py",
+            "start_line": 241,
+            "end_line": 320
+          },
+          {
+            "path": "src/itsdangerous/signer.py",
+            "start_line": 81,
+            "end_line": 137
+          }
+        ]
+      },
+      "warm_ms": [
+        38.868900000124995,
+        39.36280000016268,
+        36.65510000064387,
+        31.379900000501948,
+        32.754799999565876
+      ],
+      "first_query_embedding_ms": 25.241100000130245,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "I05",
+      "repository": "I",
+      "answerable": true,
+      "multi_file": true,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 0.5,
+          "precision": 1.0,
+          "rr": 1.0,
+          "all_evidence": false
+        },
+        "3": {
+          "returned": 3,
+          "recall": 1.0,
+          "precision": 0.6666666666666666,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "5": {
+          "returned": 5,
+          "recall": 1.0,
+          "precision": 0.4,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "10": {
+          "returned": 9,
+          "recall": 1.0,
+          "precision": 0.2222222222222222,
+          "rr": 1.0,
+          "all_evidence": true
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "src/itsdangerous/url_safe.py",
+            "start_line": 1,
+            "end_line": 80
+          }
+        ],
+        "3": [
+          {
+            "path": "src/itsdangerous/url_safe.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/itsdangerous/encoding.py",
+            "start_line": 1,
+            "end_line": 54
+          },
+          {
+            "path": "tests/test_itsdangerous/test_url_safe.py",
+            "start_line": 1,
+            "end_line": 24
+          }
+        ],
+        "5": [
+          {
+            "path": "src/itsdangerous/url_safe.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/itsdangerous/encoding.py",
+            "start_line": 1,
+            "end_line": 54
+          },
+          {
+            "path": "README.md",
+            "start_line": 1,
+            "end_line": 50
+          },
+          {
+            "path": "tests/test_itsdangerous/test_url_safe.py",
+            "start_line": 1,
+            "end_line": 24
+          },
+          {
+            "path": "src/itsdangerous/url_safe.py",
+            "start_line": 81,
+            "end_line": 83
+          }
+        ],
+        "10": [
+          {
+            "path": "src/itsdangerous/url_safe.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/itsdangerous/encoding.py",
+            "start_line": 1,
+            "end_line": 54
+          },
+          {
+            "path": "src/itsdangerous/url_safe.py",
+            "start_line": 81,
+            "end_line": 83
+          },
+          {
+            "path": "README.md",
+            "start_line": 1,
+            "end_line": 50
+          },
+          {
+            "path": "src/itsdangerous/__init__.py",
+            "start_line": 1,
+            "end_line": 17
+          },
+          {
+            "path": "tests/test_itsdangerous/test_encoding.py",
+            "start_line": 1,
+            "end_line": 37
+          },
+          {
+            "path": "tests/test_itsdangerous/test_serializer.py",
+            "start_line": 81,
+            "end_line": 160
+          },
+          {
+            "path": "tests/test_itsdangerous/test_url_safe.py",
+            "start_line": 1,
+            "end_line": 24
+          },
+          {
+            "path": "src/itsdangerous/timed.py",
+            "start_line": 161,
+            "end_line": 182
+          }
+        ]
+      },
+      "warm_ms": [
+        45.059500000206754,
+        37.178900000071735,
+        35.9441999999035,
+        32.24839999984397,
+        34.8481000000902
+      ],
+      "first_query_embedding_ms": 21.18609999979526,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "I06",
+      "repository": "I",
+      "answerable": true,
+      "multi_file": false,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "3": {
+          "returned": 3,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "5": {
+          "returned": 5,
+          "recall": 1.0,
+          "precision": 0.2,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "10": {
+          "returned": 6,
+          "recall": 1.0,
+          "precision": 0.16666666666666666,
+          "rr": 1.0,
+          "all_evidence": true
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "src/itsdangerous/timed.py",
+            "start_line": 1,
+            "end_line": 80
+          }
+        ],
+        "3": [
+          {
+            "path": "src/itsdangerous/signer.py",
+            "start_line": 241,
+            "end_line": 266
+          },
+          {
+            "path": "tests/test_itsdangerous/test_signer.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/itsdangerous/timed.py",
+            "start_line": 1,
+            "end_line": 80
+          }
+        ],
+        "5": [
+          {
+            "path": "src/itsdangerous/signer.py",
+            "start_line": 241,
+            "end_line": 266
+          },
+          {
+            "path": "tests/test_itsdangerous/test_signer.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/itsdangerous/timed.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/itsdangerous/timed.py",
+            "start_line": 161,
+            "end_line": 228
+          },
+          {
+            "path": "src/itsdangerous/signer.py",
+            "start_line": 81,
+            "end_line": 160
+          }
+        ],
+        "10": [
+          {
+            "path": "src/itsdangerous/signer.py",
+            "start_line": 241,
+            "end_line": 266
+          },
+          {
+            "path": "tests/test_itsdangerous/test_signer.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/itsdangerous/timed.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "tests/test_itsdangerous/test_serializer.py",
+            "start_line": 81,
+            "end_line": 160
+          },
+          {
+            "path": "tests/test_itsdangerous/test_signer.py",
+            "start_line": 81,
+            "end_line": 109
+          },
+          {
+            "path": "src/itsdangerous/timed.py",
+            "start_line": 81,
+            "end_line": 129
+          }
+        ]
+      },
+      "warm_ms": [
+        34.050300000671996,
+        33.29120000034891,
+        33.20179999991524,
+        32.876199999918754,
+        32.98040000026958
+      ],
+      "first_query_embedding_ms": 18.94319999973959,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "I07",
+      "repository": "I",
+      "answerable": true,
+      "multi_file": false,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "3": {
+          "returned": 3,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "rr": 0.3333333333333333,
+          "all_evidence": true
+        },
+        "5": {
+          "returned": 5,
+          "recall": 1.0,
+          "precision": 0.2,
+          "rr": 0.3333333333333333,
+          "all_evidence": true
+        },
+        "10": {
+          "returned": 7,
+          "recall": 1.0,
+          "precision": 0.14285714285714285,
+          "rr": 0.3333333333333333,
+          "all_evidence": true
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "pyproject.toml",
+            "start_line": 81,
+            "end_line": 160
+          }
+        ],
+        "3": [
+          {
+            "path": "pyproject.toml",
+            "start_line": 81,
+            "end_line": 160
+          },
+          {
+            "path": "pyproject.toml",
+            "start_line": 161,
+            "end_line": 205
+          },
+          {
+            "path": "pyproject.toml",
+            "start_line": 1,
+            "end_line": 80
+          }
+        ],
+        "5": [
+          {
+            "path": "pyproject.toml",
+            "start_line": 81,
+            "end_line": 160
+          },
+          {
+            "path": "pyproject.toml",
+            "start_line": 161,
+            "end_line": 205
+          },
+          {
+            "path": "pyproject.toml",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": ".github/workflows/publish.yaml",
+            "start_line": 1,
+            "end_line": 47
+          },
+          {
+            "path": "docs/conf.py",
+            "start_line": 1,
+            "end_line": 55
+          }
+        ],
+        "10": [
+          {
+            "path": "pyproject.toml",
+            "start_line": 81,
+            "end_line": 160
+          },
+          {
+            "path": "pyproject.toml",
+            "start_line": 161,
+            "end_line": 205
+          },
+          {
+            "path": "pyproject.toml",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": ".github/workflows/publish.yaml",
+            "start_line": 1,
+            "end_line": 47
+          },
+          {
+            "path": "docs/conf.py",
+            "start_line": 1,
+            "end_line": 55
+          },
+          {
+            "path": ".github/workflows/tests.yaml",
+            "start_line": 1,
+            "end_line": 49
+          },
+          {
+            "path": "src/itsdangerous/serializer.py",
+            "start_line": 1,
+            "end_line": 55
+          }
+        ]
+      },
+      "warm_ms": [
+        31.008400000246183,
+        30.734599999959755,
+        30.569499999728578,
+        31.013899999379646,
+        31.26539999993838
+      ],
+      "first_query_embedding_ms": 17.09949999985838,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "I08",
+      "repository": "I",
+      "answerable": true,
+      "multi_file": false,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 0.6666666666666666,
+          "precision": 1.0,
+          "rr": 1.0,
+          "all_evidence": false
+        },
+        "3": {
+          "returned": 3,
+          "recall": 0.6666666666666666,
+          "precision": 0.3333333333333333,
+          "rr": 1.0,
+          "all_evidence": false
+        },
+        "5": {
+          "returned": 5,
+          "recall": 0.6666666666666666,
+          "precision": 0.2,
+          "rr": 1.0,
+          "all_evidence": false
+        },
+        "10": {
+          "returned": 6,
+          "recall": 0.6666666666666666,
+          "precision": 0.16666666666666666,
+          "rr": 1.0,
+          "all_evidence": false
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "src/itsdangerous/timed.py",
+            "start_line": 161,
+            "end_line": 228
+          }
+        ],
+        "3": [
+          {
+            "path": "src/itsdangerous/timed.py",
+            "start_line": 161,
+            "end_line": 228
+          },
+          {
+            "path": "tests/test_itsdangerous/test_timed.py",
+            "start_line": 81,
+            "end_line": 115
+          },
+          {
+            "path": "README.md",
+            "start_line": 1,
+            "end_line": 50
+          }
+        ],
+        "5": [
+          {
+            "path": "src/itsdangerous/timed.py",
+            "start_line": 161,
+            "end_line": 228
+          },
+          {
+            "path": "tests/test_itsdangerous/test_timed.py",
+            "start_line": 81,
+            "end_line": 115
+          },
+          {
+            "path": "tests/test_itsdangerous/test_timed.py",
+            "start_line": 1,
+            "end_line": 79
+          },
+          {
+            "path": "README.md",
+            "start_line": 1,
+            "end_line": 50
+          },
+          {
+            "path": "pyproject.toml",
+            "start_line": 81,
+            "end_line": 160
+          }
+        ],
+        "10": [
+          {
+            "path": "src/itsdangerous/timed.py",
+            "start_line": 161,
+            "end_line": 228
+          },
+          {
+            "path": "tests/test_itsdangerous/test_timed.py",
+            "start_line": 81,
+            "end_line": 115
+          },
+          {
+            "path": "tests/test_itsdangerous/test_timed.py",
+            "start_line": 1,
+            "end_line": 79
+          },
+          {
+            "path": "README.md",
+            "start_line": 1,
+            "end_line": 50
+          },
+          {
+            "path": "src/itsdangerous/exc.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/itsdangerous/timed.py",
+            "start_line": 1,
+            "end_line": 61
+          }
+        ]
+      },
+      "warm_ms": [
+        31.41779999987193,
+        34.36359999977867,
+        39.88680000020395,
+        32.48529999927996,
+        34.206799999992654
+      ],
+      "first_query_embedding_ms": 16.890699999748904,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "I09",
+      "repository": "I",
+      "answerable": true,
+      "multi_file": false,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 1.0,
+          "precision": 1.0,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "3": {
+          "returned": 3,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "5": {
+          "returned": 5,
+          "recall": 1.0,
+          "precision": 0.2,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "10": {
+          "returned": 5,
+          "recall": 1.0,
+          "precision": 0.2,
+          "rr": 1.0,
+          "all_evidence": true
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "src/itsdangerous/signer.py",
+            "start_line": 1,
+            "end_line": 80
+          }
+        ],
+        "3": [
+          {
+            "path": "src/itsdangerous/signer.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/itsdangerous/signer.py",
+            "start_line": 81,
+            "end_line": 160
+          },
+          {
+            "path": "tests/test_itsdangerous/test_signer.py",
+            "start_line": 1,
+            "end_line": 80
+          }
+        ],
+        "5": [
+          {
+            "path": "src/itsdangerous/signer.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/itsdangerous/signer.py",
+            "start_line": 81,
+            "end_line": 160
+          },
+          {
+            "path": "tests/test_itsdangerous/test_signer.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/itsdangerous/signer.py",
+            "start_line": 161,
+            "end_line": 240
+          },
+          {
+            "path": "src/itsdangerous/__init__.py",
+            "start_line": 1,
+            "end_line": 14
+          }
+        ],
+        "10": [
+          {
+            "path": "src/itsdangerous/signer.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/itsdangerous/signer.py",
+            "start_line": 81,
+            "end_line": 160
+          },
+          {
+            "path": "tests/test_itsdangerous/test_signer.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/itsdangerous/signer.py",
+            "start_line": 161,
+            "end_line": 240
+          },
+          {
+            "path": "src/itsdangerous/__init__.py",
+            "start_line": 1,
+            "end_line": 14
+          }
+        ]
+      },
+      "warm_ms": [
+        38.91449999991892,
+        39.321100000051956,
+        32.473299999765004,
+        38.931500000217056,
+        31.43229999932373
+      ],
+      "first_query_embedding_ms": 17.980999999963387,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "I10",
+      "repository": "I",
+      "answerable": false,
+      "multi_file": false,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": null,
+          "precision": null,
+          "rr": null,
+          "all_evidence": null
+        },
+        "3": {
+          "returned": 3,
+          "recall": null,
+          "precision": null,
+          "rr": null,
+          "all_evidence": null
+        },
+        "5": {
+          "returned": 5,
+          "recall": null,
+          "precision": null,
+          "rr": null,
+          "all_evidence": null
+        },
+        "10": {
+          "returned": 9,
+          "recall": null,
+          "precision": null,
+          "rr": null,
+          "all_evidence": null
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "tests/test_itsdangerous/test_url_safe.py",
+            "start_line": 1,
+            "end_line": 24
+          }
+        ],
+        "3": [
+          {
+            "path": "tests/test_itsdangerous/test_url_safe.py",
+            "start_line": 1,
+            "end_line": 24
+          },
+          {
+            "path": ".github/ISSUE_TEMPLATE/bug-report.md",
+            "start_line": 1,
+            "end_line": 27
+          },
+          {
+            "path": "tests/test_itsdangerous/test_timed.py",
+            "start_line": 1,
+            "end_line": 79
+          }
+        ],
+        "5": [
+          {
+            "path": "tests/test_itsdangerous/test_url_safe.py",
+            "start_line": 1,
+            "end_line": 24
+          },
+          {
+            "path": ".github/ISSUE_TEMPLATE/bug-report.md",
+            "start_line": 1,
+            "end_line": 27
+          },
+          {
+            "path": "tests/test_itsdangerous/test_timed.py",
+            "start_line": 1,
+            "end_line": 79
+          },
+          {
+            "path": ".github/ISSUE_TEMPLATE/feature-request.md",
+            "start_line": 1,
+            "end_line": 15
+          },
+          {
+            "path": "tests/test_itsdangerous/test_signer.py",
+            "start_line": 1,
+            "end_line": 80
+          }
+        ],
+        "10": [
+          {
+            "path": "tests/test_itsdangerous/test_url_safe.py",
+            "start_line": 1,
+            "end_line": 24
+          },
+          {
+            "path": "tests/test_itsdangerous/test_timed.py",
+            "start_line": 1,
+            "end_line": 79
+          },
+          {
+            "path": "tests/test_itsdangerous/test_serializer.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "tests/test_itsdangerous/test_encoding.py",
+            "start_line": 1,
+            "end_line": 37
+          },
+          {
+            "path": "pyproject.toml",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": ".github/ISSUE_TEMPLATE/bug-report.md",
+            "start_line": 1,
+            "end_line": 27
+          },
+          {
+            "path": ".github/ISSUE_TEMPLATE/feature-request.md",
+            "start_line": 1,
+            "end_line": 15
+          },
+          {
+            "path": "tests/test_itsdangerous/test_signer.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "README.md",
+            "start_line": 1,
+            "end_line": 6
+          }
+        ]
+      },
+      "warm_ms": [
+        43.14680000061344,
+        44.54139999961626,
+        44.93370000000141,
+        43.48000000027241,
+        38.31739999986894
+      ],
+      "first_query_embedding_ms": 19.149400000060268,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "R01",
+      "repository": "R",
+      "answerable": true,
+      "multi_file": false,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "3": {
+          "returned": 3,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "5": {
+          "returned": 3,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "10": {
+          "returned": 3,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "backend/tests/test_repository_profile.py",
+            "start_line": 1,
+            "end_line": 51
+          }
+        ],
+        "3": [
+          {
+            "path": "backend/tests/test_repository_profile.py",
+            "start_line": 1,
+            "end_line": 51
+          },
+          {
+            "path": "docs/INTERVIEW_GUIDE.md",
+            "start_line": 1,
+            "end_line": 72
+          },
+          {
+            "path": "README.md",
+            "start_line": 161,
+            "end_line": 169
+          }
+        ],
+        "5": [
+          {
+            "path": "backend/tests/test_repository_profile.py",
+            "start_line": 1,
+            "end_line": 51
+          },
+          {
+            "path": "docs/RAG_PIPELINE.md",
+            "start_line": 1,
+            "end_line": 40
+          },
+          {
+            "path": "SECURITY.md",
+            "start_line": 1,
+            "end_line": 7
+          }
+        ],
+        "10": [
+          {
+            "path": "backend/tests/test_repository_profile.py",
+            "start_line": 1,
+            "end_line": 51
+          },
+          {
+            "path": "docs/RAG_PIPELINE.md",
+            "start_line": 1,
+            "end_line": 40
+          },
+          {
+            "path": "docs/INTERVIEW_GUIDE.md",
+            "start_line": 1,
+            "end_line": 6
+          }
+        ]
+      },
+      "warm_ms": [
+        95.88059999987308,
+        99.54849999940052,
+        90.50750000005792,
+        92.99659999942378,
+        105.40249999939988
+      ],
+      "first_query_embedding_ms": 28.851200000644894,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "R02",
+      "repository": "R",
+      "answerable": true,
+      "multi_file": true,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "3": {
+          "returned": 3,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "5": {
+          "returned": 4,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "10": {
+          "returned": 4,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "backend/app/services/rag.py",
+            "start_line": 241,
+            "end_line": 320
+          }
+        ],
+        "3": [
+          {
+            "path": "backend/app/services/rag.py",
+            "start_line": 241,
+            "end_line": 320
+          },
+          {
+            "path": "backend/tests/test_rag.py",
+            "start_line": 401,
+            "end_line": 480
+          },
+          {
+            "path": "backend/app/services/rag.py",
+            "start_line": 321,
+            "end_line": 387
+          }
+        ],
+        "5": [
+          {
+            "path": "backend/tests/test_api.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "backend/app/services/rag.py",
+            "start_line": 241,
+            "end_line": 320
+          },
+          {
+            "path": "backend/tests/test_rag.py",
+            "start_line": 401,
+            "end_line": 480
+          },
+          {
+            "path": "backend/app/services/rag.py",
+            "start_line": 321,
+            "end_line": 338
+          }
+        ],
+        "10": [
+          {
+            "path": "backend/tests/test_api.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "backend/app/services/rag.py",
+            "start_line": 481,
+            "end_line": 560
+          },
+          {
+            "path": "backend/app/services/rag.py",
+            "start_line": 241,
+            "end_line": 320
+          },
+          {
+            "path": "backend/tests/test_rag.py",
+            "start_line": 401,
+            "end_line": 412
+          }
+        ]
+      },
+      "warm_ms": [
+        95.90109999953711,
+        110.72859999967477,
+        124.34839999968972,
+        132.84219999968627,
+        132.03789999988658
+      ],
+      "first_query_embedding_ms": 21.414699999695586,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "R03",
+      "repository": "R",
+      "answerable": true,
+      "multi_file": false,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "3": {
+          "returned": 3,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "5": {
+          "returned": 5,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "10": {
+          "returned": 5,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "backend/app/services/rag.py",
+            "start_line": 241,
+            "end_line": 320
+          }
+        ],
+        "3": [
+          {
+            "path": "backend/app/services/rag.py",
+            "start_line": 241,
+            "end_line": 320
+          },
+          {
+            "path": "README.md",
+            "start_line": 241,
+            "end_line": 260
+          },
+          {
+            "path": "backend/tests/test_api.py",
+            "start_line": 1,
+            "end_line": 80
+          }
+        ],
+        "5": [
+          {
+            "path": "backend/tests/test_api.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "backend/app/services/rag.py",
+            "start_line": 241,
+            "end_line": 320
+          },
+          {
+            "path": "README.md",
+            "start_line": 241,
+            "end_line": 260
+          },
+          {
+            "path": "frontend/src/App.tsx",
+            "start_line": 481,
+            "end_line": 560
+          },
+          {
+            "path": "backend/app/services/rag.py",
+            "start_line": 321,
+            "end_line": 321
+          }
+        ],
+        "10": [
+          {
+            "path": "backend/tests/test_api.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "backend/app/services/rag.py",
+            "start_line": 241,
+            "end_line": 320
+          },
+          {
+            "path": "README.md",
+            "start_line": 241,
+            "end_line": 260
+          },
+          {
+            "path": "frontend/src/App.tsx",
+            "start_line": 481,
+            "end_line": 560
+          },
+          {
+            "path": "backend/app/services/rag.py",
+            "start_line": 321,
+            "end_line": 321
+          }
+        ]
+      },
+      "warm_ms": [
+        99.01300000001356,
+        99.04529999948863,
+        105.91739999927086,
+        118.31499999971129,
+        110.84329999994225
+      ],
+      "first_query_embedding_ms": 23.92760000020644,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "R04",
+      "repository": "R",
+      "answerable": true,
+      "multi_file": false,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 1.0,
+          "precision": 1.0,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "3": {
+          "returned": 3,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "5": {
+          "returned": 3,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "10": {
+          "returned": 3,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "rr": 1.0,
+          "all_evidence": true
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "backend/app/main.py",
+            "start_line": 81,
+            "end_line": 160
+          }
+        ],
+        "3": [
+          {
+            "path": "backend/app/main.py",
+            "start_line": 81,
+            "end_line": 160
+          },
+          {
+            "path": "PROJECT_STATUS.md",
+            "start_line": 1,
+            "end_line": 54
+          },
+          {
+            "path": "README.md",
+            "start_line": 161,
+            "end_line": 169
+          }
+        ],
+        "5": [
+          {
+            "path": "backend/app/main.py",
+            "start_line": 81,
+            "end_line": 160
+          },
+          {
+            "path": "PROJECT_STATUS.md",
+            "start_line": 1,
+            "end_line": 54
+          },
+          {
+            "path": "README.md",
+            "start_line": 161,
+            "end_line": 169
+          }
+        ],
+        "10": [
+          {
+            "path": "backend/app/main.py",
+            "start_line": 81,
+            "end_line": 160
+          },
+          {
+            "path": "PROJECT_STATUS.md",
+            "start_line": 1,
+            "end_line": 54
+          },
+          {
+            "path": "PROJECT_STATUS.md",
+            "start_line": 81,
+            "end_line": 82
+          }
+        ]
+      },
+      "warm_ms": [
+        87.43820000017877,
+        92.25210000022344,
+        96.83049999966897,
+        89.51419999993959,
+        94.34669999973266
+      ],
+      "first_query_embedding_ms": 20.34060000005411,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "R05",
+      "repository": "R",
+      "answerable": true,
+      "multi_file": false,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 0.0,
+          "precision": 1.0,
+          "rr": 1.0,
+          "all_evidence": false
+        },
+        "3": {
+          "returned": 3,
+          "recall": 1.0,
+          "precision": 0.6666666666666666,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "5": {
+          "returned": 5,
+          "recall": 1.0,
+          "precision": 0.4,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "10": {
+          "returned": 4,
+          "recall": 0.0,
+          "precision": 0.25,
+          "rr": 1.0,
+          "all_evidence": false
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "backend/app/services/analyzer.py",
+            "start_line": 1,
+            "end_line": 80
+          }
+        ],
+        "3": [
+          {
+            "path": "backend/app/services/analyzer.py",
+            "start_line": 81,
+            "end_line": 160
+          },
+          {
+            "path": "backend/app/services/analyzer.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "backend/tests/test_github_transport.py",
+            "start_line": 241,
+            "end_line": 320
+          }
+        ],
+        "5": [
+          {
+            "path": "backend/app/services/analyzer.py",
+            "start_line": 81,
+            "end_line": 160
+          },
+          {
+            "path": "backend/tests/test_github_transport.py",
+            "start_line": 241,
+            "end_line": 320
+          },
+          {
+            "path": "backend/tests/test_analyzer.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "backend/app/services/analyzer.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "SECURITY.md",
+            "start_line": 1,
+            "end_line": 8
+          }
+        ],
+        "10": [
+          {
+            "path": "backend/app/services/analyzer.py",
+            "start_line": 81,
+            "end_line": 160
+          },
+          {
+            "path": "backend/tests/test_github_transport.py",
+            "start_line": 241,
+            "end_line": 320
+          },
+          {
+            "path": "backend/tests/test_analyzer.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "SECURITY.md",
+            "start_line": 1,
+            "end_line": 18
+          }
+        ]
+      },
+      "warm_ms": [
+        90.08590000030381,
+        98.19169999991573,
+        81.4712999999756,
+        79.16830000067421,
+        91.55819999978121
+      ],
+      "first_query_embedding_ms": 27.684700000463636,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "R06",
+      "repository": "R",
+      "answerable": true,
+      "multi_file": false,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "3": {
+          "returned": 3,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "5": {
+          "returned": 3,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "10": {
+          "returned": 4,
+          "recall": 1.0,
+          "precision": 0.25,
+          "rr": 1.0,
+          "all_evidence": true
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "SECURITY.md",
+            "start_line": 1,
+            "end_line": 44
+          }
+        ],
+        "3": [
+          {
+            "path": "SECURITY.md",
+            "start_line": 1,
+            "end_line": 44
+          },
+          {
+            "path": "backend/app/services/analyzer.py",
+            "start_line": 561,
+            "end_line": 640
+          },
+          {
+            "path": "PROJECT_STATUS.md",
+            "start_line": 1,
+            "end_line": 7
+          }
+        ],
+        "5": [
+          {
+            "path": "SECURITY.md",
+            "start_line": 1,
+            "end_line": 44
+          },
+          {
+            "path": "backend/app/services/analyzer.py",
+            "start_line": 561,
+            "end_line": 640
+          },
+          {
+            "path": "PROJECT_STATUS.md",
+            "start_line": 1,
+            "end_line": 7
+          }
+        ],
+        "10": [
+          {
+            "path": "backend/app/services/analyzer.py",
+            "start_line": 81,
+            "end_line": 160
+          },
+          {
+            "path": "backend/tests/test_analyzer.py",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "docs/INTERVIEW_GUIDE.md",
+            "start_line": 81,
+            "end_line": 102
+          },
+          {
+            "path": "SECURITY.md",
+            "start_line": 1,
+            "end_line": 21
+          }
+        ]
+      },
+      "warm_ms": [
+        81.03709999977582,
+        79.17319999978645,
+        90.39059999940946,
+        88.04890000010346,
+        71.7979999999443
+      ],
+      "first_query_embedding_ms": 21.190499999647727,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "R07",
+      "repository": "R",
+      "answerable": true,
+      "multi_file": true,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "3": {
+          "returned": 3,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "5": {
+          "returned": 3,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "10": {
+          "returned": 3,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "PROJECT_STATUS.md",
+            "start_line": 1,
+            "end_line": 54
+          }
+        ],
+        "3": [
+          {
+            "path": "backend/tests/test_repository_profile.py",
+            "start_line": 1,
+            "end_line": 51
+          },
+          {
+            "path": "PROJECT_STATUS.md",
+            "start_line": 1,
+            "end_line": 54
+          },
+          {
+            "path": "backend/migrations/versions/0001_analysis_runs.py",
+            "start_line": 1,
+            "end_line": 16
+          }
+        ],
+        "5": [
+          {
+            "path": "backend/tests/test_repository_profile.py",
+            "start_line": 1,
+            "end_line": 51
+          },
+          {
+            "path": "docs/RAG_PIPELINE.md",
+            "start_line": 1,
+            "end_line": 40
+          },
+          {
+            "path": "PROJECT_STATUS.md",
+            "start_line": 1,
+            "end_line": 7
+          }
+        ],
+        "10": [
+          {
+            "path": "backend/tests/test_repository_profile.py",
+            "start_line": 1,
+            "end_line": 51
+          },
+          {
+            "path": "docs/RAG_PIPELINE.md",
+            "start_line": 1,
+            "end_line": 40
+          },
+          {
+            "path": "PROJECT_STATUS.md",
+            "start_line": 1,
+            "end_line": 7
+          }
+        ]
+      },
+      "warm_ms": [
+        79.48809999925288,
+        75.44200000029377,
+        76.12859999971988,
+        102.49309999926481,
+        91.63830000034068
+      ],
+      "first_query_embedding_ms": 20.07229999981064,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "R08",
+      "repository": "R",
+      "answerable": true,
+      "multi_file": false,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "3": {
+          "returned": 3,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "5": {
+          "returned": 3,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "10": {
+          "returned": 2,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "backend/tests/test_repository_profile.py",
+            "start_line": 1,
+            "end_line": 51
+          }
+        ],
+        "3": [
+          {
+            "path": "backend/tests/test_repository_profile.py",
+            "start_line": 1,
+            "end_line": 51
+          },
+          {
+            "path": "PROJECT_STATUS.md",
+            "start_line": 81,
+            "end_line": 124
+          },
+          {
+            "path": "SECURITY.md",
+            "start_line": 1,
+            "end_line": 7
+          }
+        ],
+        "5": [
+          {
+            "path": "docs/RAG_PIPELINE.md",
+            "start_line": 1,
+            "end_line": 40
+          },
+          {
+            "path": "backend/tests/test_repository_profile.py",
+            "start_line": 1,
+            "end_line": 51
+          },
+          {
+            "path": "PROJECT_STATUS.md",
+            "start_line": 81,
+            "end_line": 81
+          }
+        ],
+        "10": [
+          {
+            "path": "PROJECT_STATUS.md",
+            "start_line": 81,
+            "end_line": 124
+          },
+          {
+            "path": "docs/RAG_PIPELINE.md",
+            "start_line": 1,
+            "end_line": 20
+          }
+        ]
+      },
+      "warm_ms": [
+        90.3398999998899,
+        94.75259999999253,
+        106.32919999989099,
+        101.4060999996218,
+        88.55419999963487
+      ],
+      "first_query_embedding_ms": 26.55270000013843,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "R09",
+      "repository": "R",
+      "answerable": true,
+      "multi_file": false,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "3": {
+          "returned": 3,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "5": {
+          "returned": 3,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "10": {
+          "returned": 3,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "docs/RAG_PIPELINE.md",
+            "start_line": 1,
+            "end_line": 40
+          }
+        ],
+        "3": [
+          {
+            "path": "docs/RAG_PIPELINE.md",
+            "start_line": 1,
+            "end_line": 40
+          },
+          {
+            "path": "backend/app/services/analyzer.py",
+            "start_line": 641,
+            "end_line": 705
+          },
+          {
+            "path": "SECURITY.md",
+            "start_line": 1,
+            "end_line": 10
+          }
+        ],
+        "5": [
+          {
+            "path": "docs/RAG_PIPELINE.md",
+            "start_line": 1,
+            "end_line": 40
+          },
+          {
+            "path": "backend/app/services/analyzer.py",
+            "start_line": 641,
+            "end_line": 705
+          },
+          {
+            "path": "SECURITY.md",
+            "start_line": 1,
+            "end_line": 10
+          }
+        ],
+        "10": [
+          {
+            "path": "docs/RAG_PIPELINE.md",
+            "start_line": 1,
+            "end_line": 40
+          },
+          {
+            "path": "backend/app/services/analyzer.py",
+            "start_line": 641,
+            "end_line": 705
+          },
+          {
+            "path": "SECURITY.md",
+            "start_line": 1,
+            "end_line": 10
+          }
+        ]
+      },
+      "warm_ms": [
+        90.55769999940821,
+        95.7535999996253,
+        113.01929999990534,
+        107.03040000043984,
+        88.20160000050237
+      ],
+      "first_query_embedding_ms": 22.939700000279117,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "R10",
+      "repository": "R",
+      "answerable": false,
+      "multi_file": false,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": null,
+          "precision": null,
+          "rr": null,
+          "all_evidence": null
+        },
+        "3": {
+          "returned": 3,
+          "recall": null,
+          "precision": null,
+          "rr": null,
+          "all_evidence": null
+        },
+        "5": {
+          "returned": 3,
+          "recall": null,
+          "precision": null,
+          "rr": null,
+          "all_evidence": null
+        },
+        "10": {
+          "returned": 3,
+          "recall": null,
+          "precision": null,
+          "rr": null,
+          "all_evidence": null
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "backend/app/services/rag.py",
+            "start_line": 321,
+            "end_line": 400
+          }
+        ],
+        "3": [
+          {
+            "path": "backend/app/services/rag.py",
+            "start_line": 321,
+            "end_line": 400
+          },
+          {
+            "path": "backend/app/services/rag.py",
+            "start_line": 161,
+            "end_line": 239
+          },
+          {
+            "path": "PROJECT_STATUS.md",
+            "start_line": 81,
+            "end_line": 101
+          }
+        ],
+        "5": [
+          {
+            "path": "backend/app/services/rag.py",
+            "start_line": 321,
+            "end_line": 400
+          },
+          {
+            "path": "backend/app/services/rag.py",
+            "start_line": 161,
+            "end_line": 239
+          },
+          {
+            "path": "PROJECT_STATUS.md",
+            "start_line": 81,
+            "end_line": 101
+          }
+        ],
+        "10": [
+          {
+            "path": "PROJECT_STATUS.md",
+            "start_line": 1,
+            "end_line": 54
+          },
+          {
+            "path": "backend/app/services/github_transport.py",
+            "start_line": 81,
+            "end_line": 160
+          },
+          {
+            "path": "backend/app/services/github_transport.py",
+            "start_line": 161,
+            "end_line": 166
+          }
+        ]
+      },
+      "warm_ms": [
+        86.16129999973055,
+        80.6326000001718,
+        82.62509999985923,
+        82.12569999977859,
+        92.43040000001201
+      ],
+      "first_query_embedding_ms": 29.42540000003646,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "J01",
+      "repository": "J",
+      "answerable": true,
+      "multi_file": false,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 1.0,
+          "precision": 1.0,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "3": {
+          "returned": 3,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "5": {
+          "returned": 5,
+          "recall": 1.0,
+          "precision": 0.2,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "10": {
+          "returned": 5,
+          "recall": 1.0,
+          "precision": 0.2,
+          "rr": 1.0,
+          "all_evidence": true
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "src/pages/LoginPage.jsx",
+            "start_line": 1,
+            "end_line": 79
+          }
+        ],
+        "3": [
+          {
+            "path": "src/pages/LoginPage.jsx",
+            "start_line": 1,
+            "end_line": 79
+          },
+          {
+            "path": "src/pages/SignupPage.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/RecruiterDashboard.module.css",
+            "start_line": 1,
+            "end_line": 80
+          }
+        ],
+        "5": [
+          {
+            "path": "src/pages/LoginPage.jsx",
+            "start_line": 1,
+            "end_line": 79
+          },
+          {
+            "path": "src/pages/SignupPage.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/RecruiterDashboard.module.css",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/CandidateDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "README.md",
+            "start_line": 1,
+            "end_line": 4
+          }
+        ],
+        "10": [
+          {
+            "path": "src/pages/LoginPage.jsx",
+            "start_line": 1,
+            "end_line": 79
+          },
+          {
+            "path": "src/pages/SignupPage.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/CandidateDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "index.html",
+            "start_line": 1,
+            "end_line": 13
+          },
+          {
+            "path": "src/pages/RecruiterDashboard.module.css",
+            "start_line": 1,
+            "end_line": 62
+          }
+        ]
+      },
+      "warm_ms": [
+        44.67509999994945,
+        33.61589999985881,
+        34.678099999837286,
+        31.362499999886495,
+        39.30149999996502
+      ],
+      "first_query_embedding_ms": 26.36129999973491,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "J02",
+      "repository": "J",
+      "answerable": true,
+      "multi_file": false,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 1.0,
+          "precision": 1.0,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "3": {
+          "returned": 3,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "5": {
+          "returned": 5,
+          "recall": 1.0,
+          "precision": 0.2,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "10": {
+          "returned": 6,
+          "recall": 1.0,
+          "precision": 0.16666666666666666,
+          "rr": 1.0,
+          "all_evidence": true
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "src/App.jsx",
+            "start_line": 1,
+            "end_line": 32
+          }
+        ],
+        "3": [
+          {
+            "path": "src/App.jsx",
+            "start_line": 1,
+            "end_line": 32
+          },
+          {
+            "path": "src/pages/RecruiterDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/CandidateDashboard.module.css",
+            "start_line": 1,
+            "end_line": 80
+          }
+        ],
+        "5": [
+          {
+            "path": "src/App.jsx",
+            "start_line": 1,
+            "end_line": 32
+          },
+          {
+            "path": "src/pages/AdminDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/RecruiterDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/CandidateDashboard.module.css",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/CandidateDashboard.jsx",
+            "start_line": 1,
+            "end_line": 66
+          }
+        ],
+        "10": [
+          {
+            "path": "src/App.jsx",
+            "start_line": 1,
+            "end_line": 32
+          },
+          {
+            "path": "src/pages/AdminDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/CandidateDashboard.module.css",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/RecruiterDashboard.module.css",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/CandidateDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/CandidateDashboard.jsx",
+            "start_line": 81,
+            "end_line": 111
+          }
+        ]
+      },
+      "warm_ms": [
+        33.11920000032842,
+        28.552900000249792,
+        32.55329999956302,
+        25.829600000179198,
+        26.11460000025545
+      ],
+      "first_query_embedding_ms": 14.682800000628049,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "J03",
+      "repository": "J",
+      "answerable": true,
+      "multi_file": false,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 1.0,
+          "precision": 1.0,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "3": {
+          "returned": 3,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "5": {
+          "returned": 5,
+          "recall": 1.0,
+          "precision": 0.2,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "10": {
+          "returned": 8,
+          "recall": 1.0,
+          "precision": 0.125,
+          "rr": 1.0,
+          "all_evidence": true
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "src/pages/LoginPage.jsx",
+            "start_line": 1,
+            "end_line": 79
+          }
+        ],
+        "3": [
+          {
+            "path": "src/pages/LoginPage.jsx",
+            "start_line": 1,
+            "end_line": 79
+          },
+          {
+            "path": "src/pages/SignupPage.jsx",
+            "start_line": 81,
+            "end_line": 131
+          },
+          {
+            "path": "src/pages/LoginPage.module.css",
+            "start_line": 1,
+            "end_line": 79
+          }
+        ],
+        "5": [
+          {
+            "path": "src/pages/LoginPage.jsx",
+            "start_line": 1,
+            "end_line": 79
+          },
+          {
+            "path": "src/pages/SignupPage.jsx",
+            "start_line": 81,
+            "end_line": 131
+          },
+          {
+            "path": "src/pages/LoginPage.module.css",
+            "start_line": 1,
+            "end_line": 79
+          },
+          {
+            "path": "src/pages/LoginPage.module.css",
+            "start_line": 161,
+            "end_line": 171
+          },
+          {
+            "path": "src/pages/LoginPage.module.css",
+            "start_line": 81,
+            "end_line": 160
+          }
+        ],
+        "10": [
+          {
+            "path": "src/pages/LoginPage.jsx",
+            "start_line": 1,
+            "end_line": 79
+          },
+          {
+            "path": "src/pages/SignupPage.jsx",
+            "start_line": 81,
+            "end_line": 131
+          },
+          {
+            "path": "src/pages/LoginPage.module.css",
+            "start_line": 1,
+            "end_line": 79
+          },
+          {
+            "path": "src/pages/LoginPage.module.css",
+            "start_line": 161,
+            "end_line": 171
+          },
+          {
+            "path": "src/pages/SignupPage.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/LoginPage.module.css",
+            "start_line": 81,
+            "end_line": 160
+          },
+          {
+            "path": "src/pages/LoginPage.jsx",
+            "start_line": 81,
+            "end_line": 81
+          },
+          {
+            "path": "src/pages/AdminDashboard.jsx",
+            "start_line": 1,
+            "end_line": 8
+          }
+        ]
+      },
+      "warm_ms": [
+        37.41660000014235,
+        31.667799999922863,
+        35.89860000010958,
+        31.257800000275893,
+        32.95280000020284
+      ],
+      "first_query_embedding_ms": 18.225199999506003,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "J04",
+      "repository": "J",
+      "answerable": true,
+      "multi_file": false,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 1.0,
+          "precision": 1.0,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "3": {
+          "returned": 3,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "5": {
+          "returned": 5,
+          "recall": 1.0,
+          "precision": 0.2,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "10": {
+          "returned": 5,
+          "recall": 1.0,
+          "precision": 0.2,
+          "rr": 1.0,
+          "all_evidence": true
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "src/pages/SignupPage.jsx",
+            "start_line": 1,
+            "end_line": 80
+          }
+        ],
+        "3": [
+          {
+            "path": "src/pages/SignupPage.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/SignupPage.jsx",
+            "start_line": 81,
+            "end_line": 131
+          },
+          {
+            "path": "src/pages/LoginPage.jsx",
+            "start_line": 1,
+            "end_line": 79
+          }
+        ],
+        "5": [
+          {
+            "path": "src/pages/SignupPage.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/SignupPage.jsx",
+            "start_line": 81,
+            "end_line": 131
+          },
+          {
+            "path": "src/pages/LoginPage.jsx",
+            "start_line": 1,
+            "end_line": 79
+          },
+          {
+            "path": "src/pages/AdminDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/LoginPage.jsx",
+            "start_line": 81,
+            "end_line": 81
+          }
+        ],
+        "10": [
+          {
+            "path": "src/pages/SignupPage.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/SignupPage.jsx",
+            "start_line": 81,
+            "end_line": 131
+          },
+          {
+            "path": "src/pages/LoginPage.jsx",
+            "start_line": 1,
+            "end_line": 79
+          },
+          {
+            "path": "src/pages/AdminDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/SignupPage.module.css",
+            "start_line": 1,
+            "end_line": 7
+          }
+        ]
+      },
+      "warm_ms": [
+        31.100899999728426,
+        28.60049999981129,
+        33.49729999990814,
+        32.679799999641546,
+        36.044200000105775
+      ],
+      "first_query_embedding_ms": 20.121499999731896,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "J05",
+      "repository": "J",
+      "answerable": true,
+      "multi_file": false,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 1.0,
+          "precision": 1.0,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "3": {
+          "returned": 3,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "5": {
+          "returned": 5,
+          "recall": 1.0,
+          "precision": 0.2,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "10": {
+          "returned": 6,
+          "recall": 1.0,
+          "precision": 0.16666666666666666,
+          "rr": 1.0,
+          "all_evidence": true
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "src/pages/CandidateDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          }
+        ],
+        "3": [
+          {
+            "path": "src/pages/CandidateDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/CandidateDashboard.module.css",
+            "start_line": 161,
+            "end_line": 240
+          },
+          {
+            "path": "src/pages/CandidateDashboard.jsx",
+            "start_line": 81,
+            "end_line": 133
+          }
+        ],
+        "5": [
+          {
+            "path": "src/pages/CandidateDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/CandidateDashboard.module.css",
+            "start_line": 161,
+            "end_line": 240
+          },
+          {
+            "path": "src/pages/CandidateDashboard.jsx",
+            "start_line": 81,
+            "end_line": 133
+          },
+          {
+            "path": "src/pages/CandidateDashboard.module.css",
+            "start_line": 81,
+            "end_line": 160
+          },
+          {
+            "path": "src/pages/AdminDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          }
+        ],
+        "10": [
+          {
+            "path": "src/pages/CandidateDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/CandidateDashboard.module.css",
+            "start_line": 161,
+            "end_line": 240
+          },
+          {
+            "path": "src/pages/CandidateDashboard.jsx",
+            "start_line": 81,
+            "end_line": 133
+          },
+          {
+            "path": "src/pages/CandidateDashboard.module.css",
+            "start_line": 81,
+            "end_line": 160
+          },
+          {
+            "path": "src/pages/AdminDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/RecruiterDashboard.jsx",
+            "start_line": 1,
+            "end_line": 23
+          }
+        ]
+      },
+      "warm_ms": [
+        36.26750000057655,
+        33.20350000012695,
+        34.59610000027169,
+        44.15619999963383,
+        41.82239999954618
+      ],
+      "first_query_embedding_ms": 23.714599999948405,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "J06",
+      "repository": "J",
+      "answerable": true,
+      "multi_file": false,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 1.0,
+          "precision": 1.0,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "3": {
+          "returned": 3,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "5": {
+          "returned": 5,
+          "recall": 1.0,
+          "precision": 0.2,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "10": {
+          "returned": 5,
+          "recall": 1.0,
+          "precision": 0.2,
+          "rr": 1.0,
+          "all_evidence": true
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "src/pages/CandidateDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          }
+        ],
+        "3": [
+          {
+            "path": "src/pages/CandidateDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/CandidateDashboard.module.css",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/App.jsx",
+            "start_line": 1,
+            "end_line": 32
+          }
+        ],
+        "5": [
+          {
+            "path": "src/pages/CandidateDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/App.jsx",
+            "start_line": 1,
+            "end_line": 32
+          },
+          {
+            "path": "src/pages/CandidateDashboard.module.css",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/RecruiterDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/AdminDashboard.jsx",
+            "start_line": 1,
+            "end_line": 62
+          }
+        ],
+        "10": [
+          {
+            "path": "src/pages/CandidateDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/App.jsx",
+            "start_line": 1,
+            "end_line": 32
+          },
+          {
+            "path": "src/pages/SignupPage.jsx",
+            "start_line": 81,
+            "end_line": 131
+          },
+          {
+            "path": "src/pages/RecruiterDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/SignupPage.jsx",
+            "start_line": 1,
+            "end_line": 39
+          }
+        ]
+      },
+      "warm_ms": [
+        37.143799999284965,
+        46.394799999688985,
+        50.71219999990717,
+        41.81819999939762,
+        41.81040000003122
+      ],
+      "first_query_embedding_ms": 20.557599999847298,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "J07",
+      "repository": "J",
+      "answerable": true,
+      "multi_file": false,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 1.0,
+          "precision": 1.0,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "3": {
+          "returned": 3,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "5": {
+          "returned": 5,
+          "recall": 1.0,
+          "precision": 0.2,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "10": {
+          "returned": 6,
+          "recall": 1.0,
+          "precision": 0.16666666666666666,
+          "rr": 1.0,
+          "all_evidence": true
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "src/pages/AdminDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          }
+        ],
+        "3": [
+          {
+            "path": "src/pages/AdminDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/App.jsx",
+            "start_line": 1,
+            "end_line": 32
+          },
+          {
+            "path": "src/pages/AdminDashboard.jsx",
+            "start_line": 81,
+            "end_line": 131
+          }
+        ],
+        "5": [
+          {
+            "path": "src/pages/AdminDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/App.jsx",
+            "start_line": 1,
+            "end_line": 32
+          },
+          {
+            "path": "src/pages/AdminDashboard.jsx",
+            "start_line": 81,
+            "end_line": 131
+          },
+          {
+            "path": "package-lock.json",
+            "start_line": 561,
+            "end_line": 640
+          },
+          {
+            "path": "src/pages/AdminDashboard.module.css",
+            "start_line": 1,
+            "end_line": 80
+          }
+        ],
+        "10": [
+          {
+            "path": "src/pages/AdminDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/App.jsx",
+            "start_line": 1,
+            "end_line": 32
+          },
+          {
+            "path": "src/pages/AdminDashboard.jsx",
+            "start_line": 81,
+            "end_line": 131
+          },
+          {
+            "path": "package-lock.json",
+            "start_line": 561,
+            "end_line": 640
+          },
+          {
+            "path": "src/pages/AdminDashboard.module.css",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "package-lock.json",
+            "start_line": 641,
+            "end_line": 707
+          }
+        ]
+      },
+      "warm_ms": [
+        47.77430000012828,
+        50.14899999969202,
+        47.04739999942831,
+        40.6554999999571,
+        40.109100000336184
+      ],
+      "first_query_embedding_ms": 30.762899999899673,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "J08",
+      "repository": "J",
+      "answerable": true,
+      "multi_file": false,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 0.0,
+          "precision": 0.0,
+          "rr": 0.0,
+          "all_evidence": false
+        },
+        "3": {
+          "returned": 3,
+          "recall": 1.0,
+          "precision": 0.3333333333333333,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "5": {
+          "returned": 5,
+          "recall": 1.0,
+          "precision": 0.2,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "10": {
+          "returned": 5,
+          "recall": 1.0,
+          "precision": 0.2,
+          "rr": 1.0,
+          "all_evidence": true
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "README.md",
+            "start_line": 1,
+            "end_line": 19
+          }
+        ],
+        "3": [
+          {
+            "path": "package.json",
+            "start_line": 1,
+            "end_line": 28
+          },
+          {
+            "path": "README.md",
+            "start_line": 1,
+            "end_line": 19
+          },
+          {
+            "path": "package-lock.json",
+            "start_line": 241,
+            "end_line": 320
+          }
+        ],
+        "5": [
+          {
+            "path": "package.json",
+            "start_line": 1,
+            "end_line": 28
+          },
+          {
+            "path": "package-lock.json",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "README.md",
+            "start_line": 1,
+            "end_line": 19
+          },
+          {
+            "path": "package-lock.json",
+            "start_line": 241,
+            "end_line": 320
+          },
+          {
+            "path": "src/pages/CandidateDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          }
+        ],
+        "10": [
+          {
+            "path": "package.json",
+            "start_line": 1,
+            "end_line": 28
+          },
+          {
+            "path": "package-lock.json",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "package-lock.json",
+            "start_line": 241,
+            "end_line": 320
+          },
+          {
+            "path": "package-lock.json",
+            "start_line": 81,
+            "end_line": 160
+          },
+          {
+            "path": "package-lock.json",
+            "start_line": 161,
+            "end_line": 237
+          }
+        ]
+      },
+      "warm_ms": [
+        41.88259999955335,
+        36.16059999967547,
+        41.468400000667316,
+        52.571700000044075,
+        51.32500000036089
+      ],
+      "first_query_embedding_ms": 25.59949999977107,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "J09",
+      "repository": "J",
+      "answerable": true,
+      "multi_file": true,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": 0.5,
+          "precision": 1.0,
+          "rr": 1.0,
+          "all_evidence": false
+        },
+        "3": {
+          "returned": 3,
+          "recall": 0.5,
+          "precision": 0.3333333333333333,
+          "rr": 1.0,
+          "all_evidence": false
+        },
+        "5": {
+          "returned": 5,
+          "recall": 1.0,
+          "precision": 0.4,
+          "rr": 1.0,
+          "all_evidence": true
+        },
+        "10": {
+          "returned": 5,
+          "recall": 1.0,
+          "precision": 0.4,
+          "rr": 1.0,
+          "all_evidence": true
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "src/App.jsx",
+            "start_line": 1,
+            "end_line": 32
+          }
+        ],
+        "3": [
+          {
+            "path": "src/App.jsx",
+            "start_line": 1,
+            "end_line": 32
+          },
+          {
+            "path": "src/pages/AdminDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/RecruiterDashboard.module.css",
+            "start_line": 1,
+            "end_line": 80
+          }
+        ],
+        "5": [
+          {
+            "path": "src/App.jsx",
+            "start_line": 1,
+            "end_line": 32
+          },
+          {
+            "path": "src/pages/RecruiterDashboard.module.css",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/AdminDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/RecruiterDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/RecruiterDashboard.module.css",
+            "start_line": 241,
+            "end_line": 267
+          }
+        ],
+        "10": [
+          {
+            "path": "src/App.jsx",
+            "start_line": 1,
+            "end_line": 32
+          },
+          {
+            "path": "src/pages/RecruiterDashboard.module.css",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/AdminDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/RecruiterDashboard.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/SignupPage.jsx",
+            "start_line": 1,
+            "end_line": 66
+          }
+        ]
+      },
+      "warm_ms": [
+        50.3233999997974,
+        67.6421999996819,
+        48.07119999986753,
+        60.1104999996096,
+        55.628499999329506
+      ],
+      "first_query_embedding_ms": 34.00880000026518,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    },
+    {
+      "id": "J10",
+      "repository": "J",
+      "answerable": false,
+      "multi_file": false,
+      "metrics": {
+        "1": {
+          "returned": 1,
+          "recall": null,
+          "precision": null,
+          "rr": null,
+          "all_evidence": null
+        },
+        "3": {
+          "returned": 3,
+          "recall": null,
+          "precision": null,
+          "rr": null,
+          "all_evidence": null
+        },
+        "5": {
+          "returned": 5,
+          "recall": null,
+          "precision": null,
+          "rr": null,
+          "all_evidence": null
+        },
+        "10": {
+          "returned": 7,
+          "recall": null,
+          "precision": null,
+          "rr": null,
+          "all_evidence": null
+        }
+      },
+      "retrieved": {
+        "1": [
+          {
+            "path": "src/pages/LoginPage.jsx",
+            "start_line": 1,
+            "end_line": 79
+          }
+        ],
+        "3": [
+          {
+            "path": "src/pages/LoginPage.jsx",
+            "start_line": 1,
+            "end_line": 79
+          },
+          {
+            "path": "src/pages/LoginPage.jsx",
+            "start_line": 81,
+            "end_line": 81
+          },
+          {
+            "path": "src/pages/LoginPage.module.css",
+            "start_line": 1,
+            "end_line": 79
+          }
+        ],
+        "5": [
+          {
+            "path": "src/pages/LoginPage.jsx",
+            "start_line": 1,
+            "end_line": 79
+          },
+          {
+            "path": "src/pages/SignupPage.jsx",
+            "start_line": 81,
+            "end_line": 131
+          },
+          {
+            "path": "src/pages/LoginPage.module.css",
+            "start_line": 161,
+            "end_line": 171
+          },
+          {
+            "path": "src/pages/LoginPage.jsx",
+            "start_line": 81,
+            "end_line": 81
+          },
+          {
+            "path": "src/pages/LoginPage.module.css",
+            "start_line": 1,
+            "end_line": 79
+          }
+        ],
+        "10": [
+          {
+            "path": "src/pages/LoginPage.jsx",
+            "start_line": 1,
+            "end_line": 79
+          },
+          {
+            "path": "src/pages/LoginPage.jsx",
+            "start_line": 81,
+            "end_line": 81
+          },
+          {
+            "path": "src/pages/SignupPage.jsx",
+            "start_line": 81,
+            "end_line": 131
+          },
+          {
+            "path": "src/pages/LoginPage.module.css",
+            "start_line": 161,
+            "end_line": 171
+          },
+          {
+            "path": "src/pages/LoginPage.module.css",
+            "start_line": 1,
+            "end_line": 79
+          },
+          {
+            "path": "src/pages/SignupPage.jsx",
+            "start_line": 1,
+            "end_line": 80
+          },
+          {
+            "path": "src/pages/AdminDashboard.jsx",
+            "start_line": 1,
+            "end_line": 48
+          }
+        ]
+      },
+      "warm_ms": [
+        63.130200000159675,
+        80.77890000004118,
+        58.85729999954492,
+        60.77649999951973,
+        57.5314999996408
+      ],
+      "first_query_embedding_ms": 55.577500000254076,
+      "actual_modes": [
+        "hybrid",
+        "hybrid",
+        "hybrid",
+        "hybrid"
+      ],
+      "fallback_events": 0
+    }
+  ]
+}

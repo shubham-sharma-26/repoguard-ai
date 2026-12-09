@@ -1,0 +1,64 @@
+ M .gitignore
+ M PROJECT_STATUS.md
+ M README.md
+ M backend/Dockerfile
+ M backend/app/core/config.py
+ M backend/app/database.py
+ M backend/app/main.py
+ M backend/app/schemas.py
+ M backend/app/services/analyzer.py
+ M backend/app/services/rag.py
+ M backend/app/services/repository_profile.py
+ M backend/migrations/env.py
+ M backend/requirements.txt
+ M backend/tests/test_analyzer.py
+ M backend/tests/test_api.py
+ M backend/tests/test_gemini_provider.py
+ M backend/tests/test_rag.py
+ M backend/tests/test_repository_profile.py
+ M docs/RAG_PIPELINE.md
+ M frontend/src/App.tsx
+ M frontend/src/main.tsx
+ M frontend/src/style.css
+ M frontend/src/types.ts
+ M frontend/tsconfig.tsbuildinfo
+?? backend/.dockerignore
+?? backend/.test-tmp/
+?? backend/Dockerfile.beta
+?? backend/app/core/observability.py
+?? backend/app/demo_repository/
+?? backend/app/saas/
+?? backend/app/services/claim_grounding.py
+?? backend/app/services/embedding_index.py
+?? backend/app/services/javascript_scanner.py
+?? backend/app/services/local_embeddings.py
+?? backend/app/services/offline_demo.py
+?? backend/app/services/reporting.py
+?? backend/app/services/retrieval_evaluation.py
+?? backend/app/services/semantic_indexing.py
+?? backend/migrations/versions/0002_saas_foundation.py
+?? backend/requirements-embeddings.txt
+?? backend/scripts/
+?? backend/tests/fixtures/recorded_itsdangerous_claims.json
+?? backend/tests/test_claim_grounding.py
+?? backend/tests/test_intelligence_regressions.py
+?? backend/tests/test_javascript_scanner.py
+?? backend/tests/test_offline_demo.py
+?? backend/tests/test_phase8_indexing.py
+?? backend/tests/test_production_foundation.py
+?? backend/tests/test_reporting.py
+?? backend/tests/test_saas.py
+?? backend/tests/test_semantic_retrieval.py
+?? deploy/
+?? docs/RETRIEVAL_EVALUATION.md
+?? docs/production/
+?? docs/research/
+?? docs/retrieval-benchmark.json
+?? frontend/.dockerignore
+?? frontend/Dockerfile.beta
+?? frontend/nginx.beta.conf
+?? frontend/src/SemanticIndexControls.tsx
+?? frontend/src/auth.css
+?? frontend/src/auth.tsx
+?? frontend/src/design.css
+?? frontend/src/workspace.tsx

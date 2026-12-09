@@ -1,0 +1,21 @@
+{
+  "backend": {
+    "passed": 365,
+    "warnings": 5,
+    "seconds": 87.35,
+    "log": "backend/.test-tmp/phase10-lifecycle-final-pytest.log"
+  },
+  "lifecycle_test_cases": 25,
+  "ruff": "PASS",
+  "prettier": "PASS",
+  "typescript": "PASS",
+  "frontend_build": "PASS",
+  "verification_reused_on_resume": true,
+  "migration": "0003_account_lifecycle; isolated databases/copies only",
+  "original_databases": "PASS unchanged; eight analyses preserved",
+  "research_and_previous_artifacts": "PASS; 45 union-manifest files",
+  "browser": "NOT VERIFIED; Playwright unavailable; manual checklist provided",
+  "production_release": "BLOCKED",
+  "dependencies_installed": 0,
+  "external_ai_email_oauth_requests": 0
+}

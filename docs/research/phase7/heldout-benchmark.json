@@ -1,0 +1,873 @@
+{
+  "version": 1,
+  "status": "frozen before retrieval; same-agent authored question holdout, same repositories",
+  "snapshots": {
+    "I": {
+      "analysis_id": "e466111d-6e15-4561-b38d-9d2f05a1be41",
+      "repository": "pallets/itsdangerous",
+      "commit_sha": "672971d66a2ef9f85151e53283113f33d642dabd",
+      "chunk_count": 45
+    },
+    "R": {
+      "analysis_id": "d62fe64e-464e-40b4-a455-c7dc9f49c79b",
+      "repository": "shubham-sharma-26/repoguard-ai",
+      "commit_sha": "8f315537f08b1ce01dcd0dc23c42c97946a50567",
+      "chunk_count": 128
+    },
+    "J": {
+      "analysis_id": "5eaf16d7-9a11-4b00-a11f-8fb6978a9561",
+      "repository": "shubham-sharma-26/smart-job-portal-frontend",
+      "commit_sha": "f2556048ea9e37d2cfab2c5375f257dad5c9c402",
+      "chunk_count": 48
+    }
+  },
+  "cases": [
+    {
+      "id": "HI01",
+      "snapshot": "I",
+      "category": "extension_purpose",
+      "question": "What extension method must a custom SigningAlgorithm implement, and how is comparison performed?",
+      "answerable": true,
+      "expected_facts": [
+        "Subclasses implement get_signature; verify_signature uses hmac.compare_digest against the generated signature."
+      ],
+      "evidence": [
+        {
+          "path": "src/itsdangerous/signer.py",
+          "start_line": 15,
+          "end_line": 28,
+          "sha256": "a41dcac9f54a3354fd1600ce7aa34e9af8dffe22188ac85f028f7e27c61c5b96"
+        }
+      ]
+    },
+    {
+      "id": "HI02",
+      "snapshot": "I",
+      "category": "security",
+      "question": "What does NoneAlgorithm return, and does that constitute cryptographic signing?",
+      "answerable": true,
+      "expected_facts": [
+        "Returns empty bytes; its docstring explicitly says it does not perform signing."
+      ],
+      "evidence": [
+        {
+          "path": "src/itsdangerous/signer.py",
+          "start_line": 31,
+          "end_line": 37,
+          "sha256": "4c6263baf224229e78ed39a240ea9399794c746b2ca5761e71d27eced84d679e"
+        }
+      ]
+    },
+    {
+      "id": "HI03",
+      "snapshot": "I",
+      "category": "portability",
+      "question": "Why defer hashlib.sha1 access through _lazy_sha1?",
+      "answerable": true,
+      "expected_facts": [
+        "Avoid import-time default failure on FIPS builds lacking SHA1, allowing alternate configuration."
+      ],
+      "evidence": [
+        {
+          "path": "src/itsdangerous/signer.py",
+          "start_line": 40,
+          "end_line": 45,
+          "sha256": "40c075bdd18744a58f39f7aa9c31d21aed4cf0ae2232d7238230b1aa610be7b9"
+        }
+      ]
+    },
+    {
+      "id": "HI04",
+      "snapshot": "I",
+      "category": "function",
+      "question": "How does _make_keys_list distinguish a single key from an iterable?",
+      "answerable": true,
+      "expected_facts": [
+        "String/bytes become a one-element byte list; iterable keys are individually converted with want_bytes."
+      ],
+      "evidence": [
+        {
+          "path": "src/itsdangerous/signer.py",
+          "start_line": 67,
+          "end_line": 73,
+          "sha256": "24147bcf2bbea337554eb1ed1279b0085ad6a2b84a874a4e4ae00397e1915e0f"
+        }
+      ]
+    },
+    {
+      "id": "HI05",
+      "snapshot": "I",
+      "category": "security",
+      "question": "Why does Signer reject a separator contained in the base64 alphabet?",
+      "answerable": true,
+      "expected_facts": [
+        "Such characters may occur in the signature itself; construction raises ValueError."
+      ],
+      "evidence": [
+        {
+          "path": "src/itsdangerous/signer.py",
+          "start_line": 143,
+          "end_line": 151,
+          "sha256": "bc72ddc1c2bd1ead7ab7614a9fae49ef6364ddea3761d4bc34f9724424e898c3"
+        }
+      ]
+    },
+    {
+      "id": "HI06",
+      "snapshot": "I",
+      "category": "key_rotation",
+      "question": "Which key does Signer.secret_key expose and how does derive_key choose its default key?",
+      "answerable": true,
+      "expected_facts": [
+        "Both use the last/newest entry; explicitly supplied keys are converted to bytes."
+      ],
+      "evidence": [
+        {
+          "path": "src/itsdangerous/signer.py",
+          "start_line": 175,
+          "end_line": 180,
+          "sha256": "cf099c670b1e3583aac125d99cecbbd344defcc759d41c3992953ce8a139ee58"
+        },
+        {
+          "path": "src/itsdangerous/signer.py",
+          "start_line": 195,
+          "end_line": 198,
+          "sha256": "ee79dd321625a14a6fca9930d1f72860048b0f23ade792bf2dff3d6fc35b9156"
+        }
+      ]
+    },
+    {
+      "id": "HI07",
+      "snapshot": "I",
+      "category": "security",
+      "question": "Is derive_key intended to strengthen a short password?",
+      "answerable": true,
+      "expected_facts": [
+        "No; its documentation recommends large random secret keys and rejects that password-strengthening interpretation."
+      ],
+      "evidence": [
+        {
+          "path": "src/itsdangerous/signer.py",
+          "start_line": 182,
+          "end_line": 190,
+          "sha256": "1ee55e8739dd5125a8187f904dbeecceca6329c4dc67c9a3b6dd220bf75d0b60"
+        }
+      ]
+    },
+    {
+      "id": "HI08",
+      "snapshot": "I",
+      "category": "algorithm",
+      "question": "How do the concat, django-concat, hmac and none derivation branches differ?",
+      "answerable": true,
+      "expected_facts": [
+        "They hash salt+key, hash salt+signer+key, HMAC the salt, or return the key; unknown methods raise TypeError."
+      ],
+      "evidence": [
+        {
+          "path": "src/itsdangerous/signer.py",
+          "start_line": 200,
+          "end_line": 213,
+          "sha256": "753f7aefc73d32ea7c131d91c4fb3068889dbc28c7c0612328decbd7677f1b90"
+        }
+      ]
+    },
+    {
+      "id": "HI09",
+      "snapshot": "I",
+      "category": "multi_file",
+      "question": "How does Signer.get_signature connect key derivation, algorithm output and URL-safe encoding?",
+      "answerable": true,
+      "expected_facts": [
+        "Converts value, derives key, calls algorithm.get_signature and base64_encode; encoding produces URL-safe bytes without equals padding."
+      ],
+      "evidence": [
+        {
+          "path": "src/itsdangerous/signer.py",
+          "start_line": 215,
+          "end_line": 220,
+          "sha256": "210f6fffa54faf0f5188542e7ad234b59b4d3e9abd07b46e031576b05fc02ae5"
+        },
+        {
+          "path": "src/itsdangerous/encoding.py",
+          "start_line": 20,
+          "end_line": 25,
+          "sha256": "331cdbb77b2c0577f8ae11a0b11ff80a65856b4b6ce2039f3b9485c8f597ceec"
+        }
+      ]
+    },
+    {
+      "id": "HI10",
+      "snapshot": "I",
+      "category": "class",
+      "question": "What extra diagnostic attributes distinguish BadSignature from BadTimeSignature?",
+      "answerable": true,
+      "expected_facts": [
+        "BadSignature stores payload; BadTimeSignature inherits it and adds date_signed."
+      ],
+      "evidence": [
+        {
+          "path": "src/itsdangerous/exc.py",
+          "start_line": 22,
+          "end_line": 33,
+          "sha256": "b45991fd942e4ac648fe9410ff4656c522823476d91213d51bf782e1ab26aaf1"
+        },
+        {
+          "path": "src/itsdangerous/exc.py",
+          "start_line": 36,
+          "end_line": 57,
+          "sha256": "e8f7d3e7654f0285a8e86e6653369afc6afaf10498e6239ee16a56855a1dbe1f"
+        }
+      ]
+    },
+    {
+      "id": "HI11",
+      "snapshot": "I",
+      "category": "encoding",
+      "question": "How do int_to_bytes and bytes_to_int remove and restore leading zero bytes?",
+      "answerable": true,
+      "expected_facts": [
+        "Pack unsigned big-endian 64-bit data then lstrip zeros; reverse conversion pads on the left to eight bytes."
+      ],
+      "evidence": [
+        {
+          "path": "src/itsdangerous/encoding.py",
+          "start_line": 44,
+          "end_line": 54,
+          "sha256": "8c38ae6105ef29835fbf0f697a09222e5a3b8ccaeb816a4a129a147f2f582131"
+        }
+      ]
+    },
+    {
+      "id": "HI12",
+      "snapshot": "I",
+      "category": "fallback_workflow",
+      "question": "How does iter_unsigners interpret fallback signer dictionaries versus tuples?",
+      "answerable": true,
+      "expected_facts": [
+        "Yields configured signer first; dictionaries use self.signer with those kwargs; tuples supply signer and kwargs; fallback signers iterate keys."
+      ],
+      "evidence": [
+        {
+          "path": "src/itsdangerous/serializer.py",
+          "start_line": 287,
+          "end_line": 307,
+          "sha256": "a4a1b7a7e970807c17f9fa90444d8e10a47ae4e7b368dbc0e67102a9c63c3b2e"
+        }
+      ]
+    },
+    {
+      "id": "HI13",
+      "snapshot": "I",
+      "category": "unsafe_api",
+      "question": "What does _loads_unsafe_impl return when invalid-signature data cannot be decoded?",
+      "answerable": true,
+      "expected_facts": [
+        "Tries ordinary loads; invalid signatures with no payload return false/none; otherwise attempts payload decoding, returning false/none on BadPayload."
+      ],
+      "evidence": [
+        {
+          "path": "src/itsdangerous/serializer.py",
+          "start_line": 377,
+          "end_line": 395,
+          "sha256": "ad13e3210e5a35400e3753dee24b564cfdee2c702c18eaad378ba24fcf65636b"
+        }
+      ]
+    },
+    {
+      "id": "HI14",
+      "snapshot": "I",
+      "category": "unanswerable",
+      "question": "Which cloud KMS service rotates keys automatically in this deployed application?",
+      "answerable": false,
+      "expected_facts": [
+        "No deployed application/KMS configuration is established; do not invent one."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "HI15",
+      "snapshot": "I",
+      "category": "unanswerable",
+      "question": "How many real users received expired links during the last production incident?",
+      "answerable": false,
+      "expected_facts": [
+        "No incident telemetry or user count is available in this source snapshot."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "HR01",
+      "snapshot": "R",
+      "category": "transport_design",
+      "question": "Why keep the HTTPS hostname while dialing a validated IP literal?",
+      "answerable": true,
+      "expected_facts": [
+        "Retains Host/SNI/certificate validation while the network backend connects only to approved resolved IPs."
+      ],
+      "evidence": [
+        {
+          "path": "backend/app/services/github_transport.py",
+          "start_line": 167,
+          "end_line": 174,
+          "sha256": "58d2bbc65686cae590c4ea44290defffbb59d4fd6cb77c636a4d7a48cb7b0a81"
+        }
+      ]
+    },
+    {
+      "id": "HR02",
+      "snapshot": "R",
+      "category": "network_security",
+      "question": "What happens when a transport request targets a non-allowlisted host or non-443 port?",
+      "answerable": true,
+      "expected_facts": [
+        "connect_tcp rejects before DNS/dialing; handle_async_request also rejects unsupported scheme, host, port or authority."
+      ],
+      "evidence": [
+        {
+          "path": "backend/app/services/github_transport.py",
+          "start_line": 104,
+          "end_line": 105,
+          "sha256": "db9420e6073789681b2ae2cd5c6be843efd9875f676296ba53a616d4f8222df2"
+        },
+        {
+          "path": "backend/app/services/github_transport.py",
+          "start_line": 199,
+          "end_line": 208,
+          "sha256": "afec4ee0c834ee0d76e64ebf3ffc8a74b79694b1527373e9a553adc9a7f31e0b"
+        }
+      ]
+    },
+    {
+      "id": "HR03",
+      "snapshot": "R",
+      "category": "network_timeout",
+      "question": "How is the DNS lookup bounded and how are lookup failures translated?",
+      "answerable": true,
+      "expected_facts": [
+        "Uses fail_after when a timeout exists; DNS timeout becomes ConnectTimeout and OSError becomes ConnectError."
+      ],
+      "evidence": [
+        {
+          "path": "backend/app/services/github_transport.py",
+          "start_line": 107,
+          "end_line": 120,
+          "sha256": "613d1abfb45af17c4865647f2b940d27cff1983c07628466d6215451240174f6"
+        }
+      ]
+    },
+    {
+      "id": "HR04",
+      "snapshot": "R",
+      "category": "reliability",
+      "question": "How does TCP dialing preserve one overall timeout across several validated addresses?",
+      "answerable": true,
+      "expected_facts": [
+        "Subtracts elapsed time before each address; exhausted budget raises ConnectTimeout; last connection error is propagated."
+      ],
+      "evidence": [
+        {
+          "path": "backend/app/services/github_transport.py",
+          "start_line": 132,
+          "end_line": 150,
+          "sha256": "4f05ed995c3d7198fa2c93f18ecaa02a3e1248c8aac7cdfc95aee8dc42df797d"
+        },
+        {
+          "path": "backend/app/services/github_transport.py",
+          "start_line": 151,
+          "end_line": 164,
+          "sha256": "f925cc80d20f9c0481c4bdb6ac60fd364dada23ef949cbaa470f7b48a5bbe6fd"
+        }
+      ]
+    },
+    {
+      "id": "HR05",
+      "snapshot": "R",
+      "category": "archive_security",
+      "question": "How is a codeload redirect tied to the requested commit and repository?",
+      "answerable": true,
+      "expected_facts": [
+        "Only HTTPS codeload, default/443 authority and exact owner/name legacy.zip or zip commit path are accepted; credentials/query/fragment rejected."
+      ],
+      "evidence": [
+        {
+          "path": "backend/app/services/analyzer.py",
+          "start_line": 98,
+          "end_line": 120,
+          "sha256": "32cbb7f8d20ca849591d4ec01d40131bd8732edd88b6719ce682381f972e7322"
+        }
+      ]
+    },
+    {
+      "id": "HR06",
+      "snapshot": "R",
+      "category": "resource_limits",
+      "question": "What separate size bounds protect streamed archive data and GitHub metadata?",
+      "answerable": true,
+      "expected_facts": [
+        "Archive streaming stops beyond 30 MB; metadata stops beyond 1,000,000 bytes and must decode to a JSON object."
+      ],
+      "evidence": [
+        {
+          "path": "backend/app/services/analyzer.py",
+          "start_line": 140,
+          "end_line": 148,
+          "sha256": "f5f59afb17f79e9de6eb4cd7d677c4731241a5ebbd2b3e4048bce02199ddbf9f"
+        },
+        {
+          "path": "backend/app/services/analyzer.py",
+          "start_line": 151,
+          "end_line": 168,
+          "sha256": "3b34cb6ed073a09a19d1f4d00850c88be1f0c979f4ff7086d035578e7ff3808d"
+        }
+      ]
+    },
+    {
+      "id": "HR07",
+      "snapshot": "R",
+      "category": "api_validation",
+      "question": "What happens when a modifying request declares a malformed or excessive Content-Length?",
+      "answerable": true,
+      "expected_facts": [
+        "Invalid integer yields HTTP 400; above 16,384 bytes yields HTTP 413; received-byte counting also guards streaming bodies."
+      ],
+      "evidence": [
+        {
+          "path": "backend/app/main.py",
+          "start_line": 51,
+          "end_line": 77,
+          "sha256": "9f429899ea0548e8a239b70fe353a2e4ba52dd482bf092fd781c4f2bd2d1abcf"
+        }
+      ]
+    },
+    {
+      "id": "HR08",
+      "snapshot": "R",
+      "category": "response_security",
+      "question": "Which security headers does middleware add, and what extra restriction applies to API paths?",
+      "answerable": true,
+      "expected_facts": [
+        "nosniff, DENY, no-referrer and disabled camera/microphone/geolocation; /api paths get default-src none and frame-ancestors none."
+      ],
+      "evidence": [
+        {
+          "path": "backend/app/main.py",
+          "start_line": 78,
+          "end_line": 84,
+          "sha256": "beb5a98391f457e9ce868262668de49156dcb25cf76daaf265117ad285cb2908"
+        }
+      ]
+    },
+    {
+      "id": "HR09",
+      "snapshot": "R",
+      "category": "api_filtering",
+      "question": "How are findings filtered by rule text compared with severity?",
+      "answerable": true,
+      "expected_facts": [
+        "Rule uses case-insensitive substring match; severity uses case-insensitive equality; returns filtered items and their total."
+      ],
+      "evidence": [
+        {
+          "path": "backend/app/main.py",
+          "start_line": 226,
+          "end_line": 244,
+          "sha256": "5d3d5205808f4d0b62100a2c12ff8dbafa1e15defa4f757ddd85498bdf85f405"
+        }
+      ]
+    },
+    {
+      "id": "HR10",
+      "snapshot": "R",
+      "category": "api_search",
+      "question": "Does file_tree total mean matched files, and how are query and limit bounded?",
+      "answerable": true,
+      "expected_facts": [
+        "total is all snapshot files; returned is filtered count; query casefolded/truncated to 200 chars and limit constrained to 1..2000."
+      ],
+      "evidence": [
+        {
+          "path": "backend/app/main.py",
+          "start_line": 191,
+          "end_line": 198,
+          "sha256": "d4fd5d3d73c6412b838a9fba8f219b7094d5e75501c9cf11af69bfa2ae2cf6ca"
+        }
+      ]
+    },
+    {
+      "id": "HR11",
+      "snapshot": "R",
+      "category": "multi_file_validation",
+      "question": "How do repository URL length and Q&A question length differ in request schemas?",
+      "answerable": true,
+      "expected_facts": [
+        "AnalyzeRequest URL max 500; QuestionRequest length 3..1000."
+      ],
+      "evidence": [
+        {
+          "path": "backend/app/schemas.py",
+          "start_line": 7,
+          "end_line": 8,
+          "sha256": "6ab42367b2c40fd7212ec60348af3a6cc315ba9bf52a75d4029f8715db8d2c94"
+        },
+        {
+          "path": "backend/app/schemas.py",
+          "start_line": 148,
+          "end_line": 149,
+          "sha256": "891806fc1958fd798352f8fcf936fed1f416cc273f99e3a019483cce244d325c"
+        }
+      ]
+    },
+    {
+      "id": "HR12",
+      "snapshot": "R",
+      "category": "persistence_schema",
+      "question": "Which fields are indexed by the initial analysis-history migration?",
+      "answerable": true,
+      "expected_facts": [
+        "owner, name, commit_sha, status and analyzed_at; id is primary key and payload is non-null text."
+      ],
+      "evidence": [
+        {
+          "path": "backend/migrations/versions/0001_analysis_runs.py",
+          "start_line": 11,
+          "end_line": 21,
+          "sha256": "f621f7df0259ed3880255b12e24be8cb3604716aba0c6a4cafdbd95076649991"
+        }
+      ]
+    },
+    {
+      "id": "HR13",
+      "snapshot": "R",
+      "category": "ci_dependencies",
+      "question": "Which Python/Node versions and backend/frontend checks does the CI workflow declare?",
+      "answerable": true,
+      "expected_facts": [
+        "Python 3.13 runs requirements, Ruff and pytest from backend; Node 24 runs npm ci, Prettier and build from frontend."
+      ],
+      "evidence": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "start_line": 9,
+          "end_line": 17,
+          "sha256": "4e57d75ccce929b4f4a82f7b3821cc0b026428c9814b18cb9523e134159d065f"
+        },
+        {
+          "path": ".github/workflows/ci.yml",
+          "start_line": 21,
+          "end_line": 29,
+          "sha256": "5c8c820847e91fb43c6b9c4db8acaf660b4f9d5bd3621e834295420cbfdf6ddf"
+        }
+      ]
+    },
+    {
+      "id": "HR14",
+      "snapshot": "R",
+      "category": "unanswerable",
+      "question": "Which deployed OAuth issuer authenticates paid enterprise tenants?",
+      "answerable": false,
+      "expected_facts": [
+        "No enterprise tenant OAuth issuer is established by this snapshot."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "HR15",
+      "snapshot": "R",
+      "category": "unanswerable",
+      "question": "Which billing subscription plan is assigned to the current production organization?",
+      "answerable": false,
+      "expected_facts": [
+        "No billing/account deployment data establishes a plan."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "HJ01",
+      "snapshot": "J",
+      "category": "bootstrap_workflow",
+      "question": "How does index.html connect the root DOM node to the React StrictMode mount?",
+      "answerable": true,
+      "expected_facts": [
+        "HTML declares root and module src/main.jsx; main uses createRoot(root) to render App under StrictMode."
+      ],
+      "evidence": [
+        {
+          "path": "index.html",
+          "start_line": 9,
+          "end_line": 12,
+          "sha256": "b3a5a64ce62fb24b00cbc6dd008ba023a815deb57838cd3bf652a4f0c786b128"
+        },
+        {
+          "path": "src/main.jsx",
+          "start_line": 1,
+          "end_line": 10,
+          "sha256": "9bff8d4aae7e674183cb55419a95474471fdc89854df015ab32464e5af280d19"
+        }
+      ]
+    },
+    {
+      "id": "HJ02",
+      "snapshot": "J",
+      "category": "navigation",
+      "question": "Does the login page Sign up link navigate to its declared signup route?",
+      "answerable": true,
+      "expected_facts": [
+        "Login link uses href #, whereas App declares /signup; the link itself does not target that route."
+      ],
+      "evidence": [
+        {
+          "path": "src/pages/LoginPage.jsx",
+          "start_line": 71,
+          "end_line": 74,
+          "sha256": "2d0d860473691f5ca30edc7de940a66ea4ae21d6b0cbb0458b4d6edb57355e00"
+        },
+        {
+          "path": "src/App.jsx",
+          "start_line": 13,
+          "end_line": 14,
+          "sha256": "6a43379e6eb8bad941edef708f4cafff0bba203d3054c695e918db06e496a567"
+        }
+      ]
+    },
+    {
+      "id": "HJ03",
+      "snapshot": "J",
+      "category": "navigation",
+      "question": "What destination does the signup page Login link use?",
+      "answerable": true,
+      "expected_facts": [
+        "It uses href # rather than an explicit login route."
+      ],
+      "evidence": [
+        {
+          "path": "src/pages/SignupPage.jsx",
+          "start_line": 121,
+          "end_line": 124,
+          "sha256": "767f14cfdd570c659c57dda711549dba43cee835e8802565eaf26275b0d5acf6"
+        }
+      ]
+    },
+    {
+      "id": "HJ04",
+      "snapshot": "J",
+      "category": "security_ui",
+      "question": "How does the login password visibility checkbox affect the input type?",
+      "answerable": true,
+      "expected_facts": [
+        "Input type switches on showPassword, and checkbox toggles that state; this is UI visibility rather than authentication."
+      ],
+      "evidence": [
+        {
+          "path": "src/pages/LoginPage.jsx",
+          "start_line": 43,
+          "end_line": 54,
+          "sha256": "d10e3ef9361d75172e14223d4ce1205d13da0828ebd9a0e4a95db2669319a27d"
+        },
+        {
+          "path": "src/pages/LoginPage.jsx",
+          "start_line": 58,
+          "end_line": 65,
+          "sha256": "86efe178e5e7f504230ae41be36043ad150d3ec7f2405caf325819bedafb2ebc"
+        }
+      ]
+    },
+    {
+      "id": "HJ05",
+      "snapshot": "J",
+      "category": "form_ui",
+      "question": "How is confirm-password visibility controlled independently?",
+      "answerable": true,
+      "expected_facts": [
+        "showConfirmPassword controls its input type and a dedicated checkbox toggles it."
+      ],
+      "evidence": [
+        {
+          "path": "src/pages/SignupPage.jsx",
+          "start_line": 82,
+          "end_line": 103,
+          "sha256": "84c45eea1a772577277dd15878082d4a55317fedd7721fabfa51b84397daace3"
+        }
+      ]
+    },
+    {
+      "id": "HJ06",
+      "snapshot": "J",
+      "category": "role_architecture",
+      "question": "Is Admin offered by the signup role selector even though an admin dashboard route exists?",
+      "answerable": true,
+      "expected_facts": [
+        "Selector offers Candidate and Recruiter only; App independently declares /admin-dashboard. Do not infer access control from this difference."
+      ],
+      "evidence": [
+        {
+          "path": "src/pages/SignupPage.jsx",
+          "start_line": 105,
+          "end_line": 117,
+          "sha256": "0ba5969e31930629d77a6f28c0407847f825d513895ba4af84c81aeb24556ff8"
+        },
+        {
+          "path": "src/App.jsx",
+          "start_line": 23,
+          "end_line": 26,
+          "sha256": "8c7601e23d2ad8e13577d2f7b9ce46d0c9fdce0a53bf60bfaeda86cc06ec5ca2"
+        }
+      ]
+    },
+    {
+      "id": "HJ07",
+      "snapshot": "J",
+      "category": "rendering",
+      "question": "Which fields of recentApplications are shown as candidate table columns?",
+      "answerable": true,
+      "expected_facts": [
+        "Job, company, date and status are rendered by mapping recentApplications."
+      ],
+      "evidence": [
+        {
+          "path": "src/pages/CandidateDashboard.jsx",
+          "start_line": 91,
+          "end_line": 112,
+          "sha256": "0149b3f1a8a4e39f35a4a626e5d447bf8a2a25dcec813c2a0c836770fa66883a"
+        }
+      ]
+    },
+    {
+      "id": "HJ08",
+      "snapshot": "J",
+      "category": "rendering",
+      "question": "How are candidate notifications turned into visible list items?",
+      "answerable": true,
+      "expected_facts": [
+        "notifications.map renders each note in a keyed li inside the notifications panel."
+      ],
+      "evidence": [
+        {
+          "path": "src/pages/CandidateDashboard.jsx",
+          "start_line": 115,
+          "end_line": 124,
+          "sha256": "7b583dfc817f71f82802bd757b2f6f213f3c0b33edee6c678c9472ad4055d22a"
+        }
+      ]
+    },
+    {
+      "id": "HJ09",
+      "snapshot": "J",
+      "category": "rendering",
+      "question": "Which fields does the recruiter recentApplicants table render?",
+      "answerable": true,
+      "expected_facts": [
+        "Name, job, date and status come from each mapped applicant record."
+      ],
+      "evidence": [
+        {
+          "path": "src/pages/RecruiterDashboard.jsx",
+          "start_line": 83,
+          "end_line": 104,
+          "sha256": "30df038a81b6ab5cb573cfcae8a6efbffc58ad424c950f5435692d69dbf47546"
+        }
+      ]
+    },
+    {
+      "id": "HJ10",
+      "snapshot": "J",
+      "category": "capability_limit",
+      "question": "Does rendering a shortlisted candidate provide a selection or mutation handler here?",
+      "answerable": true,
+      "expected_facts": [
+        "The reviewed block maps candidate values into plain list items; it does not show an interactive selection/mutation handler."
+      ],
+      "evidence": [
+        {
+          "path": "src/pages/RecruiterDashboard.jsx",
+          "start_line": 73,
+          "end_line": 81,
+          "sha256": "5402474e09b3ff6204a1bf0c9ab1eeaf4dc6ec5b9e91b31060b9e125f0645473"
+        }
+      ]
+    },
+    {
+      "id": "HJ11",
+      "snapshot": "J",
+      "category": "status_rendering",
+      "question": "How does AdminDashboard choose the color of each system-health entry?",
+      "answerable": true,
+      "expected_facts": [
+        "Healthy is green #00b894; every other status is #e17055; values are rendered from systemHealth."
+      ],
+      "evidence": [
+        {
+          "path": "src/pages/AdminDashboard.jsx",
+          "start_line": 102,
+          "end_line": 110,
+          "sha256": "ca0913482b9b3778ab07c04421d053ffad88ea1edb3e5ae105f75117e43ed74a"
+        }
+      ]
+    },
+    {
+      "id": "HJ12",
+      "snapshot": "J",
+      "category": "build_configuration",
+      "question": "Which Vite plugin is enabled and does the shown config declare an API proxy?",
+      "answerable": true,
+      "expected_facts": [
+        "React plugin is enabled; the entire shown Vite config has no API proxy declaration. This does not prove no external service exists elsewhere."
+      ],
+      "evidence": [
+        {
+          "path": "vite.config.js",
+          "start_line": 1,
+          "end_line": 7,
+          "sha256": "588bb0d89e4ff533360eab8f49de233db1fc85ef74037eaca8306a8f78226a63"
+        }
+      ]
+    },
+    {
+      "id": "HJ13",
+      "snapshot": "J",
+      "category": "lint_configuration",
+      "question": "Which source glob and recommended lint configurations are enabled?",
+      "answerable": true,
+      "expected_facts": [
+        "JS/JSX files use JS recommended, React hooks flat recommended and React refresh Vite; dist ignored and browser globals/JSX enabled."
+      ],
+      "evidence": [
+        {
+          "path": "eslint.config.js",
+          "start_line": 1,
+          "end_line": 21,
+          "sha256": "ae22c0d75875fca7de3d2f76ffcbbeb61a15122ecdb8d561b358b939f4eb8920"
+        }
+      ]
+    },
+    {
+      "id": "HJ14",
+      "snapshot": "J",
+      "category": "unanswerable",
+      "question": "Which email service delivers password-reset links, and what retry policy does it use?",
+      "answerable": false,
+      "expected_facts": [
+        "The forgot-password link is only a placeholder; no email delivery service or retry policy is established."
+      ],
+      "evidence": [
+        {
+          "path": "src/pages/LoginPage.jsx",
+          "start_line": 67,
+          "end_line": 67,
+          "sha256": "2f8f4aaf0257a5de1fadc68222b8a760f907add9c78e2aa5fa02a9bfa4a35aae"
+        }
+      ]
+    },
+    {
+      "id": "HJ15",
+      "snapshot": "J",
+      "category": "unanswerable",
+      "question": "Which storage bucket receives uploaded resume documents?",
+      "answerable": false,
+      "expected_facts": [
+        "No actual storage bucket or upload implementation is established by this snapshot."
+      ],
+      "evidence": []
+    }
+  ]
+}

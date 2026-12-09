@@ -1,0 +1,403 @@
+{
+  "method": "in-process Starlette TestClient; one isolated SQLite database per cohort",
+  "python": "3.13.7",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu_count": 12,
+  "model": "mock 384-dimensional constant vector; not inference performance",
+  "overrides": {
+    "api_requests_per_minute": 1000,
+    "auth_requests_per_minute": 60
+  },
+  "cohorts": [
+    {
+      "users": 1,
+      "workloads": {
+        "history": {
+          "requests": 1,
+          "median_ms": 20.080800000869203,
+          "p95_ms": 20.080800000869203,
+          "wall_seconds": 0.02101379999658093,
+          "throughput_rps": 47.587775659933286,
+          "status_counts": {
+            "200": 1
+          },
+          "unexpected_5xx": 0
+        },
+        "source": {
+          "requests": 1,
+          "median_ms": 32.6578000021982,
+          "p95_ms": 32.6578000021982,
+          "wall_seconds": 0.03410730000177864,
+          "throughput_rps": 29.31923664282578,
+          "status_counts": {
+            "200": 1
+          },
+          "unexpected_5xx": 0
+        },
+        "lexical_qa": {
+          "requests": 1,
+          "median_ms": 87.08340000157477,
+          "p95_ms": 87.08340000157477,
+          "wall_seconds": 0.08824479999748291,
+          "throughput_rps": 11.332112487404627,
+          "status_counts": {
+            "200": 1
+          },
+          "unexpected_5xx": 0
+        },
+        "analysis_fixture": {
+          "requests": 1,
+          "median_ms": 125.08530000195606,
+          "p95_ms": 125.08530000195606,
+          "wall_seconds": 0.1260653999997885,
+          "throughput_rps": 7.93239064804203,
+          "status_counts": {
+            "201": 1
+          },
+          "unexpected_5xx": 0
+        },
+        "indexing": {
+          "start_status": 200,
+          "seconds": 0.4673975999976392,
+          "status": {
+            "state": "ready",
+            "completed": 32,
+            "eligible": 32,
+            "total": 32,
+            "configured": true,
+            "model": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a:onnx-fp32:cls:l2:512:qprefix-v1",
+            "dimensions": 384,
+            "cancel_requested": false,
+            "message": "All eligible chunks indexed; excluded/incomplete source is not represented."
+          },
+          "mock_encoded_chunks": 32,
+          "real_model": false
+        },
+        "usage": {
+          "requests": 1,
+          "median_ms": 29.664699999557342,
+          "p95_ms": 29.664699999557342,
+          "wall_seconds": 0.030784700000367593,
+          "throughput_rps": 32.48366883510508,
+          "status_counts": {
+            "200": 1
+          },
+          "unexpected_5xx": 0
+        },
+        "authentication": {
+          "requests": 1,
+          "median_ms": 149.73490000556922,
+          "p95_ms": 149.73490000556922,
+          "wall_seconds": 0.15095409999776166,
+          "throughput_rps": 6.6245302380977265,
+          "status_counts": {
+            "200": 1
+          },
+          "unexpected_5xx": 0
+        }
+      },
+      "memory_end": {
+        "working_set_bytes": 100057088,
+        "process_peak_working_set_bytes": 167264256,
+        "private_bytes": 82116608,
+        "scope": "entire in-process harness; includes clients, tests and fixtures"
+      }
+    },
+    {
+      "users": 5,
+      "workloads": {
+        "history": {
+          "requests": 5,
+          "median_ms": 64.82149999646936,
+          "p95_ms": 105.07369999686489,
+          "wall_seconds": 0.1081966999990982,
+          "throughput_rps": 46.21213031489569,
+          "status_counts": {
+            "200": 5
+          },
+          "unexpected_5xx": 0
+        },
+        "source": {
+          "requests": 5,
+          "median_ms": 103.89240000222344,
+          "p95_ms": 114.53079999773763,
+          "wall_seconds": 0.11995670000032987,
+          "throughput_rps": 41.68170681576144,
+          "status_counts": {
+            "200": 5
+          },
+          "unexpected_5xx": 0
+        },
+        "lexical_qa": {
+          "requests": 5,
+          "median_ms": 254.1997000007541,
+          "p95_ms": 380.0355999992462,
+          "wall_seconds": 0.38914410000143107,
+          "throughput_rps": 12.848710798857319,
+          "status_counts": {
+            "200": 5
+          },
+          "unexpected_5xx": 0
+        },
+        "analysis_fixture": {
+          "requests": 5,
+          "median_ms": 196.82800000009593,
+          "p95_ms": 355.8201999985613,
+          "wall_seconds": 0.3589907999994466,
+          "throughput_rps": 13.927933529237261,
+          "status_counts": {
+            "201": 4,
+            "503": 1
+          },
+          "unexpected_5xx": 0
+        },
+        "indexing": {
+          "start_status": 200,
+          "seconds": 0.5297903000027873,
+          "status": {
+            "state": "ready",
+            "completed": 32,
+            "eligible": 32,
+            "total": 32,
+            "configured": true,
+            "model": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a:onnx-fp32:cls:l2:512:qprefix-v1",
+            "dimensions": 384,
+            "cancel_requested": false,
+            "message": "All eligible chunks indexed; excluded/incomplete source is not represented."
+          },
+          "mock_encoded_chunks": 32,
+          "real_model": false
+        },
+        "usage": {
+          "requests": 5,
+          "median_ms": 115.3374999994412,
+          "p95_ms": 135.13370000146097,
+          "wall_seconds": 0.13671479999902658,
+          "throughput_rps": 36.57248520303288,
+          "status_counts": {
+            "200": 5
+          },
+          "unexpected_5xx": 0
+        },
+        "authentication": {
+          "requests": 5,
+          "median_ms": 81.8892999959644,
+          "p95_ms": 309.8637000002782,
+          "wall_seconds": 0.3156167999986792,
+          "throughput_rps": 15.841995736668403,
+          "status_counts": {
+            "200": 2,
+            "429": 3
+          },
+          "unexpected_5xx": 0
+        }
+      },
+      "memory_end": {
+        "working_set_bytes": 102391808,
+        "process_peak_working_set_bytes": 237031424,
+        "private_bytes": 83865600,
+        "scope": "entire in-process harness; includes clients, tests and fixtures"
+      }
+    },
+    {
+      "users": 10,
+      "workloads": {
+        "history": {
+          "requests": 10,
+          "median_ms": 124.93975000325008,
+          "p95_ms": 228.33750000427244,
+          "wall_seconds": 0.23173269999824697,
+          "throughput_rps": 43.15316742123856,
+          "status_counts": {
+            "200": 10
+          },
+          "unexpected_5xx": 0
+        },
+        "source": {
+          "requests": 10,
+          "median_ms": 159.2439000014565,
+          "p95_ms": 260.8870000040042,
+          "wall_seconds": 0.2736564000006183,
+          "throughput_rps": 36.542174785524494,
+          "status_counts": {
+            "200": 10
+          },
+          "unexpected_5xx": 0
+        },
+        "lexical_qa": {
+          "requests": 10,
+          "median_ms": 608.9862500011805,
+          "p95_ms": 885.4436999972677,
+          "wall_seconds": 0.9079433999941102,
+          "throughput_rps": 11.013902408525542,
+          "status_counts": {
+            "200": 10
+          },
+          "unexpected_5xx": 0
+        },
+        "analysis_fixture": {
+          "requests": 10,
+          "median_ms": 340.8855499983474,
+          "p95_ms": 851.2083000023267,
+          "wall_seconds": 0.8593593999976292,
+          "throughput_rps": 11.636574871965777,
+          "status_counts": {
+            "201": 7,
+            "503": 3
+          },
+          "unexpected_5xx": 0
+        },
+        "indexing": {
+          "start_status": 200,
+          "seconds": 0.5103480999969179,
+          "status": {
+            "state": "ready",
+            "completed": 32,
+            "eligible": 32,
+            "total": 32,
+            "configured": true,
+            "model": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a:onnx-fp32:cls:l2:512:qprefix-v1",
+            "dimensions": 384,
+            "cancel_requested": false,
+            "message": "All eligible chunks indexed; excluded/incomplete source is not represented."
+          },
+          "mock_encoded_chunks": 32,
+          "real_model": false
+        },
+        "usage": {
+          "requests": 10,
+          "median_ms": 152.18834999905084,
+          "p95_ms": 214.77179999783402,
+          "wall_seconds": 0.22562330000073416,
+          "throughput_rps": 44.32166358690552,
+          "status_counts": {
+            "200": 10
+          },
+          "unexpected_5xx": 0
+        },
+        "authentication": {
+          "requests": 10,
+          "median_ms": 144.91760000237264,
+          "p95_ms": 266.7176000031759,
+          "wall_seconds": 0.27078590000019176,
+          "throughput_rps": 36.92954470669602,
+          "status_counts": {
+            "200": 2,
+            "429": 8
+          },
+          "unexpected_5xx": 0
+        }
+      },
+      "memory_end": {
+        "working_set_bytes": 103682048,
+        "process_peak_working_set_bytes": 238739456,
+        "private_bytes": 86073344,
+        "scope": "entire in-process harness; includes clients, tests and fixtures"
+      }
+    },
+    {
+      "users": 20,
+      "workloads": {
+        "history": {
+          "requests": 20,
+          "median_ms": 241.3401000048907,
+          "p95_ms": 422.91909999767086,
+          "wall_seconds": 0.47218409999914,
+          "throughput_rps": 42.356360580621896,
+          "status_counts": {
+            "200": 20
+          },
+          "unexpected_5xx": 0
+        },
+        "source": {
+          "requests": 20,
+          "median_ms": 221.55779999957304,
+          "p95_ms": 480.60650000115857,
+          "wall_seconds": 0.5503572999950848,
+          "throughput_rps": 36.340028559953,
+          "status_counts": {
+            "200": 20
+          },
+          "unexpected_5xx": 0
+        },
+        "lexical_qa": {
+          "requests": 20,
+          "median_ms": 854.9020999998902,
+          "p95_ms": 1482.1172000010847,
+          "wall_seconds": 1.5557090000002063,
+          "throughput_rps": 12.855874716928003,
+          "status_counts": {
+            "200": 20
+          },
+          "unexpected_5xx": 0
+        },
+        "analysis_fixture": {
+          "requests": 20,
+          "median_ms": 576.1540999992576,
+          "p95_ms": 1140.0738000011188,
+          "wall_seconds": 1.3902124999949592,
+          "throughput_rps": 14.386289865810095,
+          "status_counts": {
+            "201": 12,
+            "503": 8
+          },
+          "unexpected_5xx": 0
+        },
+        "indexing": {
+          "start_status": 200,
+          "seconds": 0.4569250999993528,
+          "status": {
+            "state": "ready",
+            "completed": 32,
+            "eligible": 32,
+            "total": 32,
+            "configured": true,
+            "model": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a:onnx-fp32:cls:l2:512:qprefix-v1",
+            "dimensions": 384,
+            "cancel_requested": false,
+            "message": "All eligible chunks indexed; excluded/incomplete source is not represented."
+          },
+          "mock_encoded_chunks": 32,
+          "real_model": false
+        },
+        "usage": {
+          "requests": 20,
+          "median_ms": 274.35910000349395,
+          "p95_ms": 446.1814000023878,
+          "wall_seconds": 0.5383954999997513,
+          "throughput_rps": 37.14741300774103,
+          "status_counts": {
+            "200": 20
+          },
+          "unexpected_5xx": 0
+        },
+        "authentication": {
+          "requests": 20,
+          "median_ms": 310.84294999891426,
+          "p95_ms": 376.1250999959884,
+          "wall_seconds": 0.4102791999976034,
+          "throughput_rps": 48.747292088209264,
+          "status_counts": {
+            "200": 3,
+            "429": 17
+          },
+          "unexpected_5xx": 0
+        }
+      },
+      "memory_end": {
+        "working_set_bytes": 106885120,
+        "process_peak_working_set_bytes": 242757632,
+        "private_bytes": 88854528,
+        "scope": "entire in-process harness; includes clients, tests and fixtures"
+      }
+    }
+  ],
+  "process_cpu_seconds": 51.109375,
+  "wall_seconds": 31.321134300000267,
+  "memory_final": {
+    "working_set_bytes": 104886272,
+    "process_peak_working_set_bytes": 242757632,
+    "private_bytes": 87760896,
+    "scope": "entire in-process harness; includes clients, tests and fixtures"
+  }
+}

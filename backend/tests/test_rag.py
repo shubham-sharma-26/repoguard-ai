@@ -5,7 +5,16 @@ import httpx
 import pytest
 
 from app.core.config import Settings
-from app.schemas import AnalysisResult, Chunk, FileInfo, Finding, Symbol
+from app.schemas import (
+    AnalysisResult,
+    Chunk,
+    FileInfo,
+    Finding,
+    ProfileEvidence,
+    ProfileFact,
+    ProjectProfile,
+    Symbol,
+)
 from app.services.rag import (
     OpenAIProvider,
     ProviderError,
@@ -15,6 +24,7 @@ from app.services.rag import (
     answer_question,
     embed_chunks,
 )
+from app.services.reporting import source_range_is_indexed
 
 
 def _settings(**updates) -> Settings:
@@ -57,6 +67,17 @@ def _snapshot(
         skipped=[],
         tool_versions={},
         duration_ms=1,
+    )
+
+
+def _source_chunk(path: str, language: str, line_count: int) -> Chunk:
+    text = "\n".join(f"source line {line}" for line in range(1, line_count + 1))
+    return Chunk(
+        path=path,
+        language=language,
+        start_line=1,
+        end_line=line_count,
+        text=text,
     )
 
 
@@ -284,7 +305,7 @@ def test_missing_credentials_use_question_focused_local_fallback() -> None:
 
 def test_local_answer_lists_functions_and_classes_with_snapshot_locations() -> None:
     snapshot = _snapshot(
-        [],
+        [_source_chunk("src/store.py", "Python", 9)],
         symbols=[
             Symbol(name="Store", kind="class", path="src/store.py", start_line=3, end_line=9),
             Symbol(name="load", kind="function", path="src/store.py", start_line=5, end_line=7),
@@ -303,7 +324,11 @@ def test_local_answer_lists_functions_and_classes_with_snapshot_locations() -> N
 
 def test_local_answer_ranks_files_by_indexed_source_line_count() -> None:
     snapshot = _snapshot(
-        [],
+        [
+            _source_chunk("small.py", "Python", 4),
+            _source_chunk("large.py", "Python", 40),
+            _source_chunk("medium.ts", "TypeScript", 15),
+        ],
         files=[
             FileInfo(path="small.py", size=20, language="Python", line_count=4),
             FileInfo(path="large.py", size=200, language="Python", line_count=40),
@@ -321,7 +346,7 @@ def test_local_answer_ranks_files_by_indexed_source_line_count() -> None:
 
 def test_local_answer_summarizes_static_findings_as_tool_reports() -> None:
     snapshot = _snapshot(
-        [],
+        [_source_chunk("db.py", "Python", 20)],
         findings=[
             Finding(
                 severity="medium",
@@ -342,9 +367,80 @@ def test_local_answer_summarizes_static_findings_as_tool_reports() -> None:
     assert result["evidence_sufficient"] is True
     assert "B608" in result["answer"]
     assert "potential issues" in result["answer"]
-    assert "not a confirmed vulnerability" in result["answer"]
+    assert "not confirmed vulnerabilities by themselves" in result["answer"]
     assert result["citations"][0]["path"] == "db.py"
     assert (result["citations"][0]["start_line"], result["citations"][0]["end_line"]) == (12, 13)
+
+
+def test_broad_findings_answer_is_concise_prioritized_and_snapshot_cited() -> None:
+    findings = [
+        Finding(severity="low", rule_id="B101", title=f"Low issue {line}", message="Review", path="src/checks.py", line=line, source="Bandit")
+        for line in (5, 6, 7, 8, 9)
+    ]
+    findings.extend(
+        [
+            Finding(severity="critical", rule_id="B999", title="Critical issue", message="Review", path="src/checks.py", line=2, source="Bandit"),
+            Finding(severity="high", rule_id="B998", title="High issue", message="Review", path="src/checks.py", line=3, source="Bandit"),
+            Finding(severity="medium", rule_id="B997", title="Medium issue", message="Review", path="src/checks.py", line=4, source="Bandit"),
+        ]
+    )
+    findings.append(findings[-3].model_copy(deep=True))  # Exact duplicate should count once.
+    snapshot = _snapshot(
+        [_source_chunk("src/checks.py", "Python", 20)],
+        findings=findings,
+        files=[FileInfo(path="src/checks.py", size=200, language="Python", line_count=20)],
+    )
+    provider = FakeProvider()
+
+    result = _ask(
+        snapshot,
+        "What static analysis findings were detected?",
+        provider=provider,
+        settings=_settings(),
+    )
+
+    assert "8 distinct findings after exact-duplicate removal" in result["answer"]
+    assert "Critical: 1" in result["answer"]
+    assert "High: 1" in result["answer"]
+    assert "Medium: 1" in result["answer"]
+    assert "Low: 5" in result["answer"]
+    assert "not confirmed vulnerabilities by themselves" in result["answer"]
+    assert "3 additional distinct findings remain available" in result["answer"]
+    assert "Critical issue" in result["answer"]
+    assert "High issue" in result["answer"]
+    assert len(result["citations"]) == 5
+    assert all(citation["path"] == "src/checks.py" for citation in result["citations"])
+    assert all(source_range_is_indexed(snapshot, citation["path"], citation["start_line"], citation["end_line"]) for citation in result["citations"])
+    assert result["generation_mode"] == "local"
+    assert result["provider_status"] == "ready"
+    assert result["provider_name"] == "custom"
+    assert "configured provider was not used" in result["provider_message"]
+    assert provider.prompts == []
+
+
+def test_broad_findings_with_unvalidated_locations_reports_insufficient_evidence() -> None:
+    snapshot = _snapshot(
+        [_source_chunk("src/checks.py", "Python", 5)],
+        findings=[
+            Finding(
+                severity="high",
+                rule_id="B999",
+                title="Unverifiable issue",
+                message="The saved line is outside indexed source.",
+                path="src/checks.py",
+                line=12,
+                source="Bandit",
+            )
+        ],
+        files=[FileInfo(path="src/checks.py", size=50, language="Python", line_count=5)],
+    )
+
+    result = _ask(snapshot, "What static analysis findings were detected?", settings=_settings())
+
+    assert result["evidence_sufficient"] is False
+    assert result["citations"] == []
+    assert "no representative source locations could be validated" in result["answer"]
+    assert "High: 1" in result["answer"]
 
 
 def test_local_answers_never_show_raw_source_for_unanswerable_questions() -> None:
@@ -362,7 +458,7 @@ def test_local_answers_never_show_raw_source_for_unanswerable_questions() -> Non
 
 def test_local_metadata_answers_are_isolated_to_selected_snapshot() -> None:
     selected = _snapshot(
-        [],
+        [_source_chunk("current.py", "Python", 2)],
         symbols=[Symbol(name="Current", kind="class", path="current.py", start_line=1, end_line=2)],
         files=[FileInfo(path="current.py", size=20, language="Python", line_count=2)],
     )
@@ -388,7 +484,7 @@ def test_local_purpose_answer_uses_readme_evidence_for_varied_wording() -> None:
         text="# Atlas\nAtlas is a code review assistant that helps teams understand unfamiliar repositories.\nIt maps source files and summarizes static-analysis findings.\n",
     )
     snapshot = _snapshot(
-        [readme],
+        [readme, _source_chunk("backend/services/analyzer.py", "Python", 20)],
         files=[FileInfo(path="README.md", size=160, language="Markdown", line_count=4)],
     )
 
@@ -414,7 +510,7 @@ def test_local_architecture_answer_uses_docs_and_qualifies_inference() -> None:
         text="# Architecture\nThe React frontend calls FastAPI routes, which use database and analysis services.\n",
     )
     snapshot = _snapshot(
-        [readme],
+        [readme, _source_chunk("backend/services/analyzer.py", "Python", 20)],
         symbols=[Symbol(name="analyze", kind="function", path="backend/services/analyzer.py", start_line=8, end_line=14)],
         files=[
             FileInfo(path="README.md", size=100, language="Markdown", line_count=2),
@@ -433,7 +529,10 @@ def test_local_architecture_answer_uses_docs_and_qualifies_inference() -> None:
 
 def test_local_architecture_without_docs_labels_file_layout_as_observation() -> None:
     snapshot = _snapshot(
-        [],
+        [
+            _source_chunk("backend/app.py", "Python", 2),
+            _source_chunk("frontend/src/main.tsx", "TypeScript", 3),
+        ],
         files=[
             FileInfo(path="backend/app.py", size=30, language="Python", line_count=2),
             FileInfo(path="frontend/src/main.tsx", size=40, language="TypeScript", line_count=3),
@@ -475,7 +574,10 @@ def test_local_features_answer_uses_capability_documentation() -> None:
 
 def test_local_implementation_answer_locates_authentication_symbol() -> None:
     snapshot = _snapshot(
-        [Chunk(path="backend/auth.py", language="Python", start_line=1, end_line=8, text="class AuthService:\n    pass\n")],
+        [Chunk(
+            path="backend/auth.py", language="Python", start_line=1, end_line=8,
+            text="class AuthService:\n    pass\n" + "\n".join(f"    source line {line}" for line in range(3, 9)),
+        )],
         symbols=[
             Symbol(
                 name="AuthService",
@@ -499,7 +601,7 @@ def test_local_implementation_answer_locates_authentication_symbol() -> None:
 
 def test_local_function_role_uses_extracted_docstring_summary() -> None:
     snapshot = _snapshot(
-        [],
+        [_source_chunk("backend/config.py", "Python", 18)],
         symbols=[
             Symbol(
                 name="load_settings",
@@ -523,7 +625,7 @@ def test_local_function_role_uses_extracted_docstring_summary() -> None:
 
 def test_local_api_integration_question_finds_symbols_by_location() -> None:
     snapshot = _snapshot(
-        [],
+        [_source_chunk("backend/github_client.py", "Python", 39)],
         symbols=[
             Symbol(name="GitHubClient", kind="class", path="backend/github_client.py", start_line=4, end_line=24),
             Symbol(name="fetch_repository", kind="function", path="backend/github_client.py", start_line=27, end_line=39),
@@ -578,8 +680,8 @@ def test_local_dependencies_answer_reads_package_json_manifest() -> None:
 def test_local_dependencies_answer_reads_pyproject_manifest() -> None:
     manifest = '[project]\nname = "fixture"\ndependencies = ["fastapi>=0.110", "sqlalchemy>=2.0"]\n'
     snapshot = _snapshot(
-        [Chunk(path="pyproject.toml", language="TOML", start_line=1, end_line=4, text=manifest)],
-        files=[FileInfo(path="pyproject.toml", size=len(manifest), language="TOML", line_count=4)],
+        [Chunk(path="pyproject.toml", language="TOML", start_line=1, end_line=3, text=manifest)],
+        files=[FileInfo(path="pyproject.toml", size=len(manifest), language="TOML", line_count=3)],
     )
 
     result = _ask(snapshot, "List the key libraries this project depends on", settings=_settings())
@@ -619,7 +721,7 @@ def test_local_insufficient_answer_explains_missing_evidence_and_suggests_scope(
 
 def test_local_improvements_answer_uses_reported_coverage_gap() -> None:
     snapshot = _snapshot(
-        [],
+        [_source_chunk("src/app.ts", "TypeScript", 1)],
         files=[FileInfo(path="src/app.ts", size=10, language="TypeScript", line_count=1)],
     ).model_copy(update={"analysis_coverage": {"TypeScript": "not_analyzed"}})
 
@@ -745,6 +847,65 @@ def test_current_qa_prompts_resolve_to_intent_relevant_evidence() -> None:
         selected, _mode = _retrieve(analysis, question, None, config)
         assert expected.intersection(chunk.path for chunk in selected)
         assert all(chunk.path != "README.md" for chunk in selected)
+
+
+@pytest.mark.parametrize("declared_end_line", [2, 5])
+def test_qa_citations_match_lines_actually_stored_in_selected_chunk(declared_end_line: int) -> None:
+    chunk = Chunk(
+        path="docs/RAG_PIPELINE.md",
+        language="Markdown",
+        start_line=1,
+        end_line=declared_end_line,
+        text="The best thing in my project is grounded repository evidence.\n"
+        "Stored excerpts define which source lines can be cited.",
+    )
+    snapshot = _snapshot([chunk])
+    provider = FakeProvider()
+
+    answer = _ask(
+        snapshot,
+        "What is the best thing in my project?",
+        provider=provider,
+        settings=_settings(rag_retrieved_chunks=1),
+    )
+
+    assert answer["generation_mode"] == "llm"
+    assert answer["evidence_sufficient"] is True
+    assert answer["citations"] == [{
+        "index": 1,
+        "path": "docs/RAG_PIPELINE.md",
+        "start_line": 1,
+        "end_line": 2,
+        "commit_sha": "a" * 40,
+    }]
+    citation = answer["citations"][0]
+    assert source_range_is_indexed(
+        snapshot, citation["path"], citation["start_line"], citation["end_line"]
+    )
+
+
+def test_local_citation_does_not_claim_manifest_lines_missing_from_chunks() -> None:
+    chunk = Chunk(
+        path="README.md",
+        language="Markdown",
+        start_line=1,
+        end_line=2,
+        text="# Project purpose\nThis repository provides source-grounded analysis.",
+    )
+    snapshot = _snapshot(
+        [chunk],
+        files=[FileInfo(path="README.md", size=80, language="Markdown", line_count=5)],
+    )
+
+    result = _ask(snapshot, "What is this project designed to do?", settings=_settings())
+
+    assert result["generation_mode"] == "local"
+    assert result["evidence_sufficient"] is True
+    assert result["citations"]
+    assert all(
+        source_range_is_indexed(snapshot, item["path"], item["start_line"], item["end_line"])
+        for item in result["citations"]
+    )
 
 
 def test_hybrid_retrieval_is_scoped_to_the_current_snapshot() -> None:
@@ -975,7 +1136,7 @@ def test_insufficient_evidence_returns_no_citations_or_fabricated_answer() -> No
 def test_simple_file_inventory_stays_local_even_when_gemini_is_available() -> None:
     provider = FakeProvider()
     snapshot = _snapshot(
-        [],
+        [_source_chunk("large.py", "Python", 30)],
         files=[FileInfo(path="large.py", size=100, language="Python", line_count=30)],
     )
 
@@ -1102,3 +1263,199 @@ def test_broad_authentication_question_with_missing_gemini_key_uses_local_fallba
     assert result["provider_status"] == "not_configured"
     assert "Gemini API key is missing" in result["provider_message"]
     assert result["citations"][0]["path"] == "backend/auth.py"
+
+
+def test_profile_backed_architecture_answer_has_snapshot_citations() -> None:
+    snapshot = _snapshot(
+        [
+            _source_chunk("src/app.ts", "TypeScript", 6),
+            _source_chunk("src/auth.ts", "TypeScript", 4),
+        ],
+        files=[
+            FileInfo(path="src/app.ts", size=80, language="TypeScript", line_count=6),
+            FileInfo(path="src/auth.ts", size=70, language="TypeScript", line_count=4),
+        ],
+    ).model_copy(update={
+        "project_profile": ProjectProfile(version=1, facts=[
+            ProfileFact(category="entry_point", statement="Conventional entry-point file detected: src/app.ts.", basis="inferred", evidence=[ProfileEvidence(path="src/app.ts", start_line=1, end_line=2)]),
+            ProfileFact(category="module", statement="src/auth.ts defines AuthService.", basis="observed", evidence=[ProfileEvidence(path="src/auth.ts", start_line=1, end_line=4)]),
+            ProfileFact(category="relationship", statement="src.app imports src.auth.", basis="observed", evidence=[ProfileEvidence(path="src/app.ts", start_line=1, end_line=1)]),
+        ]),
+    })
+
+    result = _ask(snapshot, "Explain the overall project architecture", settings=_settings())
+
+    assert result["evidence_sufficient"] is True
+    assert "Observed repository structure" in result["answer"]
+    assert "AuthService" in result["answer"]
+    assert {citation["path"] for citation in result["citations"]} == {"src/app.ts", "src/auth.ts"}
+    assert all(citation["commit_sha"] == snapshot.commit_sha for citation in result["citations"])
+    assert all(citation["end_line"] <= next(file.line_count for file in snapshot.files if file.path == citation["path"]) for citation in result["citations"])
+
+
+def test_profile_insufficient_information_returns_uncertainty_without_citations() -> None:
+    snapshot = _snapshot(
+        [Chunk(path="notes.txt", language="Text", start_line=1, end_line=1, text="A small unrelated note.")],
+    ).model_copy(update={"project_profile": ProjectProfile(version=1, facts=[])})
+
+    result = _ask(snapshot, "Does this application have production billing endpoints?", settings=_settings())
+
+    assert result["evidence_sufficient"] is False
+    assert result["citations"] == []
+    assert "does not provide enough evidence" in result["answer"]
+    assert "production billing" not in result["answer"]
+
+
+def test_profile_facts_with_invalid_path_or_lines_are_not_cited() -> None:
+    snapshot = _snapshot(
+        [],
+        files=[FileInfo(path="src/app.ts", size=10, language="TypeScript", line_count=2)],
+    ).model_copy(update={
+        "project_profile": ProjectProfile(version=1, facts=[
+            ProfileFact(category="api", statement="An API route was found.", basis="observed", evidence=[
+                ProfileEvidence(path="outside.ts", start_line=1, end_line=1),
+                ProfileEvidence(path="src/app.ts", start_line=1, end_line=9),
+            ]),
+        ]),
+    })
+
+    result = _ask(snapshot, "Where are the API routes?", settings=_settings())
+
+    assert result["citations"] == []
+    assert result["evidence_sufficient"] is False
+
+
+def _flow_snapshot(*, include_relationships: bool = True) -> AnalysisResult:
+    app_source = "from service import create_preview\n@app.post('/previews')\ndef submit_preview():\n    return create_preview()"
+    service_source = 'def create_preview():\n    """Build and return a preview result."""\n    return {"status": "ready"}'
+    snapshot = _snapshot(
+        [
+            Chunk(path="src/app.py", language="Python", start_line=1, end_line=4, text=app_source),
+            Chunk(path="src/service.py", language="Python", start_line=1, end_line=3, text=service_source),
+            Chunk(path="tests/test_service.py", language="Python", start_line=1, end_line=2,
+                  text="def test_create_preview_returns_output():\n    assert True"),
+            Chunk(path="web/client.ts", language="TypeScript", start_line=1, end_line=2,
+                  text="function submitPreview() {\n  return fetch('/previews'); }"),
+            Chunk(path="README.md", language="Markdown", start_line=1, end_line=2,
+                  text="# Preview Service\nA small preview-request application."),
+        ],
+        symbols=[
+            Symbol(name="submit_preview", kind="function", path="src/app.py", start_line=3, end_line=4),
+            Symbol(name="create_preview", kind="function", path="src/service.py", start_line=1, end_line=3,
+                   summary="Build and return a preview result."),
+            Symbol(name="test_create_preview_returns_output", kind="function", path="tests/test_service.py",
+                   start_line=1, end_line=2),
+            Symbol(name="submitPreview", kind="function", path="web/client.ts", start_line=1, end_line=3),
+        ],
+    )
+    facts = [
+        ProfileFact(category="entry_point", statement="Application entry point detected in src/app.py.",
+                    basis="inferred", evidence=[ProfileEvidence(path="src/app.py", start_line=1, end_line=1)]),
+    ]
+    if include_relationships:
+        facts.extend([
+            ProfileFact(category="relationship", statement="src.app imports src.service.",
+                        basis="observed", evidence=[ProfileEvidence(path="src/app.py", start_line=1, end_line=1)]),
+            ProfileFact(category="relationship", statement="Static route binding: POST /previews -> submit_preview (src/app.py).",
+                        basis="observed", evidence=[ProfileEvidence(path="src/app.py", start_line=2, end_line=3)]),
+            ProfileFact(category="relationship", statement="Static direct call: src/app.py::submit_preview -> src/service.py::create_preview.",
+                        basis="observed", evidence=[
+                            ProfileEvidence(path="src/app.py", start_line=4, end_line=4),
+                            ProfileEvidence(path="src/app.py", start_line=1, end_line=1),
+                            ProfileEvidence(path="src/service.py", start_line=1, end_line=1),
+                        ]),
+        ])
+    return snapshot.model_copy(update={"project_profile": ProjectProfile(version=1, facts=facts)})
+
+
+def test_local_project_purpose_question_uses_documentation() -> None:
+    snapshot = _flow_snapshot()
+    result = _ask(snapshot, "What is the best thing in my project?", settings=_settings(rag_provider="local"))
+
+    assert result["generation_mode"] == "local"
+    assert result["evidence_sufficient"] is True
+    assert "Repository documentation describes its purpose" in result["answer"]
+    assert result["citations"][0]["path"] == "README.md"
+
+
+def test_local_execution_flow_question_uses_validated_entry_route_and_call_facts() -> None:
+    snapshot = _flow_snapshot()
+    question = "Explain how the preview request flows from the API handler to the service function. Show the source references."
+    result = _ask(snapshot, question, settings=_settings(rag_provider="local"))
+
+    assert result["evidence_sufficient"] is True
+    assert "Route binding:" in result["answer"]
+    assert "submit_preview" in result["answer"]
+    assert "create_preview" in result["answer"]
+    assert "test_create_preview_returns_output" not in result["answer"]
+    assert "submitPreview" not in result["answer"]
+    assert result["answer"].index("Route binding:") < result["answer"].index("Direct-call edge:")
+    assert "Separate import evidence" in result["answer"]
+    assert "not proof of invocation" in result["answer"]
+    assert "not a proven runtime timeline" in result["answer"]
+    assert {citation["path"] for citation in result["citations"]} == {"src/app.py", "src/service.py"}
+    assert all(citation["commit_sha"] == snapshot.commit_sha for citation in result["citations"])
+    assert all(source_range_is_indexed(snapshot, citation["path"], citation["start_line"], citation["end_line"])
+               for citation in result["citations"])
+
+
+def test_local_named_function_question_uses_symbol_summary_and_location() -> None:
+    snapshot = _flow_snapshot()
+    result = _ask(snapshot, "Explain what create_preview does.", settings=_settings(rag_provider="local"))
+
+    assert result["evidence_sufficient"] is True
+    assert "Build and return a preview result" in result["answer"]
+    assert "src/service.py:1-3" in result["answer"]
+    assert [citation["path"] for citation in result["citations"]] == ["src/service.py"]
+
+
+def test_flow_question_without_validated_relationships_returns_insufficient_evidence() -> None:
+    snapshot = _flow_snapshot(include_relationships=False)
+    snapshot.project_profile.facts[0].evidence[0].end_line = 40  # stale range must not be cited
+
+    result = _ask(
+        snapshot,
+        "Explain the execution flow from the main entry point and show function relationships.",
+        settings=_settings(rag_provider="local"),
+    )
+
+    assert result["evidence_sufficient"] is False
+    assert "Relevant extracted symbols, shown separately" in result["answer"]
+    assert "submit_preview" in result["answer"]
+    assert "does not establish a connected route/call execution chain" in result["answer"]
+    assert result["citations"]
+    assert all(
+        source_range_is_indexed(snapshot, item["path"], item["start_line"], item["end_line"])
+        for item in result["citations"]
+    )
+    assert all(item["start_line"] != 40 for item in result["citations"])
+
+
+def test_profile_observations_reach_provider_and_provider_failure_falls_back() -> None:
+    chunk = Chunk(path="README.md", language="Markdown", start_line=1, end_line=2,
+                  text="# Project\nAn account portal for managing profiles.")
+    snapshot = _snapshot(
+        [chunk], files=[FileInfo(path="README.md", size=50, language="Markdown", line_count=2)],
+    ).model_copy(update={
+        "project_profile": ProjectProfile(version=1, facts=[
+            ProfileFact(category="purpose", statement="The docs describe an account portal.", basis="documented",
+                        evidence=[ProfileEvidence(path="README.md", start_line=2, end_line=2)]),
+        ]),
+    })
+    provider = FakeProvider('{"answer":"Source fact: the README describes an account portal.","citations":[1]}')
+
+    generated = _ask(snapshot, "Summarize the README file", provider=provider)
+    prompt = json.loads(provider.prompts[0][1])
+    assert generated["generation_mode"] == "llm"
+    assert prompt["evidence"][0]["derived_profile_observations"][0]["basis"] == "documented"
+    assert generated["citations"][0]["commit_sha"] == snapshot.commit_sha
+
+    class FailingProvider(FakeProvider):
+        async def generate(self, system_prompt, user_prompt):
+            raise ProviderTimeout("private provider details")
+
+    fallback = _ask(snapshot, "Summarize the README file", provider=FailingProvider())
+    assert fallback["generation_mode"] == "local"
+    assert fallback["provider_status"] == "error"
+    assert "private provider details" not in fallback["provider_message"]
+    assert fallback["citations"][0]["path"] == "README.md"

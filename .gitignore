@@ -15,3 +15,35 @@ htmlcov/
 .vscode/
 
 repoguard.db
+backend/.models/
+backend/.semantic-index/
+backend/.test-tmp/**/*.db
+backend/.test-tmp/**/*.db-*
+
+backend/.test-tmp/**/batch-*.json
+backend/.test-tmp/**/*.saas.lock
+
+# Temporary testing artifacts
+.test-tmp/
+..test-tmp/
+.pytest_cache/
+.ruff_cache/
+__pycache__/
+
+# Local databases
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+
+# Local environment and dependencies
+.env
+.env.*
+!.env.example
+.venv/
+node_modules/
+
+# Generated files and models
+*.onnx
+*.tsbuildinfo
+dist/

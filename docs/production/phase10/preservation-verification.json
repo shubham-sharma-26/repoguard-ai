@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "preserved_file_count": 41,
+  "files": {
+    "docs\\research\\phase6\\claim-support-example.json": true,
+    "docs\\research\\phase6\\environment.json": true,
+    "docs\\research\\phase6\\hybrid-symbol-development.json": true,
+    "docs\\research\\phase6\\hybrid.json": true,
+    "docs\\research\\phase6\\lexical-baseline.json": true,
+    "docs\\research\\phase6\\lexical-control.json": true,
+    "docs\\research\\phase6\\METHODS.md": true,
+    "docs\\research\\phase6\\REPORT.md": true,
+    "docs\\research\\phase6\\semantic.json": true,
+    "docs\\research\\phase7\\baseline-integrity.json": true,
+    "docs\\research\\phase7\\benchmark-freeze.json": true,
+    "docs\\research\\phase7\\claim-support-examples.json": true,
+    "docs\\research\\phase7\\environment.json": true,
+    "docs\\research\\phase7\\heldout-benchmark.json": true,
+    "docs\\research\\phase7\\hybrid-symbol.json": true,
+    "docs\\research\\phase7\\hybrid.json": true,
+    "docs\\research\\phase7\\indexing-reliability.json": true,
+    "docs\\research\\phase7\\lexical.json": true,
+    "docs\\research\\phase7\\METHODS.md": true,
+    "docs\\research\\phase7\\REPORT.md": true,
+    "docs\\research\\phase7\\semantic.json": true,
+    "docs\\research\\phase7\\structural-validation.json": true,
+    "docs\\research\\phase7\\verification.json": true,
+    "docs\\research\\phase8\\indexing-results.json": true,
+    "docs\\research\\phase8\\original-databases.json": true,
+    "docs\\research\\phase8\\preservation-verification.json": true,
+    "docs\\research\\phase8\\preservation.json": true,
+    "docs\\research\\phase8\\REPORT.md": true,
+    "docs\\retrieval-benchmark.json": true,
+    "docs\\production\\phase9\\ASSESSMENT_AND_PROPOSAL.md": true,
+    "docs\\production\\phase9\\entitlements.proposed.json": true,
+    "docs\\production\\phase9\\implementation-preservation.json": true,
+    "docs\\production\\phase9\\memory-measurement.json": true,
+    "docs\\production\\phase9\\OPERATIONS.md": true,
+    "docs\\production\\phase9\\preservation-before.json": true,
+    "docs\\production\\phase9\\preservation-verification.json": true,
+    "docs\\production\\phase9\\REPORT-approval-pass.md": true,
+    "docs\\production\\phase9\\REPORT.md": true,
+    "docs\\production\\phase9\\schema.proposed.sql": true,
+    "docs\\production\\phase9\\TEST_PLAN.md": true,
+    "docs\\production\\phase9\\verification.json": true
+  },
+  "databases": {
+    "backend/repoguard.db": {
+      "sha256": "52e67df57a70cff39792a426280d7cbb373476bd18515ef00d0cc764ffba447b",
+      "hash_unchanged": true,
+      "ids_unchanged": true,
+      "analysis_count": 8,
+      "original_migration_table_present": false
+    },
+    "repoguard.db": {
+      "sha256": "c545bd0341dfb7169425875f4c3bccfd7504f5e7783409ddc40ac21c6093abdd",
+      "hash_unchanged": true,
+      "ids_unchanged": true,
+      "analysis_count": 0,
+      "original_migration_table_present": false
+    }
+  }
+}

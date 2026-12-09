@@ -1,5 +1,4 @@
 import ast
-import asyncio
 import json
 import logging
 import os
@@ -12,7 +11,7 @@ import zipfile
 from collections import Counter
 from datetime import UTC, datetime
 from io import BytesIO
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 from urllib.parse import urlparse
 
 import httpx
@@ -24,9 +23,13 @@ from tree_sitter import Language, Parser
 from app.core.config import get_settings
 from app.schemas import AnalysisResult, Chunk, FileInfo, Finding, Symbol
 from app.services.github_transport import PinnedGitHubTransport
-from app.services.rag import ProviderError, configured_provider, embed_chunks
+from app.services.javascript_scanner import scan_javascript
+from app.services.rag import ProviderError, configured_provider
 
 logger = logging.getLogger("repoguard.analyzer")
+
+# Only the application's trusted policy may configure scans of untrusted source.
+RUFF_CONFIG = Path(__file__).resolve().parents[2] / "pyproject.toml"
 
 EXTENSIONS = {
     ".py": "Python",
@@ -385,7 +388,7 @@ def _static_findings(files: list[tuple[str, str]]) -> tuple[list[Finding], dict[
         for path, text in files:
             try:
                 output = _run_bounded_process(
-                    [ruff_bin, "check", "--output-format", "json", "-"], text
+                    [ruff_bin, "check", "--config", str(RUFF_CONFIG), "--output-format", "json", "-"], text
                 )
                 if output is None:
                     continue
@@ -460,7 +463,11 @@ def _analysis_coverage(
 
 async def analyze_repository(raw_url: str) -> AnalysisResult:
     started = time.monotonic()
-    settings = get_settings()
+    from app.saas.context import runtime
+    settings = runtime.get() or get_settings()
+    if settings.deployment_mode=="saas":
+        # Never inherit a legacy service token's private repository permissions.
+        settings = settings.model_copy(update={"github_token":None})
     owner, name, canonical_url = parse_github_url(raw_url)
     headers = {"Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
     if settings.github_token:
@@ -644,6 +651,14 @@ async def analyze_repository(raw_url: str) -> AnalysisResult:
         raise AnalysisError("GitHub returned an invalid repository archive.") from exc
     python_sources = [(path, text) for path, text in source if path.endswith(".py")]
     findings, tools = _static_findings(python_sources)
+    javascript_findings, javascript_coverage = scan_javascript(source)
+    # Only retained snapshot ranges may become findings.
+    from app.services.reporting import source_range_is_indexed
+    evidence_snapshot = AnalysisResult.model_construct(files=files, chunks=chunks)
+    findings.extend(f for f in javascript_findings if source_range_is_indexed(
+        evidence_snapshot, f.path, f.line, f.end_line or f.line))
+    tools["repoguard_js"] = "1; trusted Tree-sitter rules RGA-JS-001..003; first 100 files per language; maximum 5000 JS/TS findings"
+
     if len(python_sources) > 100:
         tools["static_analysis_scope"] = "First 100 Python files scanned; remaining files skipped."
         for path, text in python_sources[100:]:
@@ -656,22 +671,13 @@ async def analyze_repository(raw_url: str) -> AnalysisResult:
                 )
             )
     embedding_status = "not_configured"
-    embedding_provider = configured_provider(settings)
+    try:
+        embedding_provider = configured_provider(settings)
+    except ProviderError:
+        embedding_provider = None
+        embedding_status = "error"
     if embedding_provider:
-        try:
-            async with asyncio.timeout(settings.rag_request_timeout):
-                chunks = await embed_chunks(chunks, embedding_provider, settings)
-            embedded_count = sum(chunk.embedding is not None for chunk in chunks)
-            embedding_status = (
-                "ready"
-                if embedded_count == len(chunks) and chunks
-                else "partial"
-                if embedded_count
-                else "empty"
-            )
-        except (ProviderError, TimeoutError) as exc:
-            embedding_status = "error"
-            logger.warning("Repository embedding failed (%s)", type(exc).__name__)
+        embedding_status = "not_indexed"
     from app.services.repository_profile import enrich_analysis
 
     result = AnalysisResult(
@@ -698,7 +704,7 @@ async def analyze_repository(raw_url: str) -> AnalysisResult:
             "tree-sitter-typescript": "0.23.2",
             **tools,
         },
-        analysis_coverage=_analysis_coverage(python_sources, tools),
+        analysis_coverage={**_analysis_coverage(python_sources, tools), **javascript_coverage},
         duration_ms=int((time.monotonic() - started) * 1000),
         embedding_status=embedding_status,
     )

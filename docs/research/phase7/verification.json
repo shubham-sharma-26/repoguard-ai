@@ -1,0 +1,44 @@
+{
+  "phase6_files_unchanged": true,
+  "heldout_freeze_unchanged": true,
+  "identical_candidate_hashes": true,
+  "original_history_count": 8,
+  "original_history": [
+    [
+      "e41a0c1e-353a-42f5-bfb2-6330198162dc",
+      "672971d66a2ef9f85151e53283113f33d642dabd"
+    ],
+    [
+      "5eaf16d7-9a11-4b00-a11f-8fb6978a9561",
+      "f2556048ea9e37d2cfab2c5375f257dad5c9c402"
+    ],
+    [
+      "4f1b81a9-4c5b-4cd3-ac91-267ff8715085",
+      "f2556048ea9e37d2cfab2c5375f257dad5c9c402"
+    ],
+    [
+      "bd738beb-73a6-4460-aaa7-a4436eeb2802",
+      "f2556048ea9e37d2cfab2c5375f257dad5c9c402"
+    ],
+    [
+      "82834e87-a886-4265-9e09-c9a198415df8",
+      "f2556048ea9e37d2cfab2c5375f257dad5c9c402"
+    ],
+    [
+      "6db79da7-d255-4b25-b7bd-f6323fd95e6c",
+      "f2556048ea9e37d2cfab2c5375f257dad5c9c402"
+    ],
+    [
+      "61d53d03-6a07-45a1-926a-abcc3d3c50ec",
+      "f2556048ea9e37d2cfab2c5375f257dad5c9c402"
+    ],
+    [
+      "d62fe64e-464e-40b4-a455-c7dc9f49c79b",
+      "8f315537f08b1ce01dcd0dc23c42c97946a50567"
+    ]
+  ],
+  "full_backend_tests": 271,
+  "ruff": "PASS",
+  "frontend_build": "not required: response contracts and frontend source unchanged",
+  "new_external_requests": 0
+}

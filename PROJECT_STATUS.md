@@ -2,6 +2,12 @@
 
 Updated: 2026-10-11
 
+## Concise report and finding prioritization
+
+- Markdown and print/PDF use the canonical snapshot report's highlight set: all security findings and all critical/high findings, plus up to five other findings. The interactive Findings view and JSON export retain the complete normalized set.
+- Finding highlights are a readability choice, not a suppression or resolution status. Test/configuration findings remain labeled by area, and security findings are not dropped based on area.
+- The report includes all observed security/high-severity items even if their count makes a report exceed the ordinary 3–4 page target; critical evidence takes priority over page count.
+
 ## Repository Q&A answer quality update
 
 - Replaced raw-source fallback responses with deterministic, question-aware answers built from the selected snapshot's symbols, file line counts, and persisted findings. Questions outside these local fact types receive a cited uncertainty response; raw retrieved source is shown only in the separate source preview.
@@ -172,3 +178,51 @@ Updated: 2026-10-11
 - The backend sends only retrieved, redacted, bounded snapshot evidence plus the question. It validates generated citation IDs against retrieved chunks and relies on the existing API path/commit/line validation. Provider name and readiness are exposed without credentials.
 - `.env.example` has blank key placeholders; Git ignores root and nested `.env` files. No key was added or live Gemini call made. Mock tests cover SDK request/output bounds, missing key, invalid output, quota/timeouts, fallback, and citation scoping.
 - Verification after integration: **148 backend tests passed** with five upstream deprecation warnings; Ruff, `pip check`, frontend Prettier, TypeScript/Vite production build, and `git diff --check` passed. Gemini behavior was verified with mocked SDK calls and a local SDK import/client-construction check only; no credential, live Gemini request, or quota consumption was used.
+
+## Deep repository intelligence update (2026-10-12)
+
+- Expanded the deterministic snapshot profile to extract dependency names, documented feature bullets, conventional entry points, syntax-defined modules/import relations, HTTP route and outbound request patterns, JSX/TSX component declarations, data-shaped classes/types, test/CI/container paths, selected security constructs, and TODO/FIXME/XXX markers.
+- Profile references are checked against the analyzed file manifest and line counts; profile text redacts credential-shaped values. The overview groups facts by purpose/stack, observed structure, tests/delivery, and security/limitations. Facts keep documented, observed, inferred, and tool-reported labels distinct.
+- Local RAG ranks cited profile observations with source/docs and provides a snapshot-backed architecture/implementation summary when applicable. Gemini prompts may include a derived profile fact only alongside retrieved text from the same file and overlapping source lines. Local fallback, provider error handling, snapshot scoping, and citation validation remain active.
+- The profile and retrieval remain bounded static heuristics. A route or outbound-request pattern does not prove a deployed endpoint exists; TODO markers do not establish that a whole feature is unfinished; import relationships are not a call graph; security patterns do not prove effective controls.
+- Verification: **160 backend tests passed** with five upstream deprecation warnings; Ruff and the frontend TypeScript/Vite production build passed. Gemini, GitHub, and database services were not called live in this change.
+# Current report and UX scope
+
+- Added a canonical snapshot-scoped intelligence report API and included it in
+  Markdown and JSON exports while retaining legacy JSON fields.
+- Added an in-app Intelligence Report view with browser print / Save as PDF,
+  and Beginner / Developer explanation depth for the Project Overview.
+- Report references are checked against saved file paths and line counts.
+  Source inspection remains static; this does not establish runtime correctness,
+  complete architecture, or security.
+- PDF output is produced by the user's browser print dialog; no standalone PDF
+  renderer or automated PDF rendering validation is included.
+- The prior intermittent Gemini event has no historical request logs in the
+  repository sufficient to establish a specific root cause. Current provider
+  diagnostics categorize future failures without logging secrets or prompts.
+- AI patch application is not implemented. The current app does not provide a
+  controlled workspace with conflict detection and explicit patch approval.
+
+## Finding triage and beginner report update
+
+- Report findings now retain analyzer records while tagging each with a
+  source-file area, tool category, range-validation status, manual-review
+  requirement, and review priority. Exact duplicates with the same tool, rule,
+  title/message, path, and line range are collapsed with a duplicate count;
+  distinct paths and ranges remain separate.
+- Findings UI now filters by severity, category, and file area, groups results,
+  and shows a concise prioritized view with an explicit way to expand the full
+  normalized list. Security matches are never filtered out by normalization.
+- The report begins with purpose, interaction evidence, observed import
+  relationships, component observations, implementation evidence, limitations,
+  and up to three saved recommendations. If source evidence cannot establish a
+  complete user-to-service flow, the report says so instead of drawing one.
+- Static analysis currently examines Python files only, in a bounded first-100
+  file scope; it does not exclude tests or configuration before scanning. This
+  explains how non-production files can contribute to a large raw count such as
+  351. A specific saved analysis was not available here to verify that count.
+- The prior intermittent Gemini request has no safe historical request log
+  available in this session, so its exact cause is still unconfirmed. Current
+  diagnostics distinguish status-based auth, quota, model/request, network,
+  timeout, malformed response, and citation failures. Provider errors shown in
+  the UI are sanitized; no live Gemini call was made.

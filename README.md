@@ -117,6 +117,18 @@ Set-Location backend
 
 It verifies a pinned example snapshot, file preview, symbol range, answerable and unanswerable Q&A, citations, Markdown/JSON reports, and persistence after reopening a temporary SQLite database. It does not fake successful live GitHub ingestion.
 
+### Offline UI demonstration
+
+To expose a clearly labeled sample in the existing frontend, explicitly enable the backend demo route in its own PowerShell terminal before starting the API:
+
+```powershell
+Set-Location backend
+$env:OFFLINE_DEMO_ENABLED = "true"
+..\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8001
+```
+
+Start the frontend in a second terminal with the normal command above, then open `http://127.0.0.1:5174` and choose **Open sample repository**. The first sample open runs the existing scanners on the bundled `backend/app/demo_repository` source; later requests reuse the in-memory result. The backend does not execute fixture code or tests, contact GitHub or an AI provider, request embeddings, or save the demo to analysis history. Its fingerprint identifies the fixture content and is not a Git commit. The sample is served through `/api/demo` only while `OFFLINE_DEMO_ENABLED=true`; leave that variable unset for the normal application mode. The sample's Bandit/Ruff results are real scanner output for intentionally illustrative fixture code, not confirmed vulnerabilities in a production application.
+
 ## PostgreSQL with Docker Compose
 
 ```powershell
@@ -255,6 +267,64 @@ See [docs/INTERVIEW_GUIDE.md](docs/INTERVIEW_GUIDE.md) for a code-grounded portf
 
 ### Snapshot profile and evidence limits
 
-Each analysis now stores a deterministic repository profile derived from its pinned file manifest, indexed text chunks, extracted Python/JavaScript/TypeScript symbols and imports, tool findings, and analyzer coverage. The profile labels statements as documented, observed, inferred, or tool-reported and carries source file/line references when available. The dashboard exposes this as **Project Overview** and **Recommended Improvements**; the Markdown and JSON reports include the persisted profile. Syntax-level import edges are not a runtime call graph. README statements remain documented claims until corroborated by implementation. API/database/security indicators are static pattern observations, not proof of complete or effective behavior.
+Each analysis stores a deterministic repository profile derived from its pinned file manifest, indexed chunks, extracted Python/JavaScript/TypeScript symbols and imports, tool findings, and analyzer coverage. It records purpose and declared dependencies, conventional entry points, modules and resolvable import relationships, detected HTTP routes and outbound request patterns, JSX/TSX component declarations, data-shaped classes/types, test/CI/container files, selected security constructs, tool reports, and TODO/FIXME/XXX markers. For complete, parseable Python files, it also traces recognized route decorators to handlers and bounded chains of direct local function calls; the flow is static evidence, not a runtime call graph. When a scanner finding is inside a function on such a path, its recommendation can cite the related route/caller chain as review context, not as proof of runtime impact. Dynamic dispatch and JavaScript/TypeScript call chains are not resolved. Facts distinguish documented claims, observed syntax, naming-based inferences, and tool reports; available source references are checked against the snapshot manifest and line counts. The Project Overview groups these facts by purpose/stack, observed structure, tests/delivery, and security/limitations. Its **Where to start reading** guide prioritizes cited documentation and source paths connected by observed Python flow, with import/declaration-based suggestions clearly marked when execution flow is unavailable. **Recommended Improvements** are retained only when they cite validated source lines from the analyzed snapshot; scanner matches remain review signals, not confirmed defects, and duplicate recommendations at the same evidence location are combined.
+
+Ask RepoGuard can use these snapshot-profile observations during local evidence ranking and answer synthesis. When Gemini is configured, profile observations are included only alongside retrieved excerpts from the same file and overlapping source lines. Local mode remains deterministic; it does not infer complete runtime behavior. Route and request patterns do not prove that a client call reaches a real production endpoint, nor that an endpoint is deployed. A detected TODO marks incomplete work but does not establish that an entire feature is unfinished. Syntax-level import edges are not a runtime call graph, and security patterns do not prove a control is complete or effective. Unsupported questions remain explicitly uncertain.
 
 Question retrieval now classifies common intents and weights symbols, implementation paths, manifests, findings, and docs accordingly. Generic docs and lockfiles are downweighted or excluded for implementation questions without topic evidence. Local generation remains deterministic lexical evidence synthesis; it is not semantic understanding. Optional OpenAI generation is used only when configured. Repository code is never executed.
+# Canonical intelligence report
+
+Each saved analysis now exposes a snapshot-scoped structured report at
+`GET /api/analyses/{analysis_id}/intelligence-report`. Markdown export is built
+from that report; JSON retains its existing analysis fields and adds
+`intelligence_report` for compatibility. The UI provides an Intelligence Report
+tab and a **Print / Save as PDF** action using the browser print dialog. Profile
+citations and findings are checked against the stored file manifest and line
+ranges before they enter the canonical report. The report remains a static
+snapshot analysis: repository code is not executed, and it does not certify
+runtime behavior or security.
+
+Markdown and print/PDF views use a concise highlight set: every security
+finding and every critical/high-severity finding is retained, plus up to five
+other findings for context. Lower-priority findings remain in the interactive
+Findings view and complete JSON `intelligence_report`; omission from the
+concise view does not mean a finding was resolved.
+
+Project Overview also offers Beginner and Developer explanation depth. Both
+modes show the same underlying profile evidence and references; Beginner mode
+adds plain-language framing rather than changing or expanding claims.
+
+The report profile prefers the introductory README/overview purpose paragraph
+and ignores contribution and setup instructions. Component declarations alone
+are not reported as product features: observed feature claims require a
+supported route-to-local-call relationship, while documentation-only feature
+claims are labeled separately. A frontend request is connected to a FastAPI
+route only when a supported literal client wrapper and HTTP method/path match
+the route in the same snapshot. Python route and direct-call edges are extracted
+statically; imports remain a separate dependency summary. Computed URLs,
+JavaScript/TypeScript call chains, dynamic dispatch, and runtime reachability are
+not established by this analysis.
+
+The browser report renders validated request, route, and direct-call evidence as
+a compact flow diagram. Its print view groups repeated scanner records by rule,
+file area, severity, and file while retaining every distinct reported line.
+Critical/high and application security highlights remain included; complete
+findings stay in the Findings view and JSON. Bandit B608 recommendations explain
+that SQL string-construction matches require data-flow review, suggest bound
+values and constrained identifiers where applicable, and do not claim an
+exploitable injection without evidence. Print styles reset dark card backgrounds
+and background images within report pages; the exported PDF still depends on the
+browser print engine. Printed feature summaries group source-linked routes by
+capability, while the interactive report retains the detailed route/API evidence.
+Test, fixture, and mock HTTP calls are not treated as application API observations.
+Python TODO/FIXME/XXX profile markers are extracted from comment tokens, so words
+inside regexes, sets, or ordinary string literals are not presented as unfinished
+work. Bandit B101 assert reports are categorized as contextual quality findings;
+their presence alone does not establish a security defect.
+
+The Findings view retains tool reports and groups them by severity and category,
+with filters for severity, category, and file area. Exact duplicates at the same
+tool/rule/location are combined with a count; distinct locations remain visible.
+Test, fixture, generated, and configuration paths are marked contextual where
+appropriate. The concise list is a prioritization aid; expanding the list shows
+all normalized records, including security reports that need manual review.

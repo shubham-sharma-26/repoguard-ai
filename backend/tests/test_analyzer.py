@@ -162,6 +162,24 @@ def test_static_tools_report_python_findings_when_installed() -> None:
     assert {finding.source for finding in findings} == {"Ruff", "Bandit"}
 
 
+def test_ruff_policy_is_independent_of_launch_directory(monkeypatch, tmp_path) -> None:
+    backend = Path(__file__).resolve().parents[1]
+    # A repository-local policy must not suppress RepoGuard's trusted rules.
+    (tmp_path / "ruff.toml").write_text('[lint]\nignore = ["ALL"]\n', encoding="utf-8")
+    fixture = [("src/example.py", "from typing import List\nimport os\n\nx: List[int] = []\n")]
+    results = []
+    for directory in (backend.parent, backend, tmp_path):
+        monkeypatch.chdir(directory)
+        findings, _ = _static_findings(fixture)
+        results.append(sorted(
+            finding.model_dump_json() for finding in findings if finding.source == "Ruff"
+        ))
+    assert results[0] == results[1] == results[2]
+    assert results[0]
+    assert any('"rule_id":"I001"' in finding for finding in results[0])
+    assert any('"rule_id":"UP' in finding for finding in results[0])
+
+
 def test_analyzer_subprocess_output_is_bounded() -> None:
     command = [sys.executable, "-c", "print('x' * 1100000)"]
     assert _run_bounded_process(command, "") is None

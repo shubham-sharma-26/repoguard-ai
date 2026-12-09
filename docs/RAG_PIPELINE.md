@@ -50,11 +50,11 @@ Answer responses expose retrieval mode (`lexical`, `semantic`, or `hybrid`), gen
 
 ### Repository profile and intent ranking
 
-The analyzer persists a versioned `project_profile` on each `AnalysisResult`. It is synthesized only from the selected snapshot's file manifest, indexed chunks, extracted symbols/import statements, static findings, and language coverage. Facts carry a basis (`documented`, `observed`, `inferred`, or `tool_report`) and validated file/line evidence when present. The profile currently detects README purpose text, language/config manifests, conventional entry-point names, syntax-defined modules, resolvable syntactic import relationships, test/deployment/CI paths, selected API/database/security source patterns, and analyzer findings/coverage. These are bounded heuristics: they do not establish complete runtime flow, feature behavior, security effectiveness, or a full architecture graph. Import diagrams only show matching syntactic imports.
+The analyzer persists a versioned `project_profile` on each `AnalysisResult`. It is synthesized only from the selected snapshot's file manifest, indexed chunks, extracted symbols/import statements, static findings, and language coverage. Facts carry a basis (`documented`, `observed`, `inferred`, or `tool_report`) and references validated against the snapshot manifest and line counts. It extracts README purpose and feature bullets, declared dependencies from supported manifests, conventional entry points, syntax-defined modules, resolvable imports, test/deployment/CI paths, common Python/JavaScript route declarations and outbound HTTP call patterns, JSX/TSX component declarations, data-shaped classes/types, selected security constructs, and incomplete-work markers such as TODO/FIXME/XXX. For complete, parseable Python files, it additionally recognizes supported route decorators and traces bounded chains of direct calls to local functions, with call sites and definitions cited. The canonical report builds a short **Where to start reading** sequence from these validated profile facts, static local imports, and extracted declarations; non-flow suggestions are identified as inferred or import-based and are not presented as execution order. Findings and analyzer coverage are carried as tool reports. These are bounded static heuristics: they do not establish complete runtime flow, feature behavior, that a client request reaches a deployed endpoint, or security effectiveness. Dynamic dispatch and JavaScript/TypeScript call chains are not resolved. Diagrams include only relationships supported by extracted syntax.
 
-The analysis API lazily enriches older saved payloads with profile version 1 when they have no profile. Newly analyzed snapshots are enriched before persistence. Profile facts and improvement suggestions are included in JSON and Markdown reports. Suggestions from Bandit remain potential risks; Ruff reports are best-practice items; unscanned languages produce coverage recommendations. No automated recommendation claims a confirmed defect. Priority P0 is reserved for independently verified critical defects and is not assigned by these heuristics.
+The analysis API lazily enriches older saved payloads with profile version 1 when they have no profile. Newly analyzed snapshots are enriched before persistence. Profile facts and improvement suggestions are included in JSON and Markdown reports. Every displayed recommendation must retain at least one source path and line range validated against the selected snapshot; stale, unlocated, or evidence-free recommendations are omitted. When a finding falls within an extracted function on a supported Python route/call path, its recommendation can include that validated path as review context; this static relationship does not prove runtime reachability. Exact repeated recommendations are combined while distinct locations remain separate. Bandit matches are framed as potential risks, Ruff reports as review suggestions, and coverage suggestions are emitted only when the snapshot contains a source file with a valid line location for that language. These suggestions do not confirm defects or runtime behavior. Priority P0 is reserved for independently verified critical defects and is not assigned by these heuristics. Important security and critical/high scanner findings remain in the findings report even if recommendation duplicates are combined.
 
-Lexical chunk ranking removes generic question terms, adds category-specific vocabulary/path signals for authentication, APIs, databases, testing, and static analysis, suppresses generic README chunks for unrelated implementation questions, and heavily discounts lockfiles. Optional semantic scores can still contribute when embeddings are configured. Local answer synthesis remains deterministic and evidence bounded; broad requests can still be uncertain where the snapshot lacks docs, useful symbols, or supported-language analysis. It is not a general semantic model.
+Lexical chunk ranking removes generic question terms, adds category-specific vocabulary/path signals for authentication, APIs, databases, testing, and static analysis, suppresses generic README chunks for unrelated implementation questions, and heavily discounts lockfiles. Relevant profile facts participate in local evidence ranking and synthesis. When an external generator is configured, derived profile observations are sent only when their validated source locations overlap a retrieved chunk from the same file; source excerpts remain bounded and redacted. Local answer synthesis remains deterministic and evidence bounded; broad requests can still be uncertain where the snapshot lacks docs, useful symbols, or supported-language analysis. It is not a general semantic model. A TODO is evidence of a marker, not proof that the related feature as a whole is incomplete. A route or outbound request pattern is not evidence that production data or a deployed endpoint exists.
 
 ### Broader local synthesis update (2026-10-11)
 
@@ -71,3 +71,36 @@ The OpenAI key is the operator's explicit opt-in; there is no additional UI cons
 The Alembic baseline migration passed on a fresh temporary SQLite database. Docker CLI was available but its daemon pipe was missing, `DATABASE_URL` was unset, and no PostgreSQL/pgvector service was used. The pgvector query filters remain mock-tested; actual extension creation, indexes, persistence, and vector retrieval are unverified. Final checks: **92 backend tests passed** with six warnings, Ruff passed, Prettier check passed, and TypeScript plus production build passed.
 
 The later Milestone 17 audit added ZIP special-entry rejection and safer exception logging without changing the RAG provider path. Its final suite passed **97 tests** with five upstream deprecation warnings; Ruff, `pip check`, Prettier, TypeScript, and the production build passed. This does not change the external integration verification limits above.
+# Report snapshot consistency
+
+The interactive intelligence report and Markdown/JSON exports are derived from
+the same persisted `AnalysisResult`. Report profile references and findings are
+filtered against that result's file manifest and source line counts. The JSON
+export retains its existing analysis payload and adds an `intelligence_report`
+object. This validation checks identity and bounds, not the semantic truth of a
+claim. Browser print is the current PDF path; there is no server-side PDF
+renderer.
+
+## Gemini failure diagnostics
+
+The Gemini adapter maps HTTP 401/403 to credential/access rejection, 429 to
+quota/rate limiting, 400/404 to model/request configuration, server errors and
+network failures to availability issues, and request deadlines to timeouts.
+Generation parsing and evidence-reference rejection have separate categories.
+Logs contain provider, outcome, category, and status only; SDK exception text,
+credentials, prompts, and source excerpts are not logged. The Q&A response
+returns a concise safe fallback explanation to the UI. This diagnoses new
+requests only: without a saved request-specific diagnostic event, RepoGuard
+cannot determine why a previous intermittent request failed.
+
+## Finding triage
+
+The canonical report keeps all finding records whose source paths or line
+ranges could not be validated, but marks those references unverified and does
+not offer them as clickable citations. It identifies likely test, fixture,
+generated, configuration, and application areas using path conventions. These
+labels are triage aids, not proof of a finding's impact. Exact duplicate tool
+records at the same rule and location are combined with a duplicate count;
+different locations remain distinct. Ruff and Bandit currently scan a bounded
+set of Python files, including tests/configuration when present. This can make
+raw finding totals much larger than application-only issues.

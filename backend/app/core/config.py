@@ -7,13 +7,31 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 class Settings(BaseSettings):
     app_name: str = "RepoGuard AI"
+    deployment_mode: Literal["local", "saas"] = "local"
+    app_environment: Literal["development", "testing", "production"] = "development"
+    lifecycle_email_adapter: Literal["disabled", "test"] = "disabled"
+    app_origin: str = "http://127.0.0.1:5174"
+    session_secure: bool = True
+    session_absolute_seconds: int = Field(default=43200, ge=300, le=604800)
+    session_idle_seconds: int = Field(default=1800, ge=60, le=86400)
+    external_ai_enabled: bool = False
+    plan_entitlements_file: str | None = None
+    analysis_deadline_seconds: int = Field(default=90, ge=1, le=300)
+    indexing_deadline_seconds: int = Field(default=120, ge=1, le=600)
+    auth_requests_per_minute: int = Field(default=10, ge=1, le=60)
+    api_requests_per_minute: int = Field(default=120, ge=1, le=1000)
     database_url: str | None = None
+    offline_demo_enabled: bool = False
     cors_origins: str = "http://localhost:5173"
     github_token: str | None = None
     openai_api_key: str | None = Field(default=None, max_length=500)
     gemini_api_key: str | None = Field(default=None, max_length=500)
     gemini_model: str = Field(default="gemini-3.1-flash-lite", min_length=1, max_length=200)
     rag_provider: Literal["auto", "local", "openai", "gemini"] = "auto"
+    embedding_provider: Literal["auto", "none", "local", "openai"] = "auto"
+    local_embedding_model: str = "BAAI/bge-small-en-v1.5"
+    local_embedding_model_dir: str | None = None
+    semantic_index_dir: str | None = None
     rag_embedding_model: str = Field(default="text-embedding-3-small", min_length=1, max_length=200)
     rag_chat_model: str = Field(default="gpt-4o-mini", min_length=1, max_length=200)
     rag_embedding_dimensions: int = Field(default=1536, ge=1, le=4096)

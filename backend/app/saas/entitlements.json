@@ -1,0 +1,39 @@
+{
+  "policy_version": "saas-v1",
+  "global": {
+    "active_analyses": 2,
+    "active_qa": 4,
+    "active_indexing_jobs": 1,
+    "generation_attempts_per_utc_day": 100
+  },
+  "plans": {
+    "free": {
+      "enabled": true,
+      "analysis_attempts_per_utc_day": 3,
+      "qa_requests_per_utc_day": 20,
+      "generation_attempts_per_utc_day": 5,
+      "embedding_new_chunks_per_utc_day": 1000,
+      "stored_analyses": 5,
+      "active_analyses": 1,
+      "active_indexing_jobs": 1,
+      "active_qa": 1,
+      "index_attempts_per_utc_day": 5
+    },
+    "pro": {
+      "enabled": true,
+      "analysis_attempts_per_utc_day": 15,
+      "qa_requests_per_utc_day": 100,
+      "generation_attempts_per_utc_day": 25,
+      "embedding_new_chunks_per_utc_day": 5000,
+      "stored_analyses": 50,
+      "active_analyses": 1,
+      "active_indexing_jobs": 1,
+      "active_qa": 1,
+      "index_attempts_per_utc_day": 25
+    },
+    "team": {
+      "enabled": false,
+      "reason": "Reserved; no team identity, collaboration or paid activation implemented."
+    }
+  }
+}

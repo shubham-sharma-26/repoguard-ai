@@ -2,12 +2,16 @@ import React from "react";
 import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router-dom";
 import App from "./App";
+import { AuthBoundary } from "./auth";
 import "./style.css";
+import "./design.css";
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <BrowserRouter>
-      <App />
+      <AuthBoundary>
+        <App />
+      </AuthBoundary>
     </BrowserRouter>
   </React.StrictMode>,
 );

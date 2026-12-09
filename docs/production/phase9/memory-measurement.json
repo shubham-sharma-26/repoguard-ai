@@ -1,0 +1,35 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.7",
+  "model": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a:onnx-fp32:cls:l2:512:qprefix-v1",
+  "method": "Windows GetProcessMemoryInfo EX; process totals, 50ms samples; existing model, 32 one-line JS chunks, batch four",
+  "baseline": {
+    "working_set_bytes": 48152576,
+    "private_bytes": 36683776,
+    "lifetime_peak_working_set_bytes": 48152576,
+    "available_system_physical_bytes": 2687373312
+  },
+  "after_model_load": {
+    "working_set_bytes": 231424000,
+    "private_bytes": 573771776,
+    "lifetime_peak_working_set_bytes": 275136512,
+    "available_system_physical_bytes": 2413285376
+  },
+  "model_load_seconds": 2.2842595999973128,
+  "peak_sampled_working_set_bytes": 234582016,
+  "peak_sampled_private_bytes": 576909312,
+  "sample_count": 14,
+  "index_seconds": 0.8655985000004875,
+  "status": {
+    "state": "ready",
+    "completed": 32,
+    "eligible": 32,
+    "total": 32,
+    "configured": true,
+    "model": "BAAI/bge-small-en-v1.5@5c38ec7c405ec4b44b94cc5a9bb96e735b38267a:onnx-fp32:cls:l2:512:qprefix-v1",
+    "dimensions": 384,
+    "cancel_requested": false,
+    "message": "All eligible chunks indexed; excluded/incomplete source is not represented."
+  },
+  "limitations": "Process-wide footprint, not incremental vector storage; short fixture; no SaaS concurrency or long-excerpt memory bound established."
+}

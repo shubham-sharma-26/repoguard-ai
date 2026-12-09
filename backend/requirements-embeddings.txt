@@ -1,0 +1,16 @@
+# Optional CPU embeddings; core requirements remain unchanged.
+onnxruntime==1.23.2
+tokenizers==0.22.2
+numpy==2.2.6
+huggingface_hub==1.33.0
+hf-xet==1.8.2
+filelock==4.4.1
+fsspec==2026.9.0
+tqdm==4.70.1
+coloredlogs==15.0.1
+humanfriendly==10.1
+flatbuffers==25.12.19
+protobuf==7.36.2
+pyreadline3==3.5.6
+sympy==1.14.0
+mpmath==1.3.0
