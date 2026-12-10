@@ -1,6 +1,6 @@
 # Deployment — Phase 10
 
-**Not approved for public deployment.** Production startup now deliberately rejects missing approved real email delivery. Do not substitute development mode on a public host to bypass this gate. The beta Compose file is a local packaging rehearsal, not a released production stack.
+**Public deployment still requires staging acceptance.** Authenticated SMTP account email delivery is now implemented; production startup requires valid SMTP configuration alongside the existing SaaS, HTTPS, cookie and origin checks. See [SMTP setup and verification](../SMTP_EMAIL.md). Live delivery and the remaining deployment checks are unverified. Do not substitute development mode on a public host. The beta Compose file is a local packaging rehearsal, not a released production stack.
 
 ## Local SaaS startup (revision 0003)
 
@@ -80,7 +80,7 @@ This verifies schema/readiness only when actually run. A PostgreSQL version of t
 
 ## Production configuration
 
-`production.env.example` contains placeholders only and deliberately describes a blocked production state. Environments are development/testing/production; controlled email is testing-only. Production requires SaaS, secure cookies and exact same-origin CORS, rejects offline demo, and currently fails because no approved real email delivery adapter exists. Also require real email delivery configuration, verified sender/domain, supported database revision, private storage and recovery-tested backups.
+`production.env.example` contains placeholders only. Environments are development/testing/production; controlled email is testing-only. Production requires SaaS, secure cookies and exact same-origin CORS, rejects offline demo, and requires configured authenticated SMTP delivery. Also require verified sender/domain and live delivery acceptance, supported database revision, private storage and recovery-tested backups. Configuration validation does not contact the SMTP provider.
 
 Use a secret manager/host-injected environment, not image layers or command-line URLs. Choose one HTTPS public origin; configure TLS, HSTS, trusted hosts/proxies, internal firewalling and edge rate limits. No default accounts/passwords are provisioned by packaging. No paid hosting, external provider or public deployment was created.
 

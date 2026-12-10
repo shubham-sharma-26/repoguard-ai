@@ -76,10 +76,10 @@ async def lifespan(application):
     configure_observability()
     auth.validate_config(settings)
     lease = None
+    application.state.cloud_lease = None
     if settings.deployment_mode == "local":
         auth.check_local_store()
     if settings.deployment_mode == "saas":
-        auth.check_schema()
         # Single-process foundation: fail rather than double-admit after a second startup.
         from sqlalchemy.engine import make_url
 
@@ -91,16 +91,30 @@ async def lifespan(application):
             if url.get_backend_name() == "sqlite"
             else get_indexer().root / "saas-worker.lock"
         )
-        lease = FileLease(lock_path)
         try:
+            if settings.deployment_profile == "render_free":
+                import anyio.to_thread
+
+                from app.cloud import CloudLease
+
+                anyio.to_thread.current_default_thread_limiter().total_tokens = 4
+                lease = CloudLease(database.engine, settings)
+                application.state.cloud_lease = lease
+            else:
+                lease = FileLease(lock_path)
+            auth.check_schema()
             auth.dummy_hash()
             usage.policy(settings)
             usage.recover_operations(get_indexer().root)
             from app.saas.lifecycle import cleanup_pending
 
             cleanup_pending(get_indexer())
+            if settings.deployment_profile == "render_free":
+                lease.release()  # No idle session lock preventing Neon scale-to-zero.
         except BaseException:
-            lease.close()
+            if lease:
+                lease.close()
+            application.state.cloud_lease = None
             raise
     try:
         from app.saas.email_delivery import ControlledOutbox
@@ -123,6 +137,7 @@ async def lifespan(application):
         await asyncio.to_thread(close_native)
         if lease:
             lease.close()
+        application.state.cloud_lease = None
 
 
 app = FastAPI(
@@ -149,6 +164,24 @@ async def invalid_request(request, error):
 
 @app.middleware("http")
 async def account_boundary(request, call_next):
+    if settings.deployment_profile == "render_free" and request.url.path == "/api/health":
+        return await call_next(request)  # Liveness must not consume DB compute or auth limits.
+    if settings.frontend_dist_dir and not (
+        request.url.path == "/api" or request.url.path.startswith("/api/")
+    ):
+        return await call_next(request)
+    if settings.deployment_profile == "render_free" and request.url.path != "/api/health":
+        cloud_lease = getattr(app.state, "cloud_lease", None)
+        try:
+            if cloud_lease is None:
+                raise RuntimeError
+            await asyncio.to_thread(cloud_lease.acquire)
+        except Exception:
+            return JSONResponse({"detail": "Service admission is unavailable."}, status_code=503)
+        try:
+            return await account_security(request, call_next, settings)
+        finally:
+            await asyncio.to_thread(cloud_lease.release)
     return await account_security(request, call_next, settings)
 
 
@@ -213,6 +246,10 @@ async def security_headers(request, call_next):
     response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
     if request.url.path.startswith("/api/"):
         response.headers["Content-Security-Policy"] = "default-src 'none'; frame-ancestors 'none'"
+    elif settings.frontend_dist_dir:
+        response.headers["Content-Security-Policy"] = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
+    if settings.app_environment == "production":
+        response.headers["Strict-Transport-Security"] = "max-age=31536000"
     return response
 
 
@@ -436,11 +473,20 @@ def findings(
 
 @app.get("/api/analyses/{analysis_id}/index")
 def index_status(analysis_id: str):
+    if settings.deployment_profile == "render_free":
+        result = _load_or_404(analysis_id)
+        return {"state": "disabled", "configured": False, "model": None,
+                "completed": 0, "eligible": 0, "total": len(result.chunks),
+                "cancel_requested": False,
+                "message": "Semantic indexing is disabled on the free cloud beta. Lexical retrieval is available."}
     return get_indexer().status(_load_or_404(analysis_id))
 
 
 @app.post("/api/analyses/{analysis_id}/index")
 def index_start(analysis_id: str, http_request: Request):
+    if settings.deployment_profile == "render_free":
+        _load_or_404(analysis_id)
+        raise HTTPException(403, "Semantic indexing is disabled on the free cloud beta.")
     result = _load_or_404(analysis_id)
     if result.is_demo:
         raise HTTPException(400, "Offline demo does not require indexing.")
@@ -476,6 +522,9 @@ def index_start(analysis_id: str, http_request: Request):
 
 @app.post("/api/analyses/{analysis_id}/index/cancel")
 def index_cancel(analysis_id: str):
+    if settings.deployment_profile == "render_free":
+        _load_or_404(analysis_id)
+        raise HTTPException(403, "Semantic indexing is disabled on the free cloud beta.")
     try:
         return get_indexer().cancel(_load_or_404(analysis_id))
     except ValueError as exc:
@@ -953,3 +1002,9 @@ def json_report(analysis_id: str) -> Response:
             "Content-Disposition": f'attachment; filename="{result.owner}-{result.name}-report.json"'
         },
     )
+
+
+if settings.frontend_dist_dir:
+    from app.spa import install_spa
+
+    install_spa(app, settings.frontend_dist_dir)

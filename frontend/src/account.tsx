@@ -49,12 +49,20 @@ function PasswordInput({
     </>
   );
 }
-function DeliveryNote({ available }: { available?: boolean }) {
+function DeliveryNote({
+  available,
+  testing,
+}: {
+  available?: boolean;
+  testing?: boolean;
+}) {
   return (
     <p className="auth-footnote">
-      {available
-        ? "Controlled testing only: messages are captured in memory; no real email is sent."
-        : "No live email delivery is configured. A local operator must use the controlled testing adapter to complete email flows."}
+      {testing
+        ? "Testing mode: emails are captured for the test harness."
+        : available
+          ? "Check your inbox and spam folder for your account link."
+          : "No live email delivery is configured. A local operator must use the controlled testing adapter to complete email flows."}
     </p>
   );
 }
@@ -72,9 +80,11 @@ function Card({ children }: { children: ReactNode }) {
 export function RecoveryForm({
   onBack,
   deliveryAvailable,
+  deliveryTesting,
 }: {
   onBack: () => void;
   deliveryAvailable: boolean;
+  deliveryTesting?: boolean;
 }) {
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false),
@@ -117,7 +127,7 @@ export function RecoveryForm({
           {busy ? "Requesting..." : "Request recovery link"}
         </button>
       </form>
-      <DeliveryNote available={deliveryAvailable} />
+      <DeliveryNote available={deliveryAvailable} testing={deliveryTesting} />
       <button className="auth-switch" disabled={busy} onClick={onBack}>
         Back to sign in
       </button>
@@ -235,10 +245,12 @@ export function AccountSettings({
   embedded = false,
   onClose,
   deliveryAvailable,
+  deliveryTesting,
 }: {
   embedded?: boolean;
   onClose?: () => void;
   deliveryAvailable?: boolean;
+  deliveryTesting?: boolean;
 }) {
   const auth = useAuth();
   const [email, setEmail] = useState(auth.user?.email ?? ""),
@@ -380,7 +392,12 @@ export function AccountSettings({
             I have verified — refresh status
           </button>
         )}
-        {embedded && <DeliveryNote available={deliveryAvailable} />}
+        {embedded && (
+          <DeliveryNote
+            available={deliveryAvailable}
+            testing={deliveryTesting}
+          />
+        )}
       </section>
       <section aria-labelledby="password-heading">
         <h2 id="password-heading">Change password</h2>

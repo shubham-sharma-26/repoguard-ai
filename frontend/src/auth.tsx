@@ -47,6 +47,8 @@ export function AuthBoundary({ children }: { children: ReactNode }) {
   const [error, setError] = useState("");
   const [flash, setFlash] = useState("");
   const [deliveryAvailable, setDeliveryAvailable] = useState(false);
+  const [deliveryTesting, setDeliveryTesting] = useState(false);
+  const [registrationOpen, setRegistrationOpen] = useState(false);
   const epoch = useRef(0);
   function changeAccount(account: Account | null) {
     epoch.current += 1;
@@ -64,6 +66,8 @@ export function AuthBoundary({ children }: { children: ReactNode }) {
         setMode(config.mode);
         setExternal(Boolean(config.external_ai_enabled));
         setDeliveryAvailable(Boolean(config.email_delivery_available));
+        setDeliveryTesting(Boolean(config.email_delivery_testing));
+        setRegistrationOpen(Boolean(config.registration_open));
         if (config.mode === "saas") {
           try {
             const account = await api.me();
@@ -157,7 +161,9 @@ export function AuthBoundary({ children }: { children: ReactNode }) {
       <Login
         onLogin={changeAccount}
         initialNotice={flash}
+        registrationOpen={registrationOpen}
         deliveryAvailable={deliveryAvailable}
+        deliveryTesting={deliveryTesting}
       />
     );
   return (
@@ -176,7 +182,11 @@ export function AuthBoundary({ children }: { children: ReactNode }) {
     >
       <div key={user?.id ?? "local"}>
         {mode === "saas" && user && !user.email_verified ? (
-          <AccountSettings embedded deliveryAvailable={deliveryAvailable} />
+          <AccountSettings
+            embedded
+            deliveryAvailable={deliveryAvailable}
+            deliveryTesting={deliveryTesting}
+          />
         ) : (
           children
         )}
@@ -188,11 +198,15 @@ export function AuthBoundary({ children }: { children: ReactNode }) {
 function Login({
   onLogin,
   initialNotice,
+  registrationOpen,
   deliveryAvailable,
+  deliveryTesting,
 }: {
   onLogin: (user: Account) => void;
   initialNotice: string;
+  registrationOpen: boolean;
   deliveryAvailable: boolean;
+  deliveryTesting: boolean;
 }) {
   const [register, setRegister] = useState(false),
     [handle, setHandle] = useState(""),
@@ -231,6 +245,7 @@ function Login({
       <RecoveryForm
         onBack={() => setForgot(false)}
         deliveryAvailable={deliveryAvailable}
+        deliveryTesting={deliveryTesting}
       />
     );
   return (
@@ -336,7 +351,7 @@ function Login({
           className="auth-switch"
           disabled={busy}
           onClick={() => {
-            setRegister(!register);
+            if (registrationOpen || register) setRegister(!register);
             setError("");
             setNotice("");
           }}
@@ -346,10 +361,13 @@ function Login({
             : "New to RepoGuard AI? Create an account"}
         </button>
         <p className="auth-footnote">
+          {!registrationOpen && "Beta registration is currently closed. "}
           GitHub sign-in is not available.{" "}
-          {deliveryAvailable
-            ? "Email is captured by the controlled test adapter; no real emails are sent."
-            : "Email delivery is unavailable in this local environment; verification and recovery cannot be completed by email here."}
+          {deliveryTesting
+            ? "Testing mode: emails are captured for the test harness."
+            : deliveryAvailable
+              ? "Check your inbox and spam folder for verification and recovery links."
+              : "Email delivery is unavailable in this local environment; verification and recovery cannot be completed by email here."}
         </p>
         {!register && (
           <button

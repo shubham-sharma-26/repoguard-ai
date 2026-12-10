@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-10",
+  "head": "5187fb8",
+  "verdict": "BLOCKED",
+  "backend_full": {
+    "passed": 460,
+    "warnings": 5,
+    "seconds": 89.35
+  },
+  "focused_runs": [
+    {
+      "passed": 128,
+      "seconds": 41.31
+    },
+    {
+      "passed": 91,
+      "seconds": 16.76
+    }
+  ],
+  "ruff": "passed",
+  "typescript_vite_build": "passed",
+  "prettier_changed_files": "passed",
+  "prettier_all_src": "pre-existing App.tsx formatting warning; preserved hash",
+  "docker_runtime": "unavailable: Docker daemon pipe missing",
+  "live_database": "not attempted",
+  "live_email": "not attempted",
+  "external_ai": "not attempted",
+  "public_deployment": "not performed",
+  "commit_push": "not performed"
+}

@@ -26,6 +26,18 @@ POOLS = {"analysis": "analyses", "qa": "qa", "index": "indexing_jobs"}
 
 
 def policy(cfg):
+    if cfg.deployment_profile == "render_free":
+        entry = {
+            "enabled": True, "analysis_attempts_per_utc_day": 2, "qa_requests_per_utc_day": 15,
+            "generation_attempts_per_utc_day": 0, "embedding_new_chunks_per_utc_day": 0,
+            "stored_analyses": 2, "active_analyses": 1, "active_indexing_jobs": 0,
+            "active_qa": 1, "index_attempts_per_utc_day": 0,
+        }
+        return {"policy_version": "render-free-v1", "global": {
+            "active_analyses": 1, "active_qa": 1, "active_indexing_jobs": 0,
+            "analysis_attempts_per_utc_day": 10, "qa_requests_per_utc_day": 75,
+            "generation_attempts_per_utc_day": 0,
+        }, "plans": {"free": entry, "pro": {**entry, "enabled": False}, "team": {"enabled": False}}}
     path = (
         Path(cfg.plan_entitlements_file)
         if cfg.plan_entitlements_file
@@ -135,7 +147,7 @@ def admit(
                         plan[metric],
                     )
                 )
-                if kind == "generation":
+                if kind == "generation" or (cfg.deployment_profile == "render_free" and kind in {"analysis", "qa"}):
                     info["quota"].append(
                         reserve_counter(
                             session,

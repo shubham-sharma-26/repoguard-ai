@@ -140,13 +140,13 @@ def _is_regular_archive_entry(item: zipfile.ZipInfo) -> bool:
     return file_type in (0, stat.S_IFREG)
 
 
-async def _read_bounded_archive(response: httpx.Response) -> bytes:
+async def _read_bounded_archive(response: httpx.Response, limit: int = MAX_ARCHIVE_BYTES) -> bytes:
     parts: list[bytes] = []
     size = 0
     async for part in response.aiter_bytes():
         size += len(part)
-        if size > MAX_ARCHIVE_BYTES:
-            raise AnalysisError("Repository archive exceeds the 30 MB download limit.")
+        if size > min(limit, MAX_ARCHIVE_BYTES):
+            raise AnalysisError("Repository archive exceeds the configured download limit (30 MB maximum).")
         parts.append(part)
     return b"".join(parts)
 
@@ -497,8 +497,8 @@ async def analyze_repository(raw_url: str) -> AnalysisResult:
             )
         if meta.get("private"):
             raise AnalysisError("Only public repositories can be analyzed.")
-        if meta.get("size", 0) * 1024 > MAX_ARCHIVE_BYTES:
-            raise AnalysisError("Repository is larger than the 30 MB archive limit.")
+        if meta.get("size", 0) * 1024 > settings.max_archive_bytes:
+            raise AnalysisError("Repository is larger than the configured archive limit.")
         branch = meta.get("default_branch", "HEAD")
         branch_status, _, commit_payload = await _github_json(
             client, f"https://api.github.com/repos/{owner}/{name}/commits/{branch}"
@@ -513,7 +513,7 @@ async def analyze_repository(raw_url: str) -> AnalysisResult:
             archive_status = archive_response.status_code
             location = archive_response.headers.get("location", "")
             if archive_status == 200:
-                archive_content = await _read_bounded_archive(archive_response)
+                archive_content = await _read_bounded_archive(archive_response, settings.max_archive_bytes)
         if archive_status in (301, 302, 303, 307, 308):
             location = _validate_archive_redirect(location, owner, name, commit_sha)
             # Do not forward GitHub API authorization headers to the archive host.
@@ -526,7 +526,7 @@ async def analyze_repository(raw_url: str) -> AnalysisResult:
                 async with archive_client.stream("GET", location) as archive_response:
                     if archive_response.status_code != 200:
                         raise AnalysisError("GitHub archive download failed.")
-                    archive_content = await _read_bounded_archive(archive_response)
+                    archive_content = await _read_bounded_archive(archive_response, settings.max_archive_bytes)
         elif archive_status != 200:
             raise AnalysisError("Repository archive could not be downloaded within the size limit.")
 
@@ -650,7 +650,8 @@ async def analyze_repository(raw_url: str) -> AnalysisResult:
     except zipfile.BadZipFile as exc:
         raise AnalysisError("GitHub returned an invalid repository archive.") from exc
     python_sources = [(path, text) for path, text in source if path.endswith(".py")]
-    findings, tools = _static_findings(python_sources)
+    scan_limit = 10 if settings.deployment_profile == "render_free" else 100
+    findings, tools = _static_findings(python_sources[:scan_limit])
     javascript_findings, javascript_coverage = scan_javascript(source)
     # Only retained snapshot ranges may become findings.
     from app.services.reporting import source_range_is_indexed
@@ -659,9 +660,9 @@ async def analyze_repository(raw_url: str) -> AnalysisResult:
         evidence_snapshot, f.path, f.line, f.end_line or f.line))
     tools["repoguard_js"] = "1; trusted Tree-sitter rules RGA-JS-001..003; first 100 files per language; maximum 5000 JS/TS findings"
 
-    if len(python_sources) > 100:
-        tools["static_analysis_scope"] = "First 100 Python files scanned; remaining files skipped."
-        for path, text in python_sources[100:]:
+    if len(python_sources) > scan_limit:
+        tools["static_analysis_scope"] = f"First {scan_limit} Python files scanned; remaining files skipped."
+        for path, text in python_sources[scan_limit:]:
             skipped.append(
                 FileInfo(
                     path=path,

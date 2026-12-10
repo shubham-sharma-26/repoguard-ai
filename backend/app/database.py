@@ -59,6 +59,13 @@ def _make_engine():
             "options": f"-c statement_timeout={timeout_seconds * 1000}",
         }
         pool_options = {"pool_size": 5, "max_overflow": 0, "pool_timeout": 5, "pool_recycle": 1800}
+        if settings.deployment_profile == "render_free":
+            import certifi
+
+            # Direct Neon connections: two request sessions plus one work lease.
+            connect_args = {"connect_timeout": 10, "sslmode": "verify-full", "sslrootcert": certifi.where(),
+                            "options": "-c statement_timeout=15000 -c lock_timeout=5000"}
+            pool_options = {"pool_size": 3, "max_overflow": 0, "pool_timeout": 5, "pool_recycle": 240}
     return create_engine(url, connect_args=connect_args, pool_pre_ping=True, **pool_options)
 
 
@@ -115,6 +122,13 @@ def save_analysis(payload: dict) -> None:
     user = principal.get()
     from app.saas.context import runtime
 
+    cfg = runtime.get() or get_settings()
+    if cfg.deployment_profile == "render_free":
+        from app.cloud import require_lease
+
+        require_lease()
+        if len(json.dumps(payload).encode("utf-8")) > 4_000_000:
+            raise ValueError("Snapshot exceeds the free beta storage limit.")
     if (runtime.get() or get_settings()).deployment_mode == "saas" and user is None:
         raise RuntimeError("Authenticated storage context is required.")
     columns = "id, owner, name, commit_sha, status, analyzed_at, payload"

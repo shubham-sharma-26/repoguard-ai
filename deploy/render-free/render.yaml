@@ -1,0 +1,32 @@
+# Prepared only. Creating a Blueprint is a public deployment requiring approval.
+services:
+  - type: web
+    name: repoguard-restricted-beta
+    runtime: docker
+    plan: free
+    numInstances: 1
+    dockerfilePath: ./deploy/render-free/Dockerfile
+    dockerContext: .
+    autoDeployTrigger: off
+    healthCheckPath: /api/health
+    maxShutdownDelaySeconds: 120
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: APP_ORIGIN
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: STARTUP_MIGRATIONS
+        value: "false"
+      - key: BETA_REGISTRATION_ENABLED
+        value: "false"
+      - key: BETA_ALLOWED_EMAILS
+        value: ""
+      - key: EMAIL_TIMEOUT
+        value: "8"
+# No database, disk, background worker, cron, pre-deploy command or paid add-on.

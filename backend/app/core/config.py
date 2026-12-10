@@ -1,7 +1,7 @@
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import Field
+from pydantic import Field, SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -9,7 +9,22 @@ class Settings(BaseSettings):
     app_name: str = "RepoGuard AI"
     deployment_mode: Literal["local", "saas"] = "local"
     app_environment: Literal["development", "testing", "production"] = "development"
-    lifecycle_email_adapter: Literal["disabled", "test"] = "disabled"
+    deployment_profile: Literal["standard", "render_free"] = "standard"
+    frontend_dist_dir: str | None = None
+    startup_migrations: bool = False
+    beta_registration_enabled: bool = False
+    beta_allowed_emails: str = Field(default="", max_length=2600, repr=False)
+    lifecycle_email_adapter: Literal["disabled", "test", "smtp", "brevo"] = "disabled"
+    brevo_api_key: SecretStr = Field(default_factory=lambda: SecretStr(""), max_length=500)
+    email_from: str = Field(default="", max_length=254)
+    email_timeout: float = Field(default=8.0, ge=1.0, le=15.0)
+    smtp_host: str = Field(default="", max_length=253)
+    smtp_port: int = Field(default=587, ge=1, le=65535)
+    smtp_security: Literal["starttls", "ssl"] = "starttls"
+    smtp_username: str = Field(default="", max_length=500, repr=False)
+    smtp_password: SecretStr = Field(default_factory=lambda: SecretStr(""))
+    smtp_from_email: str = Field(default="", max_length=254)
+    smtp_timeout: float = Field(default=10.0, ge=1.0, le=30.0)
     app_origin: str = "http://127.0.0.1:5174"
     session_secure: bool = True
     session_absolute_seconds: int = Field(default=43200, ge=300, le=604800)
@@ -47,6 +62,7 @@ class Settings(BaseSettings):
     max_files: int = 2500
     max_file_bytes: int = 500_000
     max_total_bytes: int = 25_000_000
+    max_archive_bytes: int = Field(default=30_000_000, ge=100_000, le=30_000_000)
     request_timeout: float = 20.0
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 

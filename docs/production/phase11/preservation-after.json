@@ -1,0 +1,10 @@
+{
+  "all_baseline_files_unchanged": true,
+  "changed_baseline_files": [],
+  "analysis_counts": {
+    "repoguard.db": 0,
+    "backend\\repoguard.db": 8
+  },
+  "counts_unchanged": true,
+  "baseline_file_count": 34
+}

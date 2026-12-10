@@ -13,8 +13,8 @@
 | Original DBs/eight analyses/research | PASS | lifecycle-preservation.json; original hashes/IDs and 45 union-manifest files unchanged |
 | Testing email adapter / token secrecy | PASS | No live delivery, no public outbox endpoint, no token in response/log tests |
 | Unverified resource admission | PASS | Backend route and transactional usage checks |
-| Production fail-closed behavior | PASS | Cannot start without a real approved delivery adapter; no auth bypass |
-| Production email/sender delivery | BLOCKED | No real adapter/service configured; separate approval/implementation/testing needed |
+| Production fail-closed behavior | PASS | Startup requires configured authenticated SMTP plus SaaS/HTTPS/cookie/origin checks; see ../SMTP_EMAIL.md |
+| Production email/sender delivery | IMPLEMENTED / LIVE UNVERIFIED | SMTP adapter and tests added; provider credentials, verified sender/domain and actual inbox acceptance still required |
 | Lifecycle UI/manual browser acceptance | NOT VERIFIED | Headless Playwright absent; no desktop interaction this continuation |
 | PostgreSQL runtime/migrations/concurrent quotas | BLOCKED | Prior bounded probe unavailable; no repeated infrastructure audit |
 | Docker runtime/model packaging | BLOCKED | Prior daemon unavailable; syntax-only evidence unchanged |

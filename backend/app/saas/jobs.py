@@ -83,7 +83,12 @@ async def analyze(url, cfg, op):
             with _guard:
                 _cancellations.pop(op, None)
 
+    work_lease = None
     try:
+        if cfg.deployment_profile == "render_free":
+            candidate = main.app.state.cloud_lease
+            candidate.acquire()
+            work_lease = candidate
         context = contextvars.copy_context()
         with _guard:
             _cancellations[op] = (user["id"], cancellation)
@@ -91,12 +96,16 @@ async def analyze(url, cfg, op):
                 _pool = ThreadPoolExecutor(max_workers=2, thread_name_prefix="repoguard-analysis")
             future = _pool.submit(context.run, worker)
     except BaseException:
+        if work_lease:
+            work_lease.release()
         with _guard:
             _cancellations.pop(op, None)
         _slots.release()
         usage.finish(op, "failed", error_category="submission_failed")
         raise
     future.add_done_callback(lambda _: _slots.release())
+    if work_lease:
+        future.add_done_callback(lambda _: work_lease.release())
     # A request timeout never cancels a live worker or releases its durable admission.
     try:
         return await asyncio.wait_for(

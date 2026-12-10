@@ -78,6 +78,22 @@ Controlled fixtures establish local workflow behavior. A separate approved run c
 
 ## Run locally
 
+**SaaS account email**
+
+The account-enabled mode supports authenticated SMTP or Brevo HTTPS delivery for verification and
+password resets. Production requires real email configuration, secure HTTPS sessions,
+matching application/CORS origins and a migrated dedicated database. See
+[SMTP setup](docs/production/SMTP_EMAIL.md) and the
+[deployment guide](docs/production/phase10/DEPLOYMENT.md). Earlier audit entries
+below describe historical local-only behavior; live SMTP delivery and public
+deployment still need staging acceptance.
+
+For the restricted zero-budget Render/Neon profile, see the
+[Phase 11 deployment guide](docs/production/phase11/DEPLOYMENT_GUIDE.md).
+This profile serves the frontend and API together, closes registration by default,
+uses lexical Q&A and disables semantic indexing/external AI. Public beta remains
+blocked pending provider eligibility, real PostgreSQL acceptance and Linux capacity checks.
+
 Requirements: Python 3.13+, Node.js 24+, npm. Docker is optional.
 
 ```powershell

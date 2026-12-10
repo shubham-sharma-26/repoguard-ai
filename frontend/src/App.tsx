@@ -3231,8 +3231,7 @@ function AnalysisPage() {
               key={analysis.id}
               id={analysis.id}
               demo={analysis.is_demo}
-            />
-            {!answer && !asking && (
+            />            {!answer && !asking && (
               <div className="chat-empty">
                 <div className="bot-orb">
                   <Sparkles size={21} />

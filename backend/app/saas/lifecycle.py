@@ -44,6 +44,14 @@ def normalize_email(value):
 def delivery(cfg):
     from app import main
 
+    if cfg.lifecycle_email_adapter == "brevo":
+        from app.saas.email_delivery import BrevoDelivery
+
+        return BrevoDelivery(cfg)
+    if cfg.lifecycle_email_adapter == "smtp":
+        from app.saas.email_delivery import SMTPDelivery
+
+        return SMTPDelivery(cfg)
     return (
         getattr(main.app.state, "lifecycle_outbox", None)
         if cfg.app_environment == "testing" and cfg.lifecycle_email_adapter == "test"
@@ -56,6 +64,10 @@ def action_request(email, purpose, cfg, user_id=None):
     token = secrets.token_urlsafe(32)
     digest = auth.digest(token)
     recipient = None
+    previous_hash = None
+    issued_version = None
+    issued_email = None
+    ident = None
     tick = auth.now()
     day = tick.replace(hour=0, minute=0, second=0, microsecond=0)
     try:
@@ -69,7 +81,7 @@ def action_request(email, purpose, cfg, user_id=None):
             )
             # Same bounded persistent request budget for known and unknown addresses.
             # Global first bounds hashed-address row creation to 100 per UTC day.
-            for scope, limit in (("mail-global", 100), ("mail:" + auth.digest(email), 5)):
+            for scope, limit in (("mail-global", 20 if cfg.deployment_profile == "render_free" else 100), ("mail:" + auth.digest(email), 5)):
                 usage.reserve_counter(
                     session, scope, "lifecycle_mail", day, day + timedelta(days=1), 1, limit
                 )
@@ -88,24 +100,13 @@ def action_request(email, purpose, cfg, user_id=None):
                 and user.status == "active"
                 and (purpose != "verify_email" or user.email_verified_at is None)
             ):
-                session.execute(
-                    delete(AccountActionToken).where(
-                        AccountActionToken.user_id == user.id, AccountActionToken.purpose == purpose
+                previous_hash = session.scalar(
+                    select(AccountActionToken.token_hash).where(
+                        AccountActionToken.user_id == user.id,
+                        AccountActionToken.purpose == purpose,
                     )
                 )
-                session.add(
-                    AccountActionToken(
-                        token_hash=digest,
-                        user_id=user.id,
-                        purpose=purpose,
-                        email_at_issue=email,
-                        credential_version=user.credential_version,
-                        created_at=tick,
-                        expires_at=tick + timedelta(hours=24)
-                        if purpose == "verify_email"
-                        else tick + timedelta(minutes=15),
-                    )
-                )
+                ident, issued_version, issued_email = user.id, user.credential_version, user.email_normalized
                 recipient = email
     except HTTPException as exc:
         if exc.status_code != 429:
@@ -125,15 +126,36 @@ def action_request(email, purpose, cfg, user_id=None):
                     purpose,
                 )
             )
-        except Exception:
-            # No recipient, token, URL or provider exception in diagnostics/response.
-            with auth.transaction() as session:
-                session.execute(
-                    delete(AccountActionToken).where(AccountActionToken.token_hash == digest)
-                )
+        except Exception as exc:
+            # The replacement was never installed: retain the old valid link, even
+            # on ambiguous acceptance. Never retry an ambiguous delivery blindly.
             from app.core.observability import emit
+            from app.saas.email_delivery import DeliveryFailure
 
-            emit("lifecycle_delivery_failed")
+            emit("lifecycle_delivery_failed", category=exc.category if isinstance(exc, DeliveryFailure) else "delivery")
+            return GENERIC.copy()
+        # No network I/O under SQL locks. Compare-and-swap after delivery ensures
+        # a concurrent replacement or consumption cannot resurrect/revoke a link.
+        with auth.transaction() as session:
+            user = session.scalar(select(User).where(User.id == ident).with_for_update())
+            old = session.scalar(select(AccountActionToken).where(
+                AccountActionToken.user_id == ident, AccountActionToken.purpose == purpose,
+            ).with_for_update())
+            if (
+                user is None or user.status != "active" or user.deletion_requested_at is not None
+                or user.credential_version != issued_version or user.email_normalized != issued_email
+                or (purpose == "verify_email" and user.email_verified_at is not None)
+                or (old.token_hash if old else None) != previous_hash
+            ):
+                return GENERIC.copy()
+            if old:
+                session.delete(old)
+                session.flush()
+            session.add(AccountActionToken(
+                token_hash=digest, user_id=ident, purpose=purpose, email_at_issue=email,
+                credential_version=issued_version, created_at=tick,
+                expires_at=tick + (timedelta(hours=24) if purpose == "verify_email" else timedelta(minutes=15)),
+            ))
     return GENERIC.copy()
 
 

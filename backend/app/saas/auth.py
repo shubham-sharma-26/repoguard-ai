@@ -25,6 +25,15 @@ from app.saas.models import AuthSession, User
 
 HASHER = PasswordHasher(time_cost=3, memory_cost=65536, parallelism=4)
 HASH_SLOTS = threading.BoundedSemaphore(2)
+CLOUD_HASH_SLOTS = threading.BoundedSemaphore(1)
+
+
+def hash_slots():
+    from app.core.config import get_settings
+    from app.saas.context import runtime
+
+    cfg = runtime.get() or get_settings()
+    return CLOUD_HASH_SLOTS if cfg.deployment_profile == "render_free" else HASH_SLOTS
 
 
 def now():
@@ -37,6 +46,13 @@ def digest(value):
 
 @contextmanager
 def transaction():
+    from app.saas.context import runtime
+
+    cfg = runtime.get()
+    if cfg and cfg.deployment_profile == "render_free":
+        from app.cloud import require_lease
+
+        require_lease()
     with database.SessionLocal.begin() as session:
         if database.engine.dialect.name == "sqlite":
             session.connection().exec_driver_sql("BEGIN IMMEDIATE")
@@ -77,16 +93,18 @@ def dummy_hash():
 
 
 def hash_password(password):
-    if not HASH_SLOTS.acquire(blocking=False):
+    slots = hash_slots()
+    if not slots.acquire(blocking=False):
         raise HTTPException(429, "Authentication is busy; try again.", headers={"Retry-After": "2"})
     try:
         return HASHER.hash(password)
     finally:
-        HASH_SLOTS.release()
+        slots.release()
 
 
 def verify_password(encoded, password):
-    if not HASH_SLOTS.acquire(blocking=False):
+    slots = hash_slots()
+    if not slots.acquire(blocking=False):
         raise HTTPException(429, "Authentication is busy; try again.", headers={"Retry-After": "2"})
     try:
         try:
@@ -94,7 +112,7 @@ def verify_password(encoded, password):
         except (VerificationError, InvalidHashError):
             return False
     finally:
-        HASH_SLOTS.release()
+        slots.release()
 
 
 def public_user(user):
@@ -127,14 +145,20 @@ def validate_config(cfg):
         raise RuntimeError("Production requires SaaS authentication.")
     if cfg.lifecycle_email_adapter == "test" and cfg.app_environment != "testing":
         raise RuntimeError("The controlled email adapter is restricted to testing.")
+    from app.saas.email_delivery import validate_delivery_config
+
+    validate_delivery_config(cfg)
     if cfg.app_environment == "production":
         if cfg.offline_demo_enabled:
             raise RuntimeError("Production offline demo is not approved.")
         if cfg.allowed_origins != [cfg.app_origin.rstrip("/")]:
             raise RuntimeError("Production CORS must match the application origin exactly.")
-        # No boolean override: a delivery adapter and account lifecycle migration are
-        # required before this deployment gate can be removed in an approved change.
-        raise RuntimeError("Production requires an approved real email delivery adapter.")
+        if cfg.lifecycle_email_adapter not in {"smtp", "brevo"}:
+            raise RuntimeError("Production requires configured real email delivery.")
+    if cfg.deployment_profile == "render_free":
+        from app.cloud import validate_cloud_config
+
+        validate_cloud_config(cfg)
     if cfg.deployment_mode == "saas":
         if not cfg.database_url:
             raise RuntimeError("SaaS requires an explicit isolated database URL.")
@@ -213,11 +237,17 @@ def require_origin(request, cfg):
         raise HTTPException(403, "Request origin is not allowed.")
 
 
-def register(handle, password, *, return_created=False):
+def register(handle, password, *, return_created=False, cfg=None, email=None):
     encoded = hash_password(password)  # Same expensive work for existing handles.
     ident = str(uuid.uuid4())
     try:
         with transaction() as session:
+            if cfg and cfg.deployment_profile == "render_free":
+                from sqlalchemy import func
+
+                session.execute(text("SELECT pg_advisory_xact_lock(7141102)"))
+                if session.scalar(select(func.count()).select_from(User)) >= 10:
+                    return None
             session.add(
                 User(
                     id=ident,
@@ -226,7 +256,7 @@ def register(handle, password, *, return_created=False):
                     status="active",
                     plan_code="free",
                     created_at=now(),
-                    email_normalized=None,
+                    email_normalized=email if cfg and cfg.deployment_profile == "render_free" else None,
                     credential_version=0,
                 )
             )

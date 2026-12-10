@@ -1,0 +1,34 @@
+{
+  "platform": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.7",
+  "method": "controlled 150-file archive, real parsers/scanners, lexical Q&A/report, one concurrent Argon2 operation; no HTTP/DB/AI egress",
+  "limitations": "Windows API process only; excludes scanner child peaks, Linux container RAM, network and Neon latency. Not a 512 MB acceptance result.",
+  "baseline": {
+    "working_set_bytes": 82468864,
+    "process_peak_working_set_bytes": 82468864,
+    "private_bytes": 65404928,
+    "scope": "entire in-process harness; includes clients, tests and fixtures"
+  },
+  "after_pipeline": {
+    "working_set_bytes": 94535680,
+    "process_peak_working_set_bytes": 152162304,
+    "private_bytes": 75608064,
+    "scope": "entire in-process harness; includes clients, tests and fixtures"
+  },
+  "elapsed_seconds": 11.045300900004804,
+  "argon2_seconds": [
+    0.10673849999147933,
+    0.10672719999274705,
+    0.10487679998914246
+  ],
+  "file_count": 150,
+  "source_bytes": 960830,
+  "accepted_bytes": 960830,
+  "archive_bytes": 36317,
+  "snapshot_json_bytes": 1131430,
+  "chunks": 450,
+  "report_findings": 0,
+  "qa_mode": "local",
+  "scanner_scope": "First 10 Python files scanned; remaining files skipped.",
+  "api_imported": "RepoGuard AI"
+}

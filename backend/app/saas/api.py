@@ -46,15 +46,24 @@ def auth_config():
     return {
         "mode": cfg.deployment_mode,
         "external_ai_enabled": cfg.external_ai_enabled if cfg.deployment_mode == "saas" else None,
-        "email_delivery_available": cfg.app_environment == "testing"
+        "email_delivery_available": cfg.lifecycle_email_adapter in {"smtp", "brevo"}
+        or (cfg.app_environment == "testing" and cfg.lifecycle_email_adapter == "test"),
+        "email_delivery_testing": cfg.app_environment == "testing"
         and cfg.lifecycle_email_adapter == "test",
+        "registration_open": cfg.deployment_profile != "render_free" or cfg.beta_registration_enabled,
     }
 
 
 @router.post("/auth/register", status_code=202)
 def register(body: Credentials):
     cfg = enabled()
-    ident = auth.register(body.handle, body.password.get_secret_value(), return_created=True)
+    if cfg.deployment_profile == "render_free":
+        if not cfg.beta_registration_enabled:
+            raise HTTPException(403, "Beta registration is closed.")
+        allowed = {value.strip().lower() for value in cfg.beta_allowed_emails.split(",")}
+        if not body.email or body.email not in allowed:
+            return lifecycle.GENERIC.copy()
+    ident = auth.register(body.handle, body.password.get_secret_value(), return_created=True, cfg=cfg, email=body.email)
     if body.email:
         lifecycle.action_request(body.email, "verify_email", cfg, user_id=ident or "")
     return lifecycle.GENERIC.copy()

@@ -273,6 +273,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 export type SemanticIndexStatus = {
   state:
+    | "disabled"
     | "not_indexed"
     | "indexing"
     | "partially_indexed"
@@ -293,6 +294,8 @@ export const api = {
       mode: "local" | "saas";
       external_ai_enabled: boolean;
       email_delivery_available: boolean;
+      email_delivery_testing: boolean;
+      registration_open: boolean;
     }>("/auth/config"),
   me: () => request<Account>("/auth/me"),
   register: (handle: string, password: string, email?: string) =>
